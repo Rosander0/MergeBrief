@@ -1,0 +1,23 @@
+{
+  "owner": "acme",
+  "repo": "brand-new",
+  "repo_url": "https://github.com/acme/brand-new",
+  "fetched_at": "2026-12-23T05:00:00.000Z",
+  "source_mode": "snapshot",
+  "rate_limit": {
+    "limit": 60,
+    "remaining": 50,
+    "reset": 1798007757
+  },
+  "files": {
+    "contributing": null,
+    "pull_request_template": null,
+    "readme": null,
+    "license": null
+  },
+  "starter_issues": {
+    "good_first_issue": 0,
+    "help_wanted": 0
+  },
+  "closed_pulls": []
+}

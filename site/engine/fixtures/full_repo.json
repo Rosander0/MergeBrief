@@ -1,0 +1,78 @@
+{
+  "owner": "acme",
+  "repo": "widget",
+  "repo_url": "https://github.com/acme/widget",
+  "fetched_at": "2026-12-23T05:00:00.000Z",
+  "source_mode": "snapshot",
+  "rate_limit": {
+    "limit": 60,
+    "remaining": 55,
+    "reset": 1798007757
+  },
+  "files": {
+    "contributing": {
+      "html_url": "https://github.com/acme/widget/blob/main/CONTRIBUTING.md",
+      "text": "# Contributing to Widget\n\nAll commits must include a Signed-off-by line per the Developer Certificate of Origin (DCO) using `git commit -s`.\n\n## Running Tests\n\nRun `npm test` locally before opening a pull request.\n"
+    },
+    "pull_request_template": {
+      "html_url": "https://github.com/acme/widget/blob/main/.github/pull_request_template.md",
+      "text": "## Checklist\n- [ ] Added unit tests\n- [ ] Commits signed off (DCO)\n"
+    },
+    "readme": {
+      "html_url": "https://github.com/acme/widget/blob/main/README.md",
+      "text": "# Widget\n\nA small deterministic library.\n"
+    },
+    "license": {
+      "spdx_id": "Apache-2.0",
+      "html_url": "https://github.com/acme/widget/blob/main/LICENSE"
+    }
+  },
+  "starter_issues": {
+    "good_first_issue": 8,
+    "help_wanted": 3
+  },
+  "closed_pulls": [
+    {
+      "number": 101,
+      "created_at": "2026-12-10T00:00:00Z",
+      "merged_at": "2026-12-10T02:00:00Z",
+      "html_url": "https://github.com/acme/widget/pull/101"
+    },
+    {
+      "number": 102,
+      "created_at": "2026-12-11T00:00:00Z",
+      "merged_at": "2026-12-11T06:00:00Z",
+      "html_url": "https://github.com/acme/widget/pull/102"
+    },
+    {
+      "number": 103,
+      "created_at": "2026-12-12T00:00:00Z",
+      "merged_at": "2026-12-12T12:00:00Z",
+      "html_url": "https://github.com/acme/widget/pull/103"
+    },
+    {
+      "number": 104,
+      "created_at": "2026-12-13T00:00:00Z",
+      "merged_at": "2026-12-14T00:00:00Z",
+      "html_url": "https://github.com/acme/widget/pull/104"
+    },
+    {
+      "number": 105,
+      "created_at": "2026-12-18T15:00:00Z",
+      "merged_at": "2026-12-20T15:00:00Z",
+      "html_url": "https://github.com/acme/widget/pull/105"
+    },
+    {
+      "number": 106,
+      "created_at": "2026-12-19T00:00:00Z",
+      "merged_at": null,
+      "html_url": "https://github.com/acme/widget/pull/106"
+    },
+    {
+      "number": 107,
+      "created_at": "2026-12-21T00:00:00Z",
+      "merged_at": null,
+      "html_url": "https://github.com/acme/widget/pull/107"
+    }
+  ]
+}

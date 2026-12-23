@@ -1,0 +1,66 @@
+{
+  "owner": "acme",
+  "repo": "minimal-py",
+  "repo_url": "https://github.com/acme/minimal-py",
+  "fetched_at": "2026-12-23T05:00:00.000Z",
+  "source_mode": "snapshot",
+  "rate_limit": {
+    "limit": 60,
+    "remaining": 52,
+    "reset": 1798007757
+  },
+  "files": {
+    "contributing": null,
+    "pull_request_template": null,
+    "readme": {
+      "html_url": "https://github.com/acme/minimal-py/blob/main/README.md",
+      "text": "# Minimal Py\n\nInstall and run `pytest` to verify all checks.\n"
+    },
+    "license": {
+      "spdx_id": "MIT",
+      "html_url": "https://github.com/acme/minimal-py/blob/main/LICENSE"
+    }
+  },
+  "starter_issues": {
+    "good_first_issue": 0,
+    "help_wanted": 2
+  },
+  "closed_pulls": [
+    {
+      "number": 10,
+      "created_at": "2026-12-01T00:00:00Z",
+      "merged_at": "2026-12-01T04:00:00Z",
+      "html_url": "https://github.com/acme/minimal-py/pull/10"
+    },
+    {
+      "number": 11,
+      "created_at": "2026-12-02T00:00:00Z",
+      "merged_at": "2026-12-02T08:00:00Z",
+      "html_url": "https://github.com/acme/minimal-py/pull/11"
+    },
+    {
+      "number": 12,
+      "created_at": "2026-12-03T00:00:00Z",
+      "merged_at": "2026-12-03T10:00:00Z",
+      "html_url": "https://github.com/acme/minimal-py/pull/12"
+    },
+    {
+      "number": 13,
+      "created_at": "2026-12-04T00:00:00Z",
+      "merged_at": "2026-12-04T14:00:00Z",
+      "html_url": "https://github.com/acme/minimal-py/pull/13"
+    },
+    {
+      "number": 14,
+      "created_at": "2026-12-05T00:00:00Z",
+      "merged_at": "2026-12-05T20:00:00Z",
+      "html_url": "https://github.com/acme/minimal-py/pull/14"
+    },
+    {
+      "number": 15,
+      "created_at": "2026-12-06T00:00:00Z",
+      "merged_at": "2026-12-07T06:00:00Z",
+      "html_url": "https://github.com/acme/minimal-py/pull/15"
+    }
+  ]
+}

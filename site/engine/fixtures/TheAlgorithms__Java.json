@@ -1,0 +1,216 @@
+{
+  "owner": "TheAlgorithms",
+  "repo": "Java",
+  "repo_url": "https://github.com/TheAlgorithms/Java",
+  "fetched_at": "2026-12-23T05:37:26.670Z",
+  "source_mode": "snapshot",
+  "rate_limit": {
+    "limit": 60,
+    "remaining": 45,
+    "reset": 1798007757
+  },
+  "files": {
+    "contributing": {
+      "html_url": "https://github.com/TheAlgorithms/Java/blob/master/CONTRIBUTING.md",
+      "text": "## How to contribute?\n\nNOTE: *We DO NOT add leetcode problems. They are just applications of basic principles that can be found in other algorithms included in the repository.*\n\n### Did you find a bug?\n\n**Ensure the bug was not already reported** by searching on GitHub under [Project Issues](https://github.com/TheAlgorithms/Java/issues).\n  - If it is mentioned in the issues and you want to fix it, [fork](https://github.com/TheAlgorithms/Java/fork) the repository and submit your implementation in a pull request. The project maintainers will evaluate it.\n  - If the bug is **NOT** mentioned in the issues, [open a new issue](https://github.com/TheAlgorithms/Java/issues/new). Be sure to include a **title**, a clear **description** and a **test case** demonstrating the expected behavior that is not occurring.\n\nNOTE: *Please avoid opening issues asking to be \"assigned\" to a particular algorithm. This merely creates unnecessary noise for maintainers. Instead, please submit your implementation in a pull request and project maintainers will evaluate it.*\n\n\n\n### Do you want to contribute to the documentation?\n   - [Fork](https://github.com/TheAlgorithms/Java/fork) the repository and make necessary changes.\n   - Create a pull request.\n   - It will be put under review for approval.\n   - If approved, the requested changes will be merged to the repository.\n\n### Do you want to add a new feature?\n\n- [Open a new issue](https://github.com/TheAlgorithms/Java/issues/new).\n- Be sure to include a **title**, a clear **description** and a **test case** demonstrating the new feature you want to add to the project.\n\n\n### Do you have questions about the source code?\n\n- Ask any question about how to use the repository in the [TheAlgorithms room in GITTER](https://gitter.im/TheAlgorithms/community?source=orgpage#) or [open a new issue](https://github.com/TheAlgorithms/Java/issues/new)\n\n:+1::tada: That's all you need to know about the process now it's your turn to help us improve the repository, thank you again! :+1::tada:"
+    },
+    "pull_request_template": {
+      "html_url": "https://github.com/TheAlgorithms/Java/blob/master/.github/pull_request_template.md",
+      "text": "<!--\nThank you for your contribution!\nIn order to reduce the number of notifications sent to the maintainers, please:\n- create your PR as draft, cf. https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests#draft-pull-requests,\n- make sure that all of the CI checks pass,\n- mark your PR as ready for review, cf. https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request#marking-a-pull-request-as-ready-for-review\n-->\n\n<!-- For completed items, change [ ] to [x] -->\n\n- [ ] I have read [CONTRIBUTING.md](https://github.com/TheAlgorithms/Java/blob/master/CONTRIBUTING.md).\n- [ ] This pull request is all my own work -- I have not plagiarized it.\n- [ ] All filenames are in PascalCase.\n- [ ] All functions and variable names follow Java naming conventions.\n- [ ] All new algorithms have a URL in their comments that points to Wikipedia or other similar explanations.\n- [ ] All new algorithms include a corresponding test class that validates their functionality.\n- [ ] All new code is formatted with `clang-format -i --style=file path/to/your/file.java`\n"
+    },
+    "readme": {
+      "html_url": "https://github.com/TheAlgorithms/Java/blob/master/README.md",
+      "text": "# The Algorithms - Java\n\n[![Build](https://github.com/TheAlgorithms/Java/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/TheAlgorithms/Java/actions/workflows/build.yml)\n[![codecov](https://codecov.io/gh/TheAlgorithms/Java/graph/badge.svg?token=XAdPyqTIqR)](https://codecov.io/gh/TheAlgorithms/Java)\n[![Discord chat](https://img.shields.io/discord/808045925556682782.svg?logo=discord&colorB=7289DA&style=flat-square)](https://discord.gg/c7MnfGFGa6)\n[![Gitpod ready-to-code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/TheAlgorithms/Java)\n\n\nYou can run and edit the algorithms, or contribute to them using Gitpod.io (a free online development environment) with a single click.\n\n[![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/TheAlgorithms/Java)\n\n### All algorithms are implemented in Java (for educational purposes)\nThese implementations are intended for learning purposes. As such, they may be less efficient than the Java standard library.\n\n## Contribution Guidelines\nPlease read our [Contribution Guidelines](CONTRIBUTING.md) before you contribute to this project.\n\n## Algorithms\nOur [directory](DIRECTORY.md) contains the full list of algorithms implemented in Java.\n"
+    },
+    "license": {
+      "spdx_id": "MIT",
+      "html_url": "https://github.com/TheAlgorithms/Java/blob/master/LICENSE"
+    }
+  },
+  "starter_issues": {
+    "good_first_issue": 0,
+    "help_wanted": 0
+  },
+  "closed_pulls": [
+    {
+      "number": 7816,
+      "created_at": "2026-12-17T13:06:25Z",
+      "merged_at": "2026-12-21T14:00:02Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7816"
+    },
+    {
+      "number": 7814,
+      "created_at": "2026-12-17T10:00:04Z",
+      "merged_at": "2026-12-21T13:55:54Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7814"
+    },
+    {
+      "number": 7821,
+      "created_at": "2026-12-20T10:25:39Z",
+      "merged_at": "2026-12-21T13:49:54Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7821"
+    },
+    {
+      "number": 7736,
+      "created_at": "2026-11-07T15:21:27Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7736"
+    },
+    {
+      "number": 7743,
+      "created_at": "2026-11-07T15:21:57Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7743"
+    },
+    {
+      "number": 7735,
+      "created_at": "2026-11-07T15:21:23Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7735"
+    },
+    {
+      "number": 7740,
+      "created_at": "2026-11-07T15:21:43Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7740"
+    },
+    {
+      "number": 7741,
+      "created_at": "2026-11-07T15:21:48Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7741"
+    },
+    {
+      "number": 7818,
+      "created_at": "2026-12-17T16:17:22Z",
+      "merged_at": "2026-12-17T22:20:16Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7818"
+    },
+    {
+      "number": 7819,
+      "created_at": "2026-12-17T21:42:15Z",
+      "merged_at": "2026-12-17T22:37:19Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7819"
+    },
+    {
+      "number": 7811,
+      "created_at": "2026-12-16T21:42:01Z",
+      "merged_at": "2026-12-17T09:40:10Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7811"
+    },
+    {
+      "number": 7809,
+      "created_at": "2026-12-13T07:18:14Z",
+      "merged_at": "2026-12-14T12:25:50Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7809"
+    },
+    {
+      "number": 7659,
+      "created_at": "2026-10-25T11:56:56Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7659"
+    },
+    {
+      "number": 7796,
+      "created_at": "2026-12-02T18:04:16Z",
+      "merged_at": "2026-12-13T10:41:02Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7796"
+    },
+    {
+      "number": 7808,
+      "created_at": "2026-12-13T05:51:32Z",
+      "merged_at": "2026-12-13T10:35:42Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7808"
+    },
+    {
+      "number": 7806,
+      "created_at": "2026-12-10T16:28:04Z",
+      "merged_at": "2026-12-10T16:51:15Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7806"
+    },
+    {
+      "number": 7755,
+      "created_at": "2026-11-13T16:21:33Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7755"
+    },
+    {
+      "number": 7742,
+      "created_at": "2026-11-07T15:21:53Z",
+      "merged_at": "2026-12-08T10:19:40Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7742"
+    },
+    {
+      "number": 7803,
+      "created_at": "2026-12-07T21:42:19Z",
+      "merged_at": "2026-12-08T10:15:29Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7803"
+    },
+    {
+      "number": 7801,
+      "created_at": "2026-12-05T17:01:01Z",
+      "merged_at": "2026-12-06T09:21:17Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7801"
+    },
+    {
+      "number": 7802,
+      "created_at": "2026-12-05T22:20:23Z",
+      "merged_at": "2026-12-06T09:15:54Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7802"
+    },
+    {
+      "number": 7800,
+      "created_at": "2026-12-05T06:47:19Z",
+      "merged_at": "2026-12-05T09:55:27Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7800"
+    },
+    {
+      "number": 7798,
+      "created_at": "2026-12-03T14:34:23Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7798"
+    },
+    {
+      "number": 7799,
+      "created_at": "2026-12-03T23:02:09Z",
+      "merged_at": "2026-12-04T07:42:29Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7799"
+    },
+    {
+      "number": 7766,
+      "created_at": "2026-11-19T05:06:15Z",
+      "merged_at": null,
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7766"
+    },
+    {
+      "number": 7797,
+      "created_at": "2026-12-02T18:04:19Z",
+      "merged_at": "2026-12-03T21:38:43Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7797"
+    },
+    {
+      "number": 7784,
+      "created_at": "2026-11-25T01:02:35Z",
+      "merged_at": "2026-12-02T22:33:23Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7784"
+    },
+    {
+      "number": 7795,
+      "created_at": "2026-12-02T18:04:11Z",
+      "merged_at": "2026-12-02T22:29:54Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7795"
+    },
+    {
+      "number": 7767,
+      "created_at": "2026-11-19T05:09:53Z",
+      "merged_at": "2026-12-02T08:49:52Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7767"
+    },
+    {
+      "number": 7793,
+      "created_at": "2026-12-02T04:04:47Z",
+      "merged_at": "2026-12-02T08:45:54Z",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7793"
+    }
+  ]
+}

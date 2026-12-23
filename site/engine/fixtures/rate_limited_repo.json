@@ -1,0 +1,18 @@
+{
+  "owner": "acme",
+  "repo": "throttled",
+  "repo_url": "https://github.com/acme/throttled",
+  "fetched_at": "2026-12-23T05:00:00.000Z",
+  "source_mode": "snapshot",
+  "rate_limit": {
+    "limit": 60,
+    "remaining": 0,
+    "reset": 1798007757
+  },
+  "files": null,
+  "starter_issues": {
+    "good_first_issue": null,
+    "help_wanted": null
+  },
+  "closed_pulls": null
+}
