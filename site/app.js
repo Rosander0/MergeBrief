@@ -11,7 +11,7 @@ const STATUS_LABELS = {
 
 const SOURCE_MODE_LABELS = {
   live: "Live GitHub API",
-  cache: "Browser cache (15m TTL)",
+  cache: "Browser cache",
   snapshot: "Saved snapshot",
 };
 
@@ -19,6 +19,7 @@ class DeskPage {
   constructor(doc) {
     this.doc = doc;
     this.lastResult = null;
+    this.chipButtons = new Map();
     this.form = doc.querySelector("#repo-form");
     this.input = doc.querySelector("#repo-input");
     this.submitBtn = doc.querySelector("#inspect-btn");
@@ -41,17 +42,29 @@ class DeskPage {
   renderSnapshotButtons() {
     if (!this.snapshotBar) return;
     this.snapshotBar.textContent = "";
+    this.chipButtons.clear();
     for (const snap of BUNDLED_SNAPSHOTS) {
       const btn = this.doc.createElement("button");
       btn.type = "button";
       btn.className = "snapshot-chip";
       btn.textContent = snap.slug;
-      btn.title = `Load saved snapshot for ${snap.slug} without using GitHub API quota`;
+      btn.setAttribute("aria-pressed", "false");
+      btn.title = `Load saved snapshot for ${snap.slug} (0 GitHub API calls)`;
       btn.addEventListener("click", () => {
-        if (this.input) this.input.value = snap.repo_url;
+        if (this.input) this.input.value = snap.slug;
         this.analyze(snap.slug, { preferSnapshot: true });
       });
+      this.chipButtons.set(snap.slug.toLowerCase(), btn);
       this.snapshotBar.append(btn);
+    }
+  }
+
+  syncActiveChip(slug, sourceMode) {
+    const activeKey = sourceMode === "snapshot" && slug ? slug.toLowerCase() : "";
+    for (const [key, btn] of this.chipButtons.entries()) {
+      const active = key === activeKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     }
   }
 
@@ -83,9 +96,9 @@ class DeskPage {
 
   renderError(result) {
     if (this.statusBanner) {
-      let msg = result.reason || "Could not inspect that repository.";
+      let msg = result.reason || "Could not inspect that repository";
       if (result.code === "rate_limited") {
-        msg += " Select one of the saved snapshots above to inspect offline.";
+        msg += " — select one of the saved snapshots above to inspect offline";
       }
       this.statusBanner.textContent = msg;
       this.statusBanner.dataset.state = "error";
@@ -93,6 +106,7 @@ class DeskPage {
   }
 
   renderResult(result) {
+    this.syncActiveChip(result.slug, result.source_mode);
     if (this.metaBar) this.metaBar.hidden = false;
 
     if (this.repoLink) {
@@ -101,51 +115,53 @@ class DeskPage {
     }
 
     if (this.sourceBadge) {
-      const label = SOURCE_MODE_LABELS[result.source_mode] || result.source_mode;
-      this.sourceBadge.textContent = label;
+      this.sourceBadge.textContent = SOURCE_MODE_LABELS[result.source_mode] || result.source_mode;
       this.sourceBadge.dataset.mode = result.source_mode;
     }
 
     if (this.fetchedAtEl) {
-      const dateText = result.fetched_at ? result.fetched_at.replace("T", " ").replace(/\.\d+Z$/, " UTC") : "";
-      this.fetchedAtEl.textContent = dateText ? `Fetched: ${dateText}` : "";
+      const dateText = result.fetched_at ? result.fetched_at.slice(0, 16).replace("T", " ") + " UTC" : "";
+      this.fetchedAtEl.textContent = dateText ? `Snapshot ${dateText}` : "";
+      if (result.source_mode !== "snapshot" && dateText) {
+        this.fetchedAtEl.textContent = `Fetched ${dateText}`;
+      }
     }
 
     if (this.rateLimitEl) {
       const rl = result.rate_limit;
-      if (rl && typeof rl.remaining === "number" && typeof rl.limit === "number") {
-        this.rateLimitEl.textContent = `GitHub API remaining: ${rl.remaining} / ${rl.limit}`;
+      if (result.source_mode === "snapshot" && !result.fallback_reason) {
+        this.rateLimitEl.textContent = "0 API calls used";
+      } else if (rl && typeof rl.remaining === "number" && typeof rl.limit === "number") {
+        this.rateLimitEl.textContent = `GitHub quota ${rl.remaining}/${rl.limit}`;
       } else {
-        this.rateLimitEl.textContent = "GitHub API remaining: n/a (snapshot)";
+        this.rateLimitEl.textContent = "Offline snapshot";
       }
     }
 
     if (this.statusBanner) {
       if (result.fallback_reason === "rate_limited") {
         this.statusBanner.textContent =
-          `GitHub unauthenticated rate limit reached — showing the bundled saved snapshot for ${result.slug}.`;
+          `GitHub rate limit reached — showing saved snapshot for ${result.slug}`;
         this.statusBanner.dataset.state = "warning";
       } else if (result.fallback_reason === "network_error") {
         this.statusBanner.textContent =
-          `Live GitHub request failed — showing the bundled saved snapshot for ${result.slug}.`;
+          `Live GitHub request failed — showing saved snapshot for ${result.slug}`;
         this.statusBanner.dataset.state = "warning";
-      } else if (result.source_mode === "snapshot") {
-        this.statusBanner.textContent = `Showing saved snapshot for ${result.slug} (0 GitHub API calls used).`;
-        this.statusBanner.dataset.state = "ok";
-      } else if (result.source_mode === "cache") {
-        this.statusBanner.textContent = `Showing cached browser data for ${result.slug} (0 GitHub API calls used).`;
-        this.statusBanner.dataset.state = "ok";
       } else {
-        this.statusBanner.textContent = `Inspected live data for ${result.slug} (5 GitHub API calls max).`;
-        this.statusBanner.dataset.state = "ok";
+        this.statusBanner.textContent = "";
+        this.statusBanner.dataset.state = "idle";
       }
     }
 
     if (!this.tableBody) return;
     this.tableBody.textContent = "";
 
-    for (const row of result.rows) {
+    result.rows.forEach((row, index) => {
       const tr = this.doc.createElement("tr");
+
+      const idxTd = this.doc.createElement("td");
+      idxTd.className = "col-index";
+      idxTd.textContent = String(index + 1).padStart(2, "0");
 
       const signalTd = this.doc.createElement("th");
       signalTd.scope = "row";
@@ -160,10 +176,15 @@ class DeskPage {
 
       const statusTd = this.doc.createElement("td");
       statusTd.className = "col-status";
-      const pill = this.doc.createElement("span");
-      pill.className = `status-pill status-${row.status}`;
-      pill.textContent = STATUS_LABELS[row.status] || row.status;
-      statusTd.append(pill);
+      const statusWrap = this.doc.createElement("span");
+      statusWrap.className = `status-marker status-${row.status}`;
+      const dot = this.doc.createElement("span");
+      dot.className = "status-dot";
+      dot.setAttribute("aria-hidden", "true");
+      const labelText = this.doc.createElement("span");
+      labelText.textContent = STATUS_LABELS[row.status] || row.status;
+      statusWrap.append(dot, labelText);
+      statusTd.append(statusWrap);
 
       const detailTd = this.doc.createElement("td");
       detailTd.className = "col-detail";
@@ -189,9 +210,9 @@ class DeskPage {
       link.textContent = shortGitHubPath(row.source);
       sourceTd.append(link);
 
-      tr.append(signalTd, statusTd, detailTd, sourceTd);
+      tr.append(idxTd, signalTd, statusTd, detailTd, sourceTd);
       this.tableBody.append(tr);
-    }
+    });
   }
 
   getSnapshotList() {
@@ -206,8 +227,17 @@ class DeskPage {
 function shortGitHubPath(url) {
   try {
     const parsed = new URL(url);
-    const path = parsed.pathname.replace(/^\/+/, "");
-    return parsed.search ? `${path}${parsed.search}` : path || parsed.host;
+    const segments = parsed.pathname.split("/").filter(Boolean);
+    if (segments.length >= 4 && segments[2] === "blob") {
+      return segments.slice(4).join("/");
+    }
+    if (segments.length >= 4 && segments[2] === "pull") {
+      return `pull/${segments[3]}`;
+    }
+    if (segments.length >= 3 && (segments[2] === "issues" || segments[2] === "pulls")) {
+      return parsed.search ? `${segments[2]} (filtered)` : segments[2];
+    }
+    return segments.slice(0, 2).join("/") || parsed.host;
   } catch {
     return url;
   }
@@ -220,7 +250,6 @@ export class DeskApp {
     if (typeof document === "undefined") return null;
     if (!DeskApp.page) {
       DeskApp.page = new DeskPage(document);
-      // Populate immediately from bundled snapshot (zero API calls, works offline).
       DeskApp.page.analyze("cognizant-ai-labs/agentic-web", { preferSnapshot: true });
     }
     return DeskApp.page;

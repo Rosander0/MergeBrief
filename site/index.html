@@ -4,40 +4,48 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>OSS Onboarding Desk — Sourced Contribution Evidence</title>
-    <meta name="description" content="Inspect any public GitHub repository for sourced contribution-readiness evidence rows with no scores or verdicts, plus an optional browser-native BYOK agent assistant.">
+    <meta name="description" content="Inspect any public GitHub repository for six sourced contribution signals with no scores or verdicts, plus an optional browser-native BYOK assistant.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="app.js"></script>
     <script type="module" src="site.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to evidence desk</a>
+    <a class="skip-link" href="#main-content">Skip to evidence ledger</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <div>
-          <p class="eyebrow">Open Agentic Web · Read-only desk</p>
-          <h1>OSS Onboarding Desk</h1>
-          <p class="subtitle">
-            Paste any public GitHub repository URL to inspect six sourced contribution signals —
-            <strong>no scores, grades, or verdicts</strong>. Works directly in your browser with no AI key.
-          </p>
-        </div>
-        <nav class="header-links" aria-label="Page sections">
-          <a href="#inspector">Inspector</a>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="wordmark" href="#inspector">
+          <svg class="brand-mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="currentColor"/>
+            <path d="M8 10h16M8 16h12M8 22h8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="square"/>
+            <rect x="21" y="20" width="4" height="4" fill="#0f5c6e"/>
+          </svg>
+          <span>OSS Onboarding Desk</span>
+        </a>
+        <nav class="topbar-nav" aria-label="Primary">
+          <a href="#inspector">Evidence ledger</a>
           <a href="#assistant">Assistant</a>
           <a href="agent-manifest.json">Manifest</a>
         </nav>
       </div>
     </header>
 
-    <main id="main-content" class="container">
-      <section id="inspector" class="desk-panel" aria-labelledby="inspector-heading">
-        <div class="panel-head">
-          <h2 id="inspector-heading">Repository evidence</h2>
-          <p class="panel-note">
-            Every row cites a direct GitHub URL. Missing data is marked <code>Unknown</code>, never <code>Not found</code>.
-          </p>
+    <main id="main-content" class="container page-main">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Contribution evidence for public GitHub repositories</h1>
+        <p class="intro-subhead">
+          Six factual signals with direct source links and verbatim excerpts — no scores, grades, or verdicts. Works directly in your browser without an AI key.
+        </p>
+      </section>
+
+      <section id="inspector" class="surface-panel" aria-labelledby="inspector-heading">
+        <div class="panel-header">
+          <h2 id="inspector-heading">Repository ledger</h2>
+          <p class="panel-meta">Missing data is marked Unknown, never Not found</p>
         </div>
 
         <form id="repo-form" class="repo-form" novalidate>
@@ -48,26 +56,26 @@
             type="text"
             autocomplete="off"
             spellcheck="false"
-            placeholder="https://github.com/owner/repo or owner/repo"
-            value="https://github.com/cognizant-ai-labs/agentic-web"
+            placeholder="owner/repo or https://github.com/owner/repo"
+            value="cognizant-ai-labs/agentic-web"
             required
           >
           <button id="inspect-btn" type="submit">Inspect repository</button>
         </form>
 
         <div class="snapshots-row">
-          <span class="snapshots-label">Saved snapshots (0 API calls):</span>
-          <div id="snapshot-buttons" class="snapshot-buttons" role="group" aria-label="Bundled repository snapshots"></div>
+          <span class="snapshots-label">Saved snapshots</span>
+          <div id="snapshot-buttons" class="snapshot-buttons" role="group" aria-label="Saved repository snapshots"></div>
         </div>
 
         <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
 
         <div id="repo-meta" class="repo-meta" hidden>
-          <div class="meta-primary">
+          <div class="meta-left">
             <a id="repo-link" class="repo-link" href="https://github.com/" target="_blank" rel="noopener noreferrer"></a>
-            <span id="source-badge" class="source-badge"></span>
+            <span id="source-badge" class="source-tag"></span>
           </div>
-          <div class="meta-secondary">
+          <div class="meta-right">
             <span id="fetched-at"></span>
             <span id="rate-limit"></span>
           </div>
@@ -78,31 +86,32 @@
             <caption class="sr-only">Sourced contribution-readiness evidence rows</caption>
             <thead>
               <tr>
-                <th scope="col">Signal</th>
-                <th scope="col">Status</th>
-                <th scope="col">Evidence &amp; detail</th>
-                <th scope="col">Source</th>
+                <th scope="col" class="col-index">#</th>
+                <th scope="col" class="col-signal">Signal</th>
+                <th scope="col" class="col-status">Status</th>
+                <th scope="col" class="col-detail">Evidence and detail</th>
+                <th scope="col" class="col-source">Source</th>
               </tr>
             </thead>
             <tbody id="evidence-body">
               <tr>
-                <td colspan="4" class="table-empty">Loading saved snapshot…</td>
+                <td colspan="5" class="table-empty">Loading saved snapshot…</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="assistant" class="assistant desk-panel" aria-labelledby="assistant-heading">
-        <h2 id="assistant-heading">Ask OSS Onboarding Desk</h2>
-        <p class="panel-note">
-          Optional browser-native assistant. Ask it to inspect public repositories, compare saved snapshots, or explain evidence rows using only tool results.
-        </p>
+      <section id="assistant" class="assistant surface-panel" aria-labelledby="assistant-heading">
+        <div class="panel-header">
+          <h2 id="assistant-heading">Ask OSS Onboarding Desk</h2>
+          <p class="panel-meta">Optional browser-native BYOK assistant · read-only actions</p>
+        </div>
         <p class="assistant-note">
-          Your messages and tool outputs go only to the AI provider you configure below. All desk actions are read-only; no GitHub credentials are requested.
+          Your messages and tool outputs go only to the AI provider you configure below. All desk actions are read-only and no GitHub tokens are requested.
         </p>
         <p id="assistant-status" role="status">
-          Connecting the assistant… If this message stays, the assistant could not load. You can still use the evidence table directly.
+          Connecting the assistant… If this message stays, the assistant could not load. You can still use the ledger directly.
         </p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -117,13 +126,8 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>
-          OSS Onboarding Desk — static open agentic website (MVP Profile 0.3). Uses at most 5 unauthenticated
-          <code>api.github.com</code> calls per uncached repo plus <code>raw.githubusercontent.com</code>.
-        </p>
-        <p>
-          Runtime derived from <code>cognizant-ai-labs/agentic-web</code> (Apache-2.0). Read-only bridge actions shared for peer agent sites.
-        </p>
+        <span>OSS Onboarding Desk · Open Agentic Web MVP 0.3</span>
+        <span>At most 5 unauthenticated GitHub API calls per uncached repo · Runtime Apache-2.0</span>
       </div>
     </footer>
   </body>
