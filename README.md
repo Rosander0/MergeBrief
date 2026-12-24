@@ -1,5 +1,8 @@
 # OSS Onboarding Desk
 
+**Live URL:** https://oss-onboarding-desk.vercel.app/  
+**Upstream shared-tool PR:** https://github.com/cognizant-ai-labs/agentic-web/pull/368
+
 A static, zero-dependency **Open Agentic Web** (MVP Profile 0.3) pre-PR intelligence desk for public GitHub repositories.
 
 Paste any public GitHub repository URL to inspect **eight factual, sourced contribution signals** — with **no scores, grades, rankings, or verdicts**, no sign-in, and no AI key required.
