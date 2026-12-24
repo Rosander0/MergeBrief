@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "oss_onboarding_desk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

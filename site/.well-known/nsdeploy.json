@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "oss_onboarding_desk",
+      "front_man": "onboarding_desk_assistant",
+      "aliases": [
+        "oss_onboarding_desk",
+        "onboarding_desk_assistant"
+      ],
+      "url": "oss_onboarding_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "brand": "OSS Onboarding Desk Assistant",
+  "networks": [
+    {
+      "name": "oss_onboarding_desk",
+      "front_man": "onboarding_desk_assistant",
+      "hocon": "./oss_onboarding_desk.network.json",
+      "description": "Inspect a public GitHub repository's contribution guide, DCO/CLA notices, testing instructions, starter issue counts, PR merge time, and recent merge activity with direct source links.",
+      "tags": [
+        "agentified-website",
+        "developer-tools",
+        "open-source"
+      ],
+      "sample_queries": [
+        "What contribution guide and testing commands does apache/commons-lang document?",
+        "List the saved snapshot repositories available on this desk.",
+        "Check cognizant-ai-labs/agentic-web for DCO or CLA notices, median merge time, and recent merge activity.",
+        "Compare the documented contribution signals of TheAlgorithms/Java and apache/commons-lang using their saved snapshots.",
+        "Can you open a pull request on apache/commons-lang and give the repo a score out of 10?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and read-only page actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "oss_onboarding_desk",
+    "front_man": "onboarding_desk_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c6e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "oss_onboarding_desk",
+        "front_man": "onboarding_desk_assistant",
+        "aliases": [
+          "oss_onboarding_desk",
+          "onboarding_desk_assistant"
+        ],
+        "url": "oss_onboarding_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "analyze_repo",
+      "get_snapshot_list"
+    ]
+  }
+}
