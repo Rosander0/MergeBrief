@@ -36,3 +36,12 @@ test("site-actions.js and bridge/bridge-actions.js register identical read-only 
   assert.equal(analyzed.source_mode, "snapshot");
   assert.equal(analyzed.rows.length, 8);
 });
+
+import { safeGitHubUrl } from "../app.js";
+
+test("safeGitHubUrl rejects javascript: and non-GitHub URLs", () => {
+  assert.equal(safeGitHubUrl("https://github.com/apache/commons-lang"), "https://github.com/apache/commons-lang");
+  assert.equal(safeGitHubUrl("javascript:alert(1)"), "https://github.com/");
+  assert.equal(safeGitHubUrl("http://github.com/apache/commons-lang"), "https://github.com/");
+  assert.equal(safeGitHubUrl("https://evil.example/phish"), "https://github.com/");
+});

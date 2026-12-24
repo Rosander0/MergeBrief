@@ -39,7 +39,7 @@ class BridgeActions {
   }
 
   static analyzeRepo(args) {
-    return analyzeRepository(args.repo, { preferSnapshot: Boolean(args.preferSnapshot) });
+    return analyzeRepository(args.repo, { preferSnapshot: Boolean(args.preferSnapshot), storage: null });
   }
 
   static getSnapshotListAction() {

@@ -126,7 +126,7 @@ class DeskPage {
     this.syncActiveChip(result.slug, result.source_mode);
     if (this.metaBar) this.metaBar.hidden = false;
     if (this.repoLink) {
-      this.repoLink.href = result.repo_url;
+      this.repoLink.href = safeGitHubUrl(result.repo_url);
       this.repoLink.textContent = result.slug;
     }
     if (this.sourceBadge) {
@@ -205,7 +205,7 @@ class DeskPage {
       const sourceTd = this.doc.createElement("td");
       sourceTd.className = "col-source";
       const link = this.doc.createElement("a");
-      link.href = row.source;
+      link.href = safeGitHubUrl(row.source);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = shortGitHubPath(row.source);
@@ -263,7 +263,7 @@ class DeskPage {
         const span = this.doc.createElement("span");
         span.textContent = gate.text;
         const link = this.doc.createElement("a");
-        link.href = gate.href;
+        link.href = safeGitHubUrl(gate.href);
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = "Source";
@@ -379,7 +379,7 @@ class DeskPage {
       const wrap = this.doc.createElement("div");
       wrap.className = "compare-col-head";
       const link = this.doc.createElement("a");
-      link.href = entry.repo_url;
+      link.href = safeGitHubUrl(entry.repo_url);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = entry.slug;
@@ -464,6 +464,18 @@ function compactMetric(row) {
     return row.evidence.length > 56 ? row.evidence.slice(0, 56) + "…" : row.evidence;
   }
   return "";
+}
+
+export function safeGitHubUrl(rawUrl) {
+  try {
+    const parsed = new URL(String(rawUrl || ""));
+    if (parsed.protocol === "https:" && parsed.hostname === "github.com") {
+      return parsed.href;
+    }
+  } catch {
+    // Fall through to safe default.
+  }
+  return "https://github.com/";
 }
 
 function shortGitHubPath(url) {
