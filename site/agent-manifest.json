@@ -5,7 +5,7 @@
       "name": "oss_onboarding_desk",
       "front_man": "onboarding_desk_assistant",
       "hocon": "./oss_onboarding_desk.network.json",
-      "description": "Inspect a public GitHub repository's contribution guide, DCO/CLA notices, testing instructions, starter issue counts, PR merge time, and recent merge activity with direct source links.",
+      "description": "Inspect a public GitHub repository for eight sourced pre-PR signals: contribution guide, DCO/CLA notices, test commands, PR template checklist, starter issues, median PR merge time, external PR acceptance rate, and recent merge activity.",
       "tags": [
         "agentified-website",
         "developer-tools",

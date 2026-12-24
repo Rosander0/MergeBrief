@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Inspect a public GitHub repository's contribution guide, DCO/CLA notices, testing instructions, starter issue counts, PR merge time, and recent merge activity with direct source links.",
+    "description": "Inspect a public GitHub repository for eight sourced pre-PR signals: contribution guide, DCO/CLA notices, test commands, PR template checklist, starter issues, median PR merge time, external PR acceptance rate, and recent merge activity.",
     "sample_queries": [
       "What contribution guide and testing commands does apache/commons-lang document?",
       "List the saved snapshot repositories available on this desk.",
@@ -64,7 +64,7 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant by inspecting public GitHub repositories and returning exact, sourced evidence rows. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_analyze_repo for each repository named in the request. Pass preferSnapshot: true when asked to use saved snapshots.\n- Return the repository slug, source_mode (live, cache, or snapshot), fetched_at, any fallback_reason, and all six evidence rows with exact status, detail, verbatim evidence excerpt, and source URL. Never add scores, grades, or recommendations.\n",
+      "instructions": "\nYou help the {site_name} assistant by inspecting public GitHub repositories and returning exact, sourced evidence rows. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_analyze_repo for each repository named in the request. Pass preferSnapshot: true when asked to use saved snapshots.\n- Return the repository slug, source_mode (live, cache, or snapshot), fetched_at, any fallback_reason, and all eight evidence rows and any extracted PR template checklist items with exact status, detail, verbatim evidence excerpt, and source URL. Never add scores, grades, or recommendations.\n",
       "tools": [
         "website_analyze_repo"
       ]

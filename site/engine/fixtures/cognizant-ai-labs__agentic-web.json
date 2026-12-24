@@ -2,12 +2,12 @@
   "owner": "cognizant-ai-labs",
   "repo": "agentic-web",
   "repo_url": "https://github.com/cognizant-ai-labs/agentic-web",
-  "fetched_at": "2026-12-23T05:37:28.779Z",
+  "fetched_at": "2026-12-24T06:28:46.927Z",
   "source_mode": "snapshot",
   "rate_limit": {
     "limit": 60,
-    "remaining": 40,
-    "reset": 1798007757
+    "remaining": 51,
+    "reset": 1798096486
   },
   "files": {
     "contributing": null,
@@ -27,184 +27,214 @@
   },
   "closed_pulls": [
     {
-      "number": 341,
-      "created_at": "2026-12-22T22:41:42Z",
-      "merged_at": "2026-12-22T23:56:36Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/341"
+      "number": 363,
+      "created_at": "2026-12-23T23:19:16Z",
+      "merged_at": "2026-12-23T23:33:48Z",
+      "author_association": "NONE",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/363"
+    },
+    {
+      "number": 362,
+      "created_at": "2026-12-23T22:41:52Z",
+      "merged_at": "2026-12-23T23:32:09Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/362"
+    },
+    {
+      "number": 356,
+      "created_at": "2026-12-23T18:32:03Z",
+      "merged_at": "2026-12-23T21:32:54Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/356"
+    },
+    {
+      "number": 359,
+      "created_at": "2026-12-23T20:07:51Z",
+      "merged_at": "2026-12-23T21:32:00Z",
+      "author_association": "NONE",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/359"
+    },
+    {
+      "number": 358,
+      "created_at": "2026-12-23T19:49:52Z",
+      "merged_at": "2026-12-23T21:30:56Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/358"
+    },
+    {
+      "number": 351,
+      "created_at": "2026-12-23T16:23:57Z",
+      "merged_at": "2026-12-23T16:56:10Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/351"
+    },
+    {
+      "number": 350,
+      "created_at": "2026-12-23T15:47:47Z",
+      "merged_at": "2026-12-23T16:55:18Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/350"
+    },
+    {
+      "number": 348,
+      "created_at": "2026-12-23T15:24:43Z",
+      "merged_at": "2026-12-23T16:52:59Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/348"
+    },
+    {
+      "number": 347,
+      "created_at": "2026-12-23T14:25:32Z",
+      "merged_at": "2026-12-23T16:47:39Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/347"
+    },
+    {
+      "number": 346,
+      "created_at": "2026-12-23T13:28:30Z",
+      "merged_at": "2026-12-23T16:45:19Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/346"
+    },
+    {
+      "number": 345,
+      "created_at": "2026-12-23T12:31:31Z",
+      "merged_at": "2026-12-23T16:42:03Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/345"
+    },
+    {
+      "number": 344,
+      "created_at": "2026-12-23T08:59:29Z",
+      "merged_at": "2026-12-23T16:41:11Z",
+      "author_association": "NONE",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/344"
+    },
+    {
+      "number": 343,
+      "created_at": "2026-12-23T04:29:08Z",
+      "merged_at": "2026-12-23T16:39:47Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/343"
+    },
+    {
+      "number": 342,
+      "created_at": "2026-12-23T03:18:29Z",
+      "merged_at": "2026-12-23T16:31:42Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/342"
+    },
+    {
+      "number": 335,
+      "created_at": "2026-12-22T15:25:50Z",
+      "merged_at": "2026-12-22T23:43:10Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/335"
+    },
+    {
+      "number": 337,
+      "created_at": "2026-12-22T17:04:40Z",
+      "merged_at": "2026-12-22T23:48:01Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/337"
     },
     {
       "number": 340,
       "created_at": "2026-12-22T18:38:14Z",
       "merged_at": "2026-12-22T23:54:49Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/340"
+    },
+    {
+      "number": 341,
+      "created_at": "2026-12-22T22:41:42Z",
+      "merged_at": "2026-12-22T23:56:36Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/341"
     },
     {
       "number": 339,
       "created_at": "2026-12-22T18:32:43Z",
       "merged_at": "2026-12-22T23:49:54Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/339"
     },
     {
       "number": 338,
       "created_at": "2026-12-22T17:58:53Z",
       "merged_at": "2026-12-22T23:48:45Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/338"
-    },
-    {
-      "number": 337,
-      "created_at": "2026-12-22T17:04:40Z",
-      "merged_at": "2026-12-22T23:48:01Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/337"
     },
     {
       "number": 336,
       "created_at": "2026-12-22T15:46:03Z",
       "merged_at": "2026-12-22T23:45:15Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/336"
-    },
-    {
-      "number": 335,
-      "created_at": "2026-12-22T15:25:50Z",
-      "merged_at": "2026-12-22T23:43:10Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/335"
     },
     {
       "number": 334,
       "created_at": "2026-12-22T14:07:05Z",
       "merged_at": "2026-12-22T23:41:58Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/334"
     },
     {
       "number": 333,
       "created_at": "2026-12-22T12:09:41Z",
       "merged_at": "2026-12-22T23:39:12Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/333"
     },
     {
       "number": 331,
       "created_at": "2026-12-22T10:19:33Z",
       "merged_at": "2026-12-22T17:22:20Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/331"
     },
     {
       "number": 330,
       "created_at": "2026-12-22T08:52:00Z",
       "merged_at": "2026-12-22T17:18:27Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/330"
     },
     {
       "number": 329,
       "created_at": "2026-12-22T08:48:54Z",
       "merged_at": "2026-12-22T17:16:50Z",
+      "author_association": "NONE",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/329"
     },
     {
       "number": 328,
       "created_at": "2026-12-22T07:38:18Z",
       "merged_at": "2026-12-22T17:15:33Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/328"
     },
     {
       "number": 327,
       "created_at": "2026-12-22T06:54:31Z",
       "merged_at": "2026-12-22T17:13:17Z",
+      "author_association": "NONE",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/327"
     },
     {
       "number": 326,
       "created_at": "2026-12-22T03:55:04Z",
       "merged_at": "2026-12-22T17:06:38Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/326"
     },
     {
       "number": 325,
       "created_at": "2026-12-22T01:32:02Z",
       "merged_at": "2026-12-22T17:04:49Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/325"
-    },
-    {
-      "number": 319,
-      "created_at": "2026-12-21T18:23:46Z",
-      "merged_at": "2026-12-21T23:40:59Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/319"
-    },
-    {
-      "number": 320,
-      "created_at": "2026-12-21T23:50:34Z",
-      "merged_at": "2026-12-22T01:07:45Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/320"
-    },
-    {
-      "number": 324,
-      "created_at": "2026-12-22T00:52:48Z",
-      "merged_at": "2026-12-22T01:13:48Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/324"
-    },
-    {
-      "number": 323,
-      "created_at": "2026-12-22T00:14:56Z",
-      "merged_at": "2026-12-22T01:12:02Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/323"
-    },
-    {
-      "number": 293,
-      "created_at": "2026-12-20T05:14:40Z",
-      "merged_at": "2026-12-22T01:04:22Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/293"
-    },
-    {
-      "number": 268,
-      "created_at": "2026-12-17T22:59:42Z",
-      "merged_at": "2026-12-22T00:44:59Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/268"
-    },
-    {
-      "number": 246,
-      "created_at": "2026-12-16T18:22:20Z",
-      "merged_at": "2026-12-22T00:39:14Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/246"
-    },
-    {
-      "number": 256,
-      "created_at": "2026-12-17T08:01:09Z",
-      "merged_at": "2026-12-22T00:32:44Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/256"
-    },
-    {
-      "number": 175,
-      "created_at": "2026-12-09T08:58:04Z",
-      "merged_at": "2026-12-22T00:26:27Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/175"
-    },
-    {
-      "number": 318,
-      "created_at": "2026-12-21T17:03:29Z",
-      "merged_at": "2026-12-21T23:33:54Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/318"
-    },
-    {
-      "number": 317,
-      "created_at": "2026-12-21T15:52:32Z",
-      "merged_at": "2026-12-21T23:28:35Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/317"
-    },
-    {
-      "number": 313,
-      "created_at": "2026-12-21T12:41:49Z",
-      "merged_at": "2026-12-21T23:25:57Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/313"
-    },
-    {
-      "number": 312,
-      "created_at": "2026-12-21T12:32:59Z",
-      "merged_at": "2026-12-21T23:24:08Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/312"
-    },
-    {
-      "number": 311,
-      "created_at": "2026-12-21T09:56:31Z",
-      "merged_at": "2026-12-21T23:22:44Z",
-      "html_url": "https://github.com/cognizant-ai-labs/agentic-web/pull/311"
     }
   ]
 }

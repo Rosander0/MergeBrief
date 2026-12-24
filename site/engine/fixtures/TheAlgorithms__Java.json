@@ -2,12 +2,12 @@
   "owner": "TheAlgorithms",
   "repo": "Java",
   "repo_url": "https://github.com/TheAlgorithms/Java",
-  "fetched_at": "2026-12-23T05:37:26.670Z",
+  "fetched_at": "2026-12-24T06:28:46.131Z",
   "source_mode": "snapshot",
   "rate_limit": {
     "limit": 60,
-    "remaining": 45,
-    "reset": 1798007757
+    "remaining": 52,
+    "reset": 1798096486
   },
   "files": {
     "contributing": {
@@ -33,184 +33,214 @@
   },
   "closed_pulls": [
     {
+      "number": 7825,
+      "created_at": "2026-12-23T18:45:27Z",
+      "merged_at": "2026-12-23T20:31:46Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7825"
+    },
+    {
+      "number": 7824,
+      "created_at": "2026-12-22T16:21:08Z",
+      "merged_at": "2026-12-23T10:07:50Z",
+      "author_association": "CONTRIBUTOR",
+      "html_url": "https://github.com/TheAlgorithms/Java/pull/7824"
+    },
+    {
       "number": 7816,
       "created_at": "2026-12-17T13:06:25Z",
       "merged_at": "2026-12-21T14:00:02Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7816"
     },
     {
       "number": 7814,
       "created_at": "2026-12-17T10:00:04Z",
       "merged_at": "2026-12-21T13:55:54Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7814"
     },
     {
       "number": 7821,
       "created_at": "2026-12-20T10:25:39Z",
       "merged_at": "2026-12-21T13:49:54Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7821"
     },
     {
       "number": 7736,
       "created_at": "2026-11-07T15:21:27Z",
       "merged_at": null,
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7736"
     },
     {
       "number": 7743,
       "created_at": "2026-11-07T15:21:57Z",
       "merged_at": null,
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7743"
     },
     {
       "number": 7735,
       "created_at": "2026-11-07T15:21:23Z",
       "merged_at": null,
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7735"
     },
     {
       "number": 7740,
       "created_at": "2026-11-07T15:21:43Z",
       "merged_at": null,
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7740"
     },
     {
       "number": 7741,
       "created_at": "2026-11-07T15:21:48Z",
       "merged_at": null,
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7741"
     },
     {
       "number": 7818,
       "created_at": "2026-12-17T16:17:22Z",
       "merged_at": "2026-12-17T22:20:16Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7818"
     },
     {
       "number": 7819,
       "created_at": "2026-12-17T21:42:15Z",
       "merged_at": "2026-12-17T22:37:19Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7819"
     },
     {
       "number": 7811,
       "created_at": "2026-12-16T21:42:01Z",
       "merged_at": "2026-12-17T09:40:10Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7811"
     },
     {
       "number": 7809,
       "created_at": "2026-12-13T07:18:14Z",
       "merged_at": "2026-12-14T12:25:50Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7809"
     },
     {
       "number": 7659,
       "created_at": "2026-10-25T11:56:56Z",
       "merged_at": null,
+      "author_association": "NONE",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7659"
     },
     {
       "number": 7796,
       "created_at": "2026-12-02T18:04:16Z",
       "merged_at": "2026-12-13T10:41:02Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7796"
     },
     {
       "number": 7808,
       "created_at": "2026-12-13T05:51:32Z",
       "merged_at": "2026-12-13T10:35:42Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7808"
     },
     {
       "number": 7806,
       "created_at": "2026-12-10T16:28:04Z",
       "merged_at": "2026-12-10T16:51:15Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7806"
     },
     {
       "number": 7755,
       "created_at": "2026-11-13T16:21:33Z",
       "merged_at": null,
+      "author_association": "NONE",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7755"
     },
     {
       "number": 7742,
       "created_at": "2026-11-07T15:21:53Z",
       "merged_at": "2026-12-08T10:19:40Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7742"
     },
     {
       "number": 7803,
       "created_at": "2026-12-07T21:42:19Z",
       "merged_at": "2026-12-08T10:15:29Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7803"
     },
     {
       "number": 7801,
       "created_at": "2026-12-05T17:01:01Z",
       "merged_at": "2026-12-06T09:21:17Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7801"
     },
     {
       "number": 7802,
       "created_at": "2026-12-05T22:20:23Z",
       "merged_at": "2026-12-06T09:15:54Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7802"
     },
     {
       "number": 7800,
       "created_at": "2026-12-05T06:47:19Z",
       "merged_at": "2026-12-05T09:55:27Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7800"
     },
     {
       "number": 7798,
       "created_at": "2026-12-03T14:34:23Z",
       "merged_at": null,
+      "author_association": "NONE",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7798"
     },
     {
       "number": 7799,
       "created_at": "2026-12-03T23:02:09Z",
       "merged_at": "2026-12-04T07:42:29Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7799"
     },
     {
       "number": 7766,
       "created_at": "2026-11-19T05:06:15Z",
       "merged_at": null,
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7766"
     },
     {
       "number": 7797,
       "created_at": "2026-12-02T18:04:19Z",
       "merged_at": "2026-12-03T21:38:43Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7797"
     },
     {
       "number": 7784,
       "created_at": "2026-11-25T01:02:35Z",
       "merged_at": "2026-12-02T22:33:23Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7784"
     },
     {
       "number": 7795,
       "created_at": "2026-12-02T18:04:11Z",
       "merged_at": "2026-12-02T22:29:54Z",
+      "author_association": "CONTRIBUTOR",
       "html_url": "https://github.com/TheAlgorithms/Java/pull/7795"
-    },
-    {
-      "number": 7767,
-      "created_at": "2026-11-19T05:09:53Z",
-      "merged_at": "2026-12-02T08:49:52Z",
-      "html_url": "https://github.com/TheAlgorithms/Java/pull/7767"
-    },
-    {
-      "number": 7793,
-      "created_at": "2026-12-02T04:04:47Z",
-      "merged_at": "2026-12-02T08:45:54Z",
-      "html_url": "https://github.com/TheAlgorithms/Java/pull/7793"
     }
   ]
 }

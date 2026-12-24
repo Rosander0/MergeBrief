@@ -36,43 +36,50 @@
       "number": 101,
       "created_at": "2026-12-10T00:00:00Z",
       "merged_at": "2026-12-10T02:00:00Z",
-      "html_url": "https://github.com/acme/widget/pull/101"
+      "html_url": "https://github.com/acme/widget/pull/101",
+      "author_association": "CONTRIBUTOR"
     },
     {
       "number": 102,
       "created_at": "2026-12-11T00:00:00Z",
       "merged_at": "2026-12-11T06:00:00Z",
-      "html_url": "https://github.com/acme/widget/pull/102"
+      "html_url": "https://github.com/acme/widget/pull/102",
+      "author_association": "FIRST_TIME_CONTRIBUTOR"
     },
     {
       "number": 103,
       "created_at": "2026-12-12T00:00:00Z",
       "merged_at": "2026-12-12T12:00:00Z",
-      "html_url": "https://github.com/acme/widget/pull/103"
+      "html_url": "https://github.com/acme/widget/pull/103",
+      "author_association": "MEMBER"
     },
     {
       "number": 104,
       "created_at": "2026-12-13T00:00:00Z",
       "merged_at": "2026-12-14T00:00:00Z",
-      "html_url": "https://github.com/acme/widget/pull/104"
+      "html_url": "https://github.com/acme/widget/pull/104",
+      "author_association": "CONTRIBUTOR"
     },
     {
       "number": 105,
       "created_at": "2026-12-18T15:00:00Z",
       "merged_at": "2026-12-20T15:00:00Z",
-      "html_url": "https://github.com/acme/widget/pull/105"
+      "html_url": "https://github.com/acme/widget/pull/105",
+      "author_association": "NONE"
     },
     {
       "number": 106,
       "created_at": "2026-12-19T00:00:00Z",
       "merged_at": null,
-      "html_url": "https://github.com/acme/widget/pull/106"
+      "html_url": "https://github.com/acme/widget/pull/106",
+      "author_association": "NONE"
     },
     {
       "number": 107,
       "created_at": "2026-12-21T00:00:00Z",
       "merged_at": null,
-      "html_url": "https://github.com/acme/widget/pull/107"
+      "html_url": "https://github.com/acme/widget/pull/107",
+      "author_association": "CONTRIBUTOR"
     }
   ]
 }

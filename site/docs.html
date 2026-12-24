@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Documentation — OSS Onboarding Desk</title>
-    <meta name="description" content="How OSS Onboarding Desk collects six factual contribution signals, handles GitHub rate limits, and exposes read-only Open Agentic Web endpoints.">
+    <meta name="description" content="How OSS Onboarding Desk collects eight factual pre-PR signals, handles GitHub rate limits, and exposes read-only Open Agentic Web endpoints.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,8 @@
         </a>
         <nav class="topbar-nav" aria-label="Primary">
           <a href="index.html#inspector">Inspect</a>
-          <a href="index.html#evidence-ledger">Evidence ledger</a>
+          <a href="index.html#evidence-ledger">Ledger</a>
+          <a href="index.html#compare-section">Compare</a>
           <a href="docs.html" aria-current="page">Docs</a>
         </nav>
       </div>
@@ -42,7 +43,7 @@
 
       <section class="surface-panel docs-panel" aria-labelledby="signals-heading">
         <div class="panel-header">
-          <h2 id="signals-heading">Six evidence signals</h2>
+          <h2 id="signals-heading">Eight evidence signals</h2>
           <p class="panel-meta">No scores, grades, or rankings</p>
         </div>
         <div class="table-wrap">
@@ -72,16 +73,26 @@
               </tr>
               <tr>
                 <td class="col-index">04</td>
+                <th scope="row" class="col-signal"><span class="signal-label">PR template checklist</span><code class="signal-id">pr_checklist</code></th>
+                <td class="col-detail">Extracts verbatim markdown checkbox requirements from <code>pull_request_template.md</code> (0 API cost).</td>
+              </tr>
+              <tr>
+                <td class="col-index">05</td>
                 <th scope="row" class="col-signal"><span class="signal-label">Starter issues</span><code class="signal-id">starter_issues</code></th>
                 <td class="col-detail">Counts open issues labeled <code>good first issue</code> and <code>help wanted</code> via GitHub pagination <code>Link</code> headers (2 API calls total).</td>
               </tr>
               <tr>
-                <td class="col-index">05</td>
+                <td class="col-index">06</td>
                 <th scope="row" class="col-signal"><span class="signal-label">PR merge time</span><code class="signal-id">merge_time</code></th>
                 <td class="col-detail">Computes median hours from <code>created_at</code> to <code>merged_at</code> across merged PRs in the last 30 closed PRs. Fewer than 5 merged PRs is marked <code>Unknown</code>.</td>
               </tr>
               <tr>
-                <td class="col-index">06</td>
+                <td class="col-index">07</td>
+                <th scope="row" class="col-signal"><span class="signal-label">External PR acceptance</span><code class="signal-id">external_prs</code></th>
+                <td class="col-detail">Computes external contributor share (<code>author_association</code>) and overall merge rate across the same 30 closed PRs (0 extra API calls).</td>
+              </tr>
+              <tr>
+                <td class="col-index">08</td>
                 <th scope="row" class="col-signal"><span class="signal-label">Recent activity</span><code class="signal-id">recent_activity</code></th>
                 <td class="col-detail">Reports the PR number, merge date, and direct link of the most recently merged pull request from the same 30-PR list.</td>
               </tr>

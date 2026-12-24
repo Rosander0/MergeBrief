@@ -4,7 +4,7 @@
 #   node ~/agentic-web/skills/agentify-website/scripts/build_network.mjs oss_onboarding_desk.hocon --manifest agent-manifest.json
 {
     "metadata": {
-        "description": "Inspect a public GitHub repository's contribution guide, DCO/CLA notices, testing instructions, starter issue counts, PR merge time, and recent merge activity with direct source links.",
+        "description": "Inspect a public GitHub repository for eight sourced pre-PR signals: contribution guide, DCO/CLA notices, test commands, PR template checklist, starter issues, median PR merge time, external PR acceptance rate, and recent merge activity.",
         "sample_queries": [
             "What contribution guide and testing commands does apache/commons-lang document?",
             "List the saved snapshot repositories available on this desk.",
@@ -107,7 +107,7 @@ You help the {site_name} assistant by inspecting public GitHub repositories and 
 {grounding_rules}
 How to work:
 - Call website_analyze_repo for each repository named in the request. Pass preferSnapshot: true when asked to use saved snapshots.
-- Return the repository slug, source_mode (live, cache, or snapshot), fetched_at, any fallback_reason, and all six evidence rows with exact status, detail, verbatim evidence excerpt, and source URL. Never add scores, grades, or recommendations.
+- Return the repository slug, source_mode (live, cache, or snapshot), fetched_at, any fallback_reason, and all eight evidence rows and any extracted PR template checklist items with exact status, detail, verbatim evidence excerpt, and source URL. Never add scores, grades, or recommendations.
 """,
             "tools": ["website_analyze_repo"]
         }

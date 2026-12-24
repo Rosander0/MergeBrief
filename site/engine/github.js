@@ -241,6 +241,7 @@ export async function fetchRepoSnapshot(
           number: p.number,
           created_at: p.created_at,
           merged_at: p.merged_at,
+          author_association: p.author_association || null,
           html_url: p.html_url,
         }))
       : null,

@@ -1,26 +1,20 @@
 // Deterministic, zero-key OSS Onboarding Desk page controller.
-// Renders sourced contribution-readiness evidence rows with no scores or verdicts.
+// Renders 8 sourced pre-PR signals, repo-specific contract export for AI agents, and side-by-side comparison.
 
-import { deriveNextSteps } from "./engine/analyze.js";
+import { formatAgentBrief } from "./engine/analyze.js";
 import { BUNDLED_SNAPSHOTS, analyzeRepository, listSnapshots } from "./engine/snapshots.js";
 
-const STATUS_LABELS = {
-  found: "Found",
-  not_found: "Not found",
-  unknown: "Unknown",
-};
-
-const SOURCE_MODE_LABELS = {
-  live: "Live GitHub API",
-  cache: "Browser cache",
-  snapshot: "Saved snapshot",
-};
+const STATUS_LABELS = { found: "Found", not_found: "Not found", unknown: "Unknown" };
+const SOURCE_MODE_LABELS = { live: "Live GitHub API", cache: "Browser cache", snapshot: "Saved snapshot" };
+const MAX_PINNED_REPOS = 4;
 
 class DeskPage {
   constructor(doc) {
     this.doc = doc;
     this.lastResult = null;
+    this.pinned = new Map();
     this.chipButtons = new Map();
+
     this.form = doc.querySelector("#repo-form");
     this.input = doc.querySelector("#repo-input");
     this.submitBtn = doc.querySelector("#inspect-btn");
@@ -32,13 +26,29 @@ class DeskPage {
     this.fetchedAtEl = doc.querySelector("#fetched-at");
     this.tableBody = doc.querySelector("#evidence-body");
     this.snapshotBar = doc.querySelector("#snapshot-buttons");
-    this.nextStepsPanel = doc.querySelector("#next-steps-panel");
-    this.nextStepsList = doc.querySelector("#next-steps-list");
+
+    this.contractPanel = doc.querySelector("#contract-panel");
+    this.contractGates = doc.querySelector("#contract-gates");
+    this.copyBriefBtn = doc.querySelector("#copy-brief-btn");
+    this.pinCompareBtn = doc.querySelector("#pin-compare-btn");
+    this.compareAllBtn = doc.querySelector("#compare-snapshots-btn");
+    this.compareSection = doc.querySelector("#compare-section");
+    this.compareHead = doc.querySelector("#compare-head");
+    this.compareBody = doc.querySelector("#compare-body");
+    this.clearCompareBtn = doc.querySelector("#clear-compare-btn");
 
     this.renderSnapshotButtons();
     this.form?.addEventListener("submit", (event) => {
       event.preventDefault();
       this.analyze(this.input.value);
+    });
+    this.copyBriefBtn?.addEventListener("click", () => this.copyAgentBrief());
+    this.pinCompareBtn?.addEventListener("click", () => this.togglePinCurrent());
+    this.compareAllBtn?.addEventListener("click", () => this.compareAllSnapshots());
+    this.clearCompareBtn?.addEventListener("click", () => {
+      this.pinned.clear();
+      this.renderComparison();
+      this.syncPinButton();
     });
   }
 
@@ -93,6 +103,10 @@ class DeskPage {
     }
 
     this.lastResult = result;
+    if (this.pinned.has(result.slug.toLowerCase())) {
+      this.pinned.set(result.slug.toLowerCase(), result);
+      this.renderComparison();
+    }
     this.renderResult(result);
     return result;
   }
@@ -111,25 +125,20 @@ class DeskPage {
   renderResult(result) {
     this.syncActiveChip(result.slug, result.source_mode);
     if (this.metaBar) this.metaBar.hidden = false;
-
     if (this.repoLink) {
       this.repoLink.href = result.repo_url;
       this.repoLink.textContent = result.slug;
     }
-
     if (this.sourceBadge) {
       this.sourceBadge.textContent = SOURCE_MODE_LABELS[result.source_mode] || result.source_mode;
       this.sourceBadge.dataset.mode = result.source_mode;
     }
-
     if (this.fetchedAtEl) {
       const dateText = result.fetched_at ? result.fetched_at.slice(0, 16).replace("T", " ") + " UTC" : "";
-      this.fetchedAtEl.textContent = dateText ? `Snapshot ${dateText}` : "";
-      if (result.source_mode !== "snapshot" && dateText) {
-        this.fetchedAtEl.textContent = `Fetched ${dateText}`;
-      }
+      this.fetchedAtEl.textContent = dateText
+        ? (result.source_mode === "snapshot" ? `Snapshot ${dateText}` : `Fetched ${dateText}`)
+        : "";
     }
-
     if (this.rateLimitEl) {
       const rl = result.rate_limit;
       if (result.source_mode === "snapshot" && !result.fallback_reason) {
@@ -140,15 +149,12 @@ class DeskPage {
         this.rateLimitEl.textContent = "Offline snapshot";
       }
     }
-
     if (this.statusBanner) {
       if (result.fallback_reason === "rate_limited") {
-        this.statusBanner.textContent =
-          `GitHub rate limit reached — showing saved snapshot for ${result.slug}`;
+        this.statusBanner.textContent = `GitHub rate limit reached — showing saved snapshot for ${result.slug}`;
         this.statusBanner.dataset.state = "warning";
       } else if (result.fallback_reason === "network_error") {
-        this.statusBanner.textContent =
-          `Live GitHub request failed — showing saved snapshot for ${result.slug}`;
+        this.statusBanner.textContent = `Live GitHub request failed — showing saved snapshot for ${result.slug}`;
         this.statusBanner.dataset.state = "warning";
       } else {
         this.statusBanner.textContent = "";
@@ -179,15 +185,7 @@ class DeskPage {
 
       const statusTd = this.doc.createElement("td");
       statusTd.className = "col-status";
-      const statusWrap = this.doc.createElement("span");
-      statusWrap.className = `status-marker status-${row.status}`;
-      const dot = this.doc.createElement("span");
-      dot.className = "status-dot";
-      dot.setAttribute("aria-hidden", "true");
-      const labelText = this.doc.createElement("span");
-      labelText.textContent = STATUS_LABELS[row.status] || row.status;
-      statusWrap.append(dot, labelText);
-      statusTd.append(statusWrap);
+      statusTd.append(this.makeStatusMarker(row.status));
 
       const detailTd = this.doc.createElement("td");
       detailTd.className = "col-detail";
@@ -217,41 +215,214 @@ class DeskPage {
       this.tableBody.append(tr);
     });
 
-    this.renderNextSteps(result);
+    this.renderContract(result);
+    this.syncPinButton();
   }
 
-  renderNextSteps(result) {
-    if (!this.nextStepsPanel || !this.nextStepsList) return;
-    const steps = deriveNextSteps(result.rows, result.repo_url);
-    this.nextStepsList.textContent = "";
-    if (!steps.length) {
-      this.nextStepsPanel.hidden = true;
+  makeStatusMarker(status) {
+    const wrap = this.doc.createElement("span");
+    wrap.className = `status-marker status-${status}`;
+    const dot = this.doc.createElement("span");
+    dot.className = "status-dot";
+    dot.setAttribute("aria-hidden", "true");
+    const label = this.doc.createElement("span");
+    label.textContent = STATUS_LABELS[status] || status;
+    wrap.append(dot, label);
+    return wrap;
+  }
+
+  renderContract(result) {
+    if (!this.contractPanel || !this.contractGates) return;
+    this.contractPanel.hidden = false;
+    this.contractGates.textContent = "";
+
+    const byId = Object.fromEntries(result.rows.map((r) => [r.id, r]));
+    const gates = [];
+    if (byId.sign_off?.status === "found" && byId.sign_off.evidence) {
+      gates.push({ label: "Sign-off / CLA gate", text: byId.sign_off.evidence, href: byId.sign_off.source });
+    }
+    if (byId.how_to_test?.status === "found" && byId.how_to_test.evidence) {
+      gates.push({ label: "Documented test command", text: byId.how_to_test.evidence, href: byId.how_to_test.source });
+    }
+    if (byId.external_prs?.status === "found" || byId.external_prs?.status === "not_found") {
+      gates.push({ label: "External PR & merge ratio", text: byId.external_prs.detail, href: byId.external_prs.source });
+    }
+    if (byId.merge_time?.status === "found") {
+      gates.push({ label: "Observed merge cadence", text: byId.merge_time.detail, href: byId.merge_time.source });
+    }
+
+    if (gates.length > 0) {
+      const dl = this.doc.createElement("dl");
+      dl.className = "contract-dl";
+      for (const gate of gates) {
+        const item = this.doc.createElement("div");
+        item.className = "contract-row";
+        const dt = this.doc.createElement("dt");
+        dt.textContent = gate.label;
+        const dd = this.doc.createElement("dd");
+        const span = this.doc.createElement("span");
+        span.textContent = gate.text;
+        const link = this.doc.createElement("a");
+        link.href = gate.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Source";
+        dd.append(span, link);
+        item.append(dt, dd);
+        dl.append(item);
+      }
+      this.contractGates.append(dl);
+    }
+
+    if (Array.isArray(result.pr_checklist_items) && result.pr_checklist_items.length > 0) {
+      const box = this.doc.createElement("div");
+      box.className = "checklist-box";
+      const heading = this.doc.createElement("p");
+      heading.className = "checklist-heading";
+      heading.textContent = `Extracted PR template checklist (${result.pr_checklist_items.length})`;
+      const ul = this.doc.createElement("ul");
+      ul.className = "checklist-items";
+      for (const item of result.pr_checklist_items.slice(0, 6)) {
+        const li = this.doc.createElement("li");
+        li.textContent = item.replace(/^[-*]\s*/, "");
+        ul.append(li);
+      }
+      box.append(heading, ul);
+      this.contractGates.append(box);
+    }
+
+    if (this.contractGates.childElementCount === 0) {
+      const empty = this.doc.createElement("p");
+      empty.className = "panel-meta";
+      empty.textContent = "No explicit CLA/DCO, test command, or PR template checklist gates found in checked docs.";
+      this.contractGates.append(empty);
+    }
+  }
+
+  async copyAgentBrief() {
+    if (!this.lastResult || !this.copyBriefBtn) return;
+    const brief = formatAgentBrief(this.lastResult);
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(brief);
+      }
+      const prev = this.copyBriefBtn.textContent;
+      this.copyBriefBtn.textContent = "Brief copied";
+      setTimeout(() => {
+        if (this.copyBriefBtn) this.copyBriefBtn.textContent = prev;
+      }, 1800);
+    } catch {
+      this.copyBriefBtn.textContent = "Copy unavailable";
+    }
+  }
+
+  togglePinCurrent() {
+    if (!this.lastResult) return;
+    const key = this.lastResult.slug.toLowerCase();
+    if (this.pinned.has(key)) {
+      this.pinned.delete(key);
+    } else {
+      if (this.pinned.size >= MAX_PINNED_REPOS) {
+        const oldest = this.pinned.keys().next().value;
+        this.pinned.delete(oldest);
+      }
+      this.pinned.set(key, this.lastResult);
+    }
+    this.syncPinButton();
+    this.renderComparison();
+    if (this.pinned.size > 0) {
+      this.compareSection?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  syncPinButton() {
+    if (!this.pinCompareBtn || !this.lastResult) return;
+    const isPinned = this.pinned.has(this.lastResult.slug.toLowerCase());
+    this.pinCompareBtn.textContent = isPinned ? "Pinned in compare" : "Pin to compare";
+    this.pinCompareBtn.setAttribute("aria-pressed", isPinned ? "true" : "false");
+  }
+
+  async compareAllSnapshots() {
+    const results = await Promise.all(
+      BUNDLED_SNAPSHOTS.map((s) => analyzeRepository(s.slug, { preferSnapshot: true }))
+    );
+    for (const res of results) {
+      if (res.ok) this.pinned.set(res.slug.toLowerCase(), res);
+    }
+    this.syncPinButton();
+    this.renderComparison();
+    this.compareSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  renderComparison() {
+    if (!this.compareSection || !this.compareHead || !this.compareBody) return;
+    const entries = [...this.pinned.values()];
+    if (entries.length === 0) {
+      this.compareSection.hidden = true;
       return;
     }
-    this.nextStepsPanel.hidden = false;
-    for (const step of steps) {
-      const li = this.doc.createElement("li");
-      li.className = "next-step-item";
 
-      const textCol = this.doc.createElement("div");
-      textCol.className = "next-step-text";
-      const actionEl = this.doc.createElement("span");
-      actionEl.className = "next-step-action";
-      actionEl.textContent = step.action;
-      const basisEl = this.doc.createElement("span");
-      basisEl.className = "next-step-basis";
-      basisEl.textContent = step.basis;
-      textCol.append(actionEl, basisEl);
+    this.compareSection.hidden = false;
+    this.compareHead.textContent = "";
+    this.compareBody.textContent = "";
 
+    const headRow = this.doc.createElement("tr");
+    const cornerTh = this.doc.createElement("th");
+    cornerTh.scope = "col";
+    cornerTh.textContent = "Signal";
+    headRow.append(cornerTh);
+
+    for (const entry of entries) {
+      const th = this.doc.createElement("th");
+      th.scope = "col";
+      th.className = "compare-repo-th";
+      const wrap = this.doc.createElement("div");
+      wrap.className = "compare-col-head";
       const link = this.doc.createElement("a");
-      link.className = "next-step-link";
-      link.href = step.href;
+      link.href = entry.repo_url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = step.link_label;
+      link.textContent = entry.slug;
+      const removeBtn = this.doc.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "compare-remove";
+      removeBtn.textContent = "Remove";
+      removeBtn.addEventListener("click", () => {
+        this.pinned.delete(entry.slug.toLowerCase());
+        this.syncPinButton();
+        this.renderComparison();
+      });
+      wrap.append(link, removeBtn);
+      th.append(wrap);
+      headRow.append(th);
+    }
+    this.compareHead.append(headRow);
 
-      li.append(textCol, link);
-      this.nextStepsList.append(li);
+    for (const templateRow of entries[0].rows) {
+      const tr = this.doc.createElement("tr");
+      const labelTh = this.doc.createElement("th");
+      labelTh.scope = "row";
+      labelTh.className = "compare-signal-th";
+      labelTh.textContent = templateRow.label;
+      tr.append(labelTh);
+
+      for (const entry of entries) {
+        const match = entry.rows.find((r) => r.id === templateRow.id);
+        const td = this.doc.createElement("td");
+        td.className = "compare-cell";
+        if (match) {
+          td.append(this.makeStatusMarker(match.status));
+          const summary = compactMetric(match);
+          if (summary) {
+            const meta = this.doc.createElement("span");
+            meta.className = "compare-metric";
+            meta.textContent = summary;
+            td.append(meta);
+          }
+        }
+        tr.append(td);
+      }
+      this.compareBody.append(tr);
     }
   }
 
@@ -260,20 +431,47 @@ class DeskPage {
       ...listSnapshots(),
       current_repo: this.lastResult?.slug || null,
       current_source_mode: this.lastResult?.source_mode || null,
+      pinned_repos: [...this.pinned.values()].map((r) => r.slug),
     };
   }
+}
+
+function compactMetric(row) {
+  if (row.status === "unknown") return "Data unavailable";
+  if (row.id === "merge_time" && row.status === "found") {
+    const m = row.detail.match(/Median\s+([\d.]+\s+\w+).*?across\s+(\d+)/i);
+    return m ? `${m[1]} (${m[2]} PRs)` : row.detail;
+  }
+  if (row.id === "external_prs") {
+    const ext = row.detail.match(/(\d+\s+of\s+\d+)\s+merged PRs\s+\((\d+%)\)/i);
+    const rate = row.detail.match(/(\d+%)\)\.$/);
+    if (ext && rate) return `${ext[2]} ext (${ext[1]}) · ${rate[1]} merged`;
+    return row.detail;
+  }
+  if (row.id === "pr_checklist" && row.status === "found") {
+    const m = row.detail.match(/lists\s+(\d+)\s+checkbox/i);
+    return m ? `${m[1]} checklist items` : "Template present";
+  }
+  if (row.id === "recent_activity" && row.status === "found") {
+    const m = row.detail.match(/(#\d+).*?(\d{4}-\d{2}-\d{2})/);
+    return m ? `${m[1]} · ${m[2]}` : row.detail;
+  }
+  if (row.id === "starter_issues") {
+    const m = row.detail.match(/^(\d+)\s+open.*?and\s+(\d+)\s+labeled/i);
+    return m ? `${m[1]} GFI · ${m[2]} help wanted` : row.detail;
+  }
+  if (row.status === "found" && row.evidence) {
+    return row.evidence.length > 56 ? row.evidence.slice(0, 56) + "…" : row.evidence;
+  }
+  return "";
 }
 
 function shortGitHubPath(url) {
   try {
     const parsed = new URL(url);
     const segments = parsed.pathname.split("/").filter(Boolean);
-    if (segments.length >= 4 && segments[2] === "blob") {
-      return segments.slice(4).join("/");
-    }
-    if (segments.length >= 4 && segments[2] === "pull") {
-      return `pull/${segments[3]}`;
-    }
+    if (segments.length >= 4 && segments[2] === "blob") return segments.slice(4).join("/");
+    if (segments.length >= 4 && segments[2] === "pull") return `pull/${segments[3]}`;
     if (segments.length >= 3 && (segments[2] === "issues" || segments[2] === "pulls")) {
       return parsed.search ? `${segments[2]} (filtered)` : segments[2];
     }
@@ -285,7 +483,6 @@ function shortGitHubPath(url) {
 
 export class DeskApp {
   static page = null;
-
   static start() {
     if (typeof document === "undefined") return null;
     if (!DeskApp.page) {

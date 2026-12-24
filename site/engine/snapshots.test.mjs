@@ -19,7 +19,7 @@ test("analyzeRepository with preferSnapshot loads bundled snapshot without calli
   const res = await analyzeRepository("apache/commons-lang", { preferSnapshot: true, fetchImpl: failingFetch });
   assert.equal(res.ok, true);
   assert.equal(res.source_mode, "snapshot");
-  assert.equal(res.rows.length, 6);
+  assert.equal(res.rows.length, 8);
   assert.equal(res.rows[0].id, "contrib_guide");
   assert.equal(res.rows[0].status, "found");
 });
@@ -41,7 +41,7 @@ test("analyzeRepository falls back to bundled snapshot when GitHub returns 403 r
   assert.equal(res.ok, true);
   assert.equal(res.source_mode, "snapshot");
   assert.equal(res.fallback_reason, "rate_limited");
-  assert.equal(res.rows.length, 6);
+  assert.equal(res.rows.length, 8);
 });
 
 test("analyzeRepository returns ok false for invalid URLs instead of throwing", async () => {

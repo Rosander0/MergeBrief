@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OSS Onboarding Desk — Sourced Contribution Evidence</title>
-    <meta name="description" content="Inspect any public GitHub repository for six sourced contribution signals with no scores or verdicts, plus an optional browser-native BYOK assistant.">
+    <title>OSS Onboarding Desk — Pre-PR Repository Intelligence</title>
+    <meta name="description" content="Inspect any public GitHub repository for eight sourced pre-PR signals, compare repos side by side, and export a brief for your AI coding agent.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,8 @@
         </a>
         <nav class="topbar-nav" aria-label="Primary">
           <a href="#inspector">Inspect</a>
-          <a href="#evidence-ledger">Evidence ledger</a>
+          <a href="#evidence-ledger">Ledger</a>
+          <a href="#compare-section">Compare</a>
           <a href="docs.html">Docs</a>
         </nav>
       </div>
@@ -36,13 +37,12 @@
 
     <main id="main-content" class="container page-main">
       <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Contribution evidence for public GitHub repositories</h1>
+        <h1 id="page-title">Pre-PR intelligence for public GitHub repositories</h1>
         <p class="intro-subhead">
-          Six factual signals with direct source links and verbatim excerpts — no scores, grades, or verdicts. No sign-in or AI key required.
+          Eight deterministic, sourced signals — external PR acceptance, merge speed, CLA/DCO gates, test commands, and PR checklists — ready for you or your AI coding agent. No scores, sign-in, or AI key required.
         </p>
       </section>
 
-      <!-- Section 1: Repository inspector input bar -->
       <section id="inspector" class="surface-panel inspector-section" aria-labelledby="inspector-heading">
         <div class="panel-header">
           <h2 id="inspector-heading">Inspect a repository</h2>
@@ -67,12 +67,14 @@
         <div class="snapshots-row">
           <span class="snapshots-label">Saved snapshots</span>
           <div id="snapshot-buttons" class="snapshot-buttons" role="group" aria-label="Saved repository snapshots"></div>
+          <button id="compare-snapshots-btn" class="snapshot-chip compare-all-chip" type="button">
+            Compare all 3
+          </button>
         </div>
 
         <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
       </section>
 
-      <!-- Section 2: Evidence ledger & actionable First-PR checklist -->
       <section id="evidence-ledger" class="surface-panel ledger-section" aria-labelledby="ledger-heading">
         <div class="panel-header">
           <h2 id="ledger-heading">Evidence ledger</h2>
@@ -92,7 +94,7 @@
 
         <div class="table-wrap">
           <table class="evidence-table">
-            <caption class="sr-only">Sourced contribution-readiness evidence rows</caption>
+            <caption class="sr-only">Sourced pre-PR contribution evidence rows</caption>
             <thead>
               <tr>
                 <th scope="col" class="col-index">#</th>
@@ -110,22 +112,40 @@
           </table>
         </div>
 
-        <div id="next-steps-panel" class="next-steps" hidden>
-          <div class="next-steps-head">
+        <div id="contract-panel" class="contract-panel" hidden>
+          <div class="contract-head">
             <div>
-              <h3>What to do next</h3>
-              <p class="panel-meta">Concrete first-PR starting points derived from the six rows above — no score or ranking</p>
+              <h3>Pre-PR contract and agent export</h3>
+              <p class="panel-meta">Concrete gates extracted from this repository — copy as a prompt-injection-safe brief for any coding agent</p>
             </div>
-            <button id="open-assistant-from-ledger" class="secondary-btn" type="button">
-              Ask assistant to explain
-            </button>
+            <div class="contract-actions">
+              <button id="copy-brief-btn" class="primary-sm-btn" type="button">Copy brief for AI agent</button>
+              <button id="pin-compare-btn" class="secondary-btn" type="button">Pin to compare</button>
+              <button id="open-assistant-from-ledger" class="secondary-btn" type="button">Ask assistant</button>
+            </div>
           </div>
-          <ol id="next-steps-list" class="next-steps-list"></ol>
+          <div id="contract-gates" class="contract-gates"></div>
+        </div>
+      </section>
+
+      <section id="compare-section" class="surface-panel compare-section" aria-labelledby="compare-heading" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="compare-heading">Side-by-side comparison</h2>
+            <p class="panel-meta">Factual comparison across pinned repositories — no scores or rankings</p>
+          </div>
+          <button id="clear-compare-btn" class="secondary-btn" type="button">Clear comparison</button>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table" id="compare-table">
+            <caption class="sr-only">Side-by-side repository evidence comparison</caption>
+            <thead id="compare-head"></thead>
+            <tbody id="compare-body"></tbody>
+          </table>
         </div>
       </section>
     </main>
 
-    <!-- Floating circular Assistant launcher + popup drawer -->
     <button
       id="assistant-launcher"
       class="assistant-launcher"

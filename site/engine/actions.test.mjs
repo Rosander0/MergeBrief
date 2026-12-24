@@ -34,5 +34,5 @@ test("site-actions.js and bridge/bridge-actions.js register identical read-only 
   });
   assert.equal(analyzed.ok, true);
   assert.equal(analyzed.source_mode, "snapshot");
-  assert.equal(analyzed.rows.length, 6);
+  assert.equal(analyzed.rows.length, 8);
 });

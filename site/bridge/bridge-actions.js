@@ -15,7 +15,7 @@ class BridgeActions {
     return {
       name: "analyze_repo",
       description:
-        "Inspect a public GitHub repository and return six factual, sourced contribution-readiness evidence rows (contrib_guide, sign_off, how_to_test, starter_issues, merge_time, recent_activity) with no score or verdict. Changes nothing. Set preferSnapshot true to read a bundled saved snapshot without calling GitHub.",
+        "Inspect a public GitHub repository and return eight factual, sourced pre-PR evidence rows (contrib_guide, sign_off, how_to_test, pr_checklist, starter_issues, merge_time, external_prs, recent_activity) plus extracted PR template checklist items with no score or verdict. Changes nothing. Set preferSnapshot true to read a bundled saved snapshot without calling GitHub.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,

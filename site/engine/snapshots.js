@@ -1,7 +1,7 @@
 // Shared repository analysis service used by the manual UI, page actions, and action bridge.
 // Runs pure analyzeRepo() over live GitHub fetches, localStorage cache, or bundled snapshots.
 
-import { analyzeRepo } from "./analyze.js";
+import { analyzeRepo, extractPrChecklist } from "./analyze.js";
 import { fetchRepoSnapshot, parseRepoUrl } from "./github.js";
 
 export const BUNDLED_SNAPSHOTS = [
@@ -128,6 +128,7 @@ function formatAnalysisResult(snapshot, { sourceMode, fallbackReason, rateLimit 
     source_mode: sourceMode,
     fallback_reason: fallbackReason,
     rate_limit: rateLimit !== undefined ? rateLimit : (snapshot.rate_limit || null),
+    pr_checklist_items: extractPrChecklist(snapshot),
     rows,
   };
 }
