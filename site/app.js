@@ -1,6 +1,7 @@
 // Deterministic, zero-key OSS Onboarding Desk page controller.
 // Renders sourced contribution-readiness evidence rows with no scores or verdicts.
 
+import { deriveNextSteps } from "./engine/analyze.js";
 import { BUNDLED_SNAPSHOTS, analyzeRepository, listSnapshots } from "./engine/snapshots.js";
 
 const STATUS_LABELS = {
@@ -31,6 +32,8 @@ class DeskPage {
     this.fetchedAtEl = doc.querySelector("#fetched-at");
     this.tableBody = doc.querySelector("#evidence-body");
     this.snapshotBar = doc.querySelector("#snapshot-buttons");
+    this.nextStepsPanel = doc.querySelector("#next-steps-panel");
+    this.nextStepsList = doc.querySelector("#next-steps-list");
 
     this.renderSnapshotButtons();
     this.form?.addEventListener("submit", (event) => {
@@ -213,6 +216,43 @@ class DeskPage {
       tr.append(idxTd, signalTd, statusTd, detailTd, sourceTd);
       this.tableBody.append(tr);
     });
+
+    this.renderNextSteps(result);
+  }
+
+  renderNextSteps(result) {
+    if (!this.nextStepsPanel || !this.nextStepsList) return;
+    const steps = deriveNextSteps(result.rows, result.repo_url);
+    this.nextStepsList.textContent = "";
+    if (!steps.length) {
+      this.nextStepsPanel.hidden = true;
+      return;
+    }
+    this.nextStepsPanel.hidden = false;
+    for (const step of steps) {
+      const li = this.doc.createElement("li");
+      li.className = "next-step-item";
+
+      const textCol = this.doc.createElement("div");
+      textCol.className = "next-step-text";
+      const actionEl = this.doc.createElement("span");
+      actionEl.className = "next-step-action";
+      actionEl.textContent = step.action;
+      const basisEl = this.doc.createElement("span");
+      basisEl.className = "next-step-basis";
+      basisEl.textContent = step.basis;
+      textCol.append(actionEl, basisEl);
+
+      const link = this.doc.createElement("a");
+      link.className = "next-step-link";
+      link.href = step.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = step.link_label;
+
+      li.append(textCol, link);
+      this.nextStepsList.append(li);
+    }
   }
 
   getSnapshotList() {

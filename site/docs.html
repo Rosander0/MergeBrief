@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documentation — OSS Onboarding Desk</title>
+    <meta name="description" content="How OSS Onboarding Desk collects six factual contribution signals, handles GitHub rate limits, and exposes read-only Open Agentic Web endpoints.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to documentation</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="wordmark" href="index.html">
+          <svg class="brand-mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="currentColor"/>
+            <path d="M8 10h16M8 16h12M8 22h8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="square"/>
+            <rect x="21" y="20" width="4" height="4" fill="#0f5c6e"/>
+          </svg>
+          <span>OSS Onboarding Desk</span>
+        </a>
+        <nav class="topbar-nav" aria-label="Primary">
+          <a href="index.html#inspector">Inspect</a>
+          <a href="index.html#evidence-ledger">Evidence ledger</a>
+          <a href="docs.html" aria-current="page">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container page-main">
+      <section class="intro" aria-labelledby="docs-title">
+        <h1 id="docs-title">Documentation</h1>
+        <p class="intro-subhead">
+          How signals are collected, how GitHub rate limits are handled, and where the machine-readable Open Agentic Web files live.
+        </p>
+      </section>
+
+      <section class="surface-panel docs-panel" aria-labelledby="signals-heading">
+        <div class="panel-header">
+          <h2 id="signals-heading">Six evidence signals</h2>
+          <p class="panel-meta">No scores, grades, or rankings</p>
+        </div>
+        <div class="table-wrap">
+          <table class="evidence-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-index">#</th>
+                <th scope="col" class="col-signal">Signal</th>
+                <th scope="col" class="col-detail">What is checked</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-index">01</td>
+                <th scope="row" class="col-signal"><span class="signal-label">Contribution guide</span><code class="signal-id">contrib_guide</code></th>
+                <td class="col-detail">Checks GitHub's community profile for a <code>CONTRIBUTING</code> file and quotes its first readable line (skipping HTML license comments).</td>
+              </tr>
+              <tr>
+                <td class="col-index">02</td>
+                <th scope="row" class="col-signal"><span class="signal-label">Sign-off / CLA</span><code class="signal-id">sign_off</code></th>
+                <td class="col-detail">Scans fetched <code>CONTRIBUTING</code>, PR template, and <code>README</code> text for DCO (<code>Signed-off-by</code>, <code>git commit -s</code>) or CLA notices.</td>
+              </tr>
+              <tr>
+                <td class="col-index">03</td>
+                <th scope="row" class="col-signal"><span class="signal-label">How to test</span><code class="signal-id">how_to_test</code></th>
+                <td class="col-detail">Searches <code>CONTRIBUTING</code> and <code>README</code> for runnable test commands (such as <code>npm test</code>, <code>mvn</code>, <code>pytest</code>, <code>go test</code>) or a Testing heading.</td>
+              </tr>
+              <tr>
+                <td class="col-index">04</td>
+                <th scope="row" class="col-signal"><span class="signal-label">Starter issues</span><code class="signal-id">starter_issues</code></th>
+                <td class="col-detail">Counts open issues labeled <code>good first issue</code> and <code>help wanted</code> via GitHub pagination <code>Link</code> headers (2 API calls total).</td>
+              </tr>
+              <tr>
+                <td class="col-index">05</td>
+                <th scope="row" class="col-signal"><span class="signal-label">PR merge time</span><code class="signal-id">merge_time</code></th>
+                <td class="col-detail">Computes median hours from <code>created_at</code> to <code>merged_at</code> across merged PRs in the last 30 closed PRs. Fewer than 5 merged PRs is marked <code>Unknown</code>.</td>
+              </tr>
+              <tr>
+                <td class="col-index">06</td>
+                <th scope="row" class="col-signal"><span class="signal-label">Recent activity</span><code class="signal-id">recent_activity</code></th>
+                <td class="col-detail">Reports the PR number, merge date, and direct link of the most recently merged pull request from the same 30-PR list.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="docs-note">
+          Status rule: <code>Found</code> means direct evidence was observed; <code>Not found</code> means the repository was checked and the item was absent; <code>Unknown</code> means data could not be fetched or sample size was under 5 merged PRs. Missing data is never reported as <code>Not found</code>.
+        </p>
+      </section>
+
+      <section class="surface-panel docs-panel" aria-labelledby="limits-heading">
+        <div class="panel-header">
+          <h2 id="limits-heading">Rate limits, privacy, and BYOK</h2>
+          <p class="panel-meta">No sign-in required</p>
+        </div>
+        <ul class="docs-list">
+          <li><strong>5-call API budget:</strong> Each uncached repository uses at most 5 unauthenticated <code>api.github.com</code> calls (repo metadata, community profile, 30 closed PRs, and two label counts). File text is fetched from <code>raw.githubusercontent.com</code> without consuming API quota.</li>
+          <li><strong>Caching and offline snapshots:</strong> Results cache in browser <code>localStorage</code> for 15 minutes. If GitHub's 60 req/hr unauthenticated limit reaches 0, bundled snapshots (<code>apache/commons-lang</code>, <code>TheAlgorithms/Java</code>, <code>cognizant-ai-labs/agentic-web</code>) remain available offline.</li>
+          <li><strong>Zero-key core, optional assistant:</strong> The ledger and First-PR checklist run deterministically with no AI key. If you open the floating assistant and add a BYOK provider key (Otari, OpenRouter, Gemini, Groq, OpenAI, or Anthropic), your key stays in your browser's <code>localStorage</code> and is sent only to your chosen provider.</li>
+        </ul>
+      </section>
+
+      <section class="surface-panel docs-panel" aria-labelledby="agentic-heading">
+        <div class="panel-header">
+          <h2 id="agentic-heading">Open Agentic Web files and bridge</h2>
+          <p class="panel-meta">MVP Profile 0.3 · read-only actions</p>
+        </div>
+        <p class="docs-note">
+          Other agentic websites can load this site's two-agent network (<code>onboarding_desk_assistant</code> + <code>evidence_inspector</code>) and call its two shared read-only actions (<code>analyze_repo</code>, <code>get_snapshot_list</code>) via the action bridge.
+        </p>
+        <div class="docs-links-grid">
+          <a class="docs-file-card" href="agent-manifest.json">
+            <span class="docs-file-name">agent-manifest.json</span>
+            <span class="docs-file-desc">Published network metadata, BYOK router, peer policy, and action catalog</span>
+          </a>
+          <a class="docs-file-card" href="oss_onboarding_desk.network.json">
+            <span class="docs-file-name">oss_onboarding_desk.network.json</span>
+            <span class="docs-file-desc">Compiled two-agent network definition (built from HOCON source)</span>
+          </a>
+          <a class="docs-file-card" href=".well-known/nsdeploy.json">
+            <span class="docs-file-name">.well-known/nsdeploy.json</span>
+            <span class="docs-file-desc">Agentic linking and discovery metadata</span>
+          </a>
+          <a class="docs-file-card" href="links.json">
+            <span class="docs-file-name">links.json</span>
+            <span class="docs-file-desc">Published named-link bindings for this network</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>OSS Onboarding Desk · Open Agentic Web MVP 0.3 · Runtime Apache-2.0</span>
+        <a href="index.html">Back to inspector</a>
+      </div>
+    </footer>
+  </body>
+</html>

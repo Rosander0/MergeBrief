@@ -29,7 +29,7 @@
         <nav class="topbar-nav" aria-label="Primary">
           <a href="#inspector">Inspect</a>
           <a href="#evidence-ledger">Evidence ledger</a>
-          <a href="#site-docs">Docs</a>
+          <a href="docs.html">Docs</a>
         </nav>
       </div>
     </header>
@@ -72,7 +72,7 @@
         <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
       </section>
 
-      <!-- Section 2: Evidence ledger / demo output -->
+      <!-- Section 2: Evidence ledger & actionable First-PR checklist -->
       <section id="evidence-ledger" class="surface-panel ledger-section" aria-labelledby="ledger-heading">
         <div class="panel-header">
           <h2 id="ledger-heading">Evidence ledger</h2>
@@ -108,6 +108,19 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div id="next-steps-panel" class="next-steps" hidden>
+          <div class="next-steps-head">
+            <div>
+              <h3>What to do next</h3>
+              <p class="panel-meta">Concrete first-PR starting points derived from the six rows above — no score or ranking</p>
+            </div>
+            <button id="open-assistant-from-ledger" class="secondary-btn" type="button">
+              Ask assistant to explain
+            </button>
+          </div>
+          <ol id="next-steps-list" class="next-steps-list"></ol>
         </div>
       </section>
     </main>
@@ -167,14 +180,10 @@
       </div>
     </section>
 
-    <footer id="site-docs" class="site-footer">
+    <footer class="site-footer">
       <div class="container footer-inner">
         <span>OSS Onboarding Desk · Open Agentic Web MVP 0.3 · Runtime Apache-2.0</span>
-        <nav class="footer-docs" aria-label="Technical documentation">
-          <a href="agent-manifest.json">Agent manifest</a>
-          <a href="oss_onboarding_desk.network.json">Network file</a>
-          <a href=".well-known/nsdeploy.json">Discovery</a>
-        </nav>
+        <a href="docs.html">Documentation &amp; manifest</a>
       </div>
     </footer>
   </body>

@@ -295,3 +295,103 @@ export function analyzeRepo(snapshot) {
     analyzeRecentActivity(repoUrl, fetchedAt, mergedPulls),
   ];
 }
+
+// Derive concrete, factual first-PR starting points strictly from the 6 evidence rows.
+// Pure function: no network calls, no scores, grades, rankings, or evaluative language.
+export function deriveNextSteps(rows, repoUrl) {
+  if (!Array.isArray(rows)) return [];
+  const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
+  const base = String(repoUrl || "https://github.com/").replace(/\/+$/, "");
+  const steps = [];
+
+  const guide = byId.contrib_guide;
+  if (guide?.status === "found") {
+    steps.push({
+      id: "read_guide",
+      action: "Read the contribution guide before writing code",
+      basis: "Contribution guide found in repository",
+      link_label: "Open CONTRIBUTING",
+      href: guide.source,
+    });
+  } else if (guide?.status === "not_found") {
+    steps.push({
+      id: "check_readme",
+      action: "Check the repository README and recent merged PRs for local conventions",
+      basis: "No CONTRIBUTING file found",
+      link_label: "Open repository",
+      href: base,
+    });
+  }
+
+  const signOff = byId.sign_off;
+  if (signOff?.status === "found") {
+    steps.push({
+      id: "prepare_signoff",
+      action: "Review the documented DCO sign-off or CLA requirement before submitting",
+      basis: "Sign-off or CLA notice found in documentation",
+      link_label: "Read requirement",
+      href: signOff.source,
+    });
+  }
+
+  const howToTest = byId.how_to_test;
+  if (howToTest?.status === "found") {
+    steps.push({
+      id: "run_tests",
+      action: "Run the documented local test command to confirm your environment works",
+      basis: "Test instructions found in documentation",
+      link_label: "View test instructions",
+      href: howToTest.source,
+    });
+  } else if (howToTest?.status === "not_found") {
+    steps.push({
+      id: "check_ci",
+      action: "Inspect GitHub Actions workflows to see how maintainers run tests",
+      basis: "No test command found in CONTRIBUTING or README",
+      link_label: "Open Actions",
+      href: `${base}/actions`,
+    });
+  }
+
+  const starter = byId.starter_issues;
+  if (starter?.status === "found") {
+    steps.push({
+      id: "pick_starter_issue",
+      action: "Pick an open issue with a starter label and confirm nobody is already working on it",
+      basis: starter.detail,
+      link_label: "Browse starter issues",
+      href: starter.source,
+    });
+  } else if (starter?.status === "not_found") {
+    steps.push({
+      id: "browse_issues",
+      action: "Browse open issues and comment with a short plan before opening a PR",
+      basis: '0 open issues labeled "good first issue" or "help wanted"',
+      link_label: "Open issues",
+      href: `${base}/issues`,
+    });
+  }
+
+  const recent = byId.recent_activity;
+  if (recent?.status === "found") {
+    steps.push({
+      id: "inspect_recent_pr",
+      action: "Read a recently merged PR to see expected scope, commit style, and review format",
+      basis: recent.detail,
+      link_label: "View latest merged PR",
+      href: recent.source,
+    });
+  }
+
+  if (rows.some((r) => r.status === "unknown")) {
+    steps.push({
+      id: "verify_unknowns",
+      action: "Verify rows marked Unknown directly on GitHub before starting work",
+      basis: "One or more signals could not be fetched or had fewer than 5 merged PRs",
+      link_label: "Open repository",
+      href: base,
+    });
+  }
+
+  return steps;
+}

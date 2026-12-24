@@ -27,6 +27,7 @@ export class AssistantMount {
     };
 
     launcher.addEventListener("click", () => setOpen(popup.hidden));
+    document.querySelector("#open-assistant-from-ledger")?.addEventListener("click", () => setOpen(true));
     closeBtn?.addEventListener("click", () => setOpen(false));
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !popup.hidden) {

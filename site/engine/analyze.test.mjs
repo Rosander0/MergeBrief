@@ -206,3 +206,19 @@ test('analyzeRepo is pure: makes no network calls and does not mutate snapshot',
   }
   assert.equal(JSON.stringify(snapshot), before);
 });
+
+import { deriveNextSteps } from './analyze.js';
+
+test('deriveNextSteps produces concrete, verdict-free links for every fixture', () => {
+  for (const name of ['full_repo.json', 'no_guide_repo.json', 'rate_limited_repo.json', 'empty_repo.json', 'apache__commons-lang.json', 'cognizant-ai-labs__agentic-web.json']) {
+    const snap = loadFixture(name);
+    const rows = analyzeRepo(snap);
+    const steps = deriveNextSteps(rows, snap.repo_url);
+    assert.ok(steps.length >= 1, `Expected at least 1 next step for ${name}`);
+    for (const step of steps) {
+      assert.match(step.href, /^https:\/\/github\.com\//);
+      const cleaned = `${step.action} ${step.basis}`.replace(/good first issue/gi, '');
+      assert.doesNotMatch(cleaned, FORBIDDEN_VERDICT_RE, `Evaluative word in next step: ${cleaned}`);
+    }
+  }
+});
