@@ -1,4 +1,4 @@
-// Mounts the browser agent runtime inside the page's assistant section.
+// Mounts the browser agent runtime inside the floating assistant popup.
 // Adapted from skills/agentify-website/templates/site.js (Apache-2.0).
 
 export class AssistantMount {
@@ -7,7 +7,36 @@ export class AssistantMount {
 
   static DIALOGS = {};
 
+  static wirePopup() {
+    const launcher = document.querySelector("#assistant-launcher");
+    const popup = document.querySelector("#assistant");
+    const closeBtn = document.querySelector("#assistant-close");
+    if (!launcher || !popup) return;
+
+    const setOpen = (open) => {
+      popup.hidden = !open;
+      launcher.setAttribute("aria-expanded", open ? "true" : "false");
+      launcher.setAttribute("aria-label", open ? "Close assistant chat" : "Open assistant chat");
+      launcher.classList.toggle("is-open", open);
+      if (open) {
+        const focusTarget = document.querySelector("#ns-input") || document.querySelector("#ns-key") || closeBtn;
+        focusTarget?.focus();
+      } else {
+        launcher.focus();
+      }
+    };
+
+    launcher.addEventListener("click", () => setOpen(popup.hidden));
+    closeBtn?.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !popup.hidden) {
+        setOpen(false);
+      }
+    });
+  }
+
   static async start() {
+    AssistantMount.wirePopup();
     const status = document.querySelector("#assistant-status");
     const siteBase = new URL("./", import.meta.url).href;
     try {
@@ -23,14 +52,14 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key (optional — the evidence table above works without any key). Add a key in AI model settings below."
+        ? "Optional AI provider key required to chat (the ledger works without any key). Add a key in AI model settings below."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
       }
       return booted.engine;
     } catch (error) {
-      status.textContent = "The assistant could not load. You can still use the evidence table directly.";
+      status.textContent = "The assistant could not load. You can still use the ledger directly.";
       console.error("Assistant startup failed", error);
       return null;
     }
