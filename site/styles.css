@@ -89,44 +89,68 @@ input:focus-visible {
   padding: 0 24px;
 }
 
-/* Header section with clean high-contrast divider */
+/* Floating pill header bar */
 .topbar {
-  background: var(--surface);
-  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 16px 24px 0;
+  background: transparent;
+  pointer-events: none;
 }
 
 .topbar-inner {
+  pointer-events: auto;
+  max-width: 1032px;
   min-height: 60px;
+  margin: 0 auto;
+  padding: 10px 28px 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: 9999px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: var(--ink);
   font-size: 16px;
   font-weight: 500;
   line-height: 1;
 }
 .wordmark:hover { color: var(--ink); text-decoration: none; }
+
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--ink);
+  box-shadow: 2px 2px 0 var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 .brand-mark { display: block; flex-shrink: 0; }
 
 .topbar-nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
 }
-.topbar-nav a { color: var(--ink-secondary); }
-.topbar-nav a:hover { color: var(--ink); text-decoration: none; }
+.topbar-nav a { color: var(--ink); }
+.topbar-nav a:hover { color: var(--accent); text-decoration: none; }
 
 /* Main rhythm on 4px scale */
 .page-main {
@@ -967,3 +991,9 @@ body > dialog button { margin-right: 8px; }
 .settings-modal-body .ns-settings { border-top: 0; }
 .settings-modal-body .ns-settings > summary { display: none; }
 .settings-modal-body .ns-settings-body { padding: 0; gap: 10px; }
+
+@media (max-width: 760px) {
+  .topbar { padding: 12px 16px 0; }
+  .topbar-inner { border-radius: 20px; padding: 10px 16px; }
+  .topbar-nav { gap: 16px; }
+}
