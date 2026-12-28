@@ -877,3 +877,93 @@ body > dialog button { margin-right: 8px; }
 @media (max-width: 760px) {
   .contract-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Assistant header actions & separate AI model settings modal popup */
+.assistant-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.settings-trigger-btn {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.settings-trigger-btn:hover { background: #e8e8eb; border-color: rgba(23, 23, 23, 0.3); }
+.settings-trigger-btn:active { transform: scale(0.98); }
+
+/* Keep the chat popup crisp and self-contained without inline settings below */
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 420px; }
+
+/* Separate centered API / AI model settings modal popup */
+.settings-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.settings-modal[hidden] { display: none; }
+
+.settings-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 23, 23, 0.42);
+}
+
+.settings-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 100%);
+  max-height: min(82vh, 720px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+.settings-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+.settings-modal-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.settings-modal-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Inside the dedicated settings modal, remove the redundant outer disclosure summary and top divider */
+.settings-modal-body [data-ns-slot="settings"] { margin-top: 0 !important; }
+.settings-modal-body .ns-settings { border-top: 0; }
+.settings-modal-body .ns-settings > summary { display: none; }
+.settings-modal-body .ns-settings-body { padding: 0; gap: 10px; }

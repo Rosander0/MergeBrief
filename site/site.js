@@ -1,9 +1,10 @@
-// Mounts the browser agent runtime inside the floating assistant popup.
+// Mounts the browser agent runtime inside the floating assistant popup,
+// with AI model & API key settings in a separate modal dialog.
 // Adapted from skills/agentify-website/templates/site.js (Apache-2.0).
 
 export class AssistantMount {
   static GREETING =
-    "I can inspect public GitHub repositories for factual contribution signals (guide, DCO/CLA, test commands, starter issues, PR merge time, and recent merge activity) or list the offline saved snapshots — with direct source links and no scores.";
+    "I can inspect public GitHub repositories for eight sourced pre-PR signals (guide, DCO/CLA, test commands, PR checklist, starter issues, merge speed, external PR acceptance, and recent merges) or list the offline saved snapshots — with direct source links and no scores.";
 
   static DIALOGS = {};
 
@@ -11,15 +12,35 @@ export class AssistantMount {
     const launcher = document.querySelector("#assistant-launcher");
     const popup = document.querySelector("#assistant");
     const closeBtn = document.querySelector("#assistant-close");
+    const settingsBtn = document.querySelector("#open-settings-btn");
+    const settingsModal = document.querySelector("#settings-modal");
+    const settingsCloseBtn = document.querySelector("#settings-modal-close");
     if (!launcher || !popup) return;
 
+    const setSettingsOpen = (open) => {
+      if (!settingsModal) return;
+      settingsModal.hidden = !open;
+      settingsBtn?.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        const details = settingsModal.querySelector(".ns-settings");
+        if (details) details.open = true;
+        const focusTarget = settingsModal.querySelector("#ns-key") || settingsCloseBtn;
+        focusTarget?.focus();
+      } else {
+        settingsBtn?.focus();
+      }
+    };
+
     const setOpen = (open) => {
+      if (!open && settingsModal && !settingsModal.hidden) {
+        setSettingsOpen(false);
+      }
       popup.hidden = !open;
       launcher.setAttribute("aria-expanded", open ? "true" : "false");
       launcher.setAttribute("aria-label", open ? "Close assistant chat" : "Open assistant chat");
       launcher.classList.toggle("is-open", open);
       if (open) {
-        const focusTarget = document.querySelector("#ns-input") || document.querySelector("#ns-key") || closeBtn;
+        const focusTarget = document.querySelector("#ns-input") || closeBtn;
         focusTarget?.focus();
       } else {
         launcher.focus();
@@ -29,8 +50,16 @@ export class AssistantMount {
     launcher.addEventListener("click", () => setOpen(popup.hidden));
     document.querySelector("#open-assistant-from-ledger")?.addEventListener("click", () => setOpen(true));
     closeBtn?.addEventListener("click", () => setOpen(false));
+
+    settingsBtn?.addEventListener("click", () => setSettingsOpen(true));
+    settingsCloseBtn?.addEventListener("click", () => setSettingsOpen(false));
+    settingsModal?.querySelector("[data-settings-close]")?.addEventListener("click", () => setSettingsOpen(false));
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !popup.hidden) {
+      if (event.key !== "Escape") return;
+      if (settingsModal && !settingsModal.hidden) {
+        setSettingsOpen(false);
+      } else if (!popup.hidden) {
         setOpen(false);
       }
     });
@@ -53,7 +82,7 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Optional AI provider key required to chat (the ledger works without any key). Add a key in AI model settings below."
+        ? "Optional BYOK key needed to chat — click AI model settings above to connect a provider."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();

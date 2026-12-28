@@ -176,16 +176,28 @@
           <h2 id="assistant-heading">Ask OSS Onboarding Desk</h2>
           <p class="assistant-popup-meta">Optional BYOK assistant · read-only actions</p>
         </div>
-        <button id="assistant-close" class="assistant-close" type="button" aria-label="Close assistant">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-        </button>
+        <div class="assistant-head-actions">
+          <button
+            id="open-settings-btn"
+            class="settings-trigger-btn"
+            type="button"
+            aria-controls="settings-modal"
+            aria-expanded="false"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            <span>AI model settings</span>
+          </button>
+          <button id="assistant-close" class="assistant-close" type="button" aria-label="Close assistant">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
       </div>
       <div class="assistant-popup-body">
-        <p class="assistant-note">
-          Your messages and tool outputs go only to the AI provider you configure below. All actions are read-only; no sign-in or GitHub tokens are requested.
-        </p>
         <p id="assistant-status" role="status">
           Connecting the assistant… If this message stays, the assistant could not load. You can still use the ledger directly.
         </p>
@@ -195,7 +207,32 @@
             <div data-ns-slot="chat"></div>
             <div data-ns-slot="agents"></div>
           </div>
-          <div data-ns-slot="settings"></div>
+          <div
+            id="settings-modal"
+            class="settings-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="settings-modal-title"
+            hidden
+          >
+            <div class="settings-modal-backdrop" data-settings-close="true"></div>
+            <div class="settings-modal-card">
+              <div class="settings-modal-head">
+                <div>
+                  <h3 id="settings-modal-title">AI model settings</h3>
+                  <p class="assistant-popup-meta">Your API key stays in this browser and is sent only to your chosen provider</p>
+                </div>
+                <button id="settings-modal-close" class="assistant-close" type="button" aria-label="Close AI model settings">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="settings-modal-body">
+                <div data-ns-slot="settings"></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
