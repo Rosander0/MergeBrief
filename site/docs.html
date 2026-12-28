@@ -107,13 +107,15 @@
 
       <section class="surface-panel docs-panel" aria-labelledby="limits-heading">
         <div class="panel-header">
-          <h2 id="limits-heading">Rate limits, privacy, and BYOK</h2>
+          <h2 id="limits-heading">Agent export, rate limits, BYOK, and security</h2>
           <p class="panel-meta">No sign-in required</p>
         </div>
         <ul class="docs-list">
+          <li><strong>Pre-PR brief &amp; comparison:</strong> Click <code>Copy brief for AI agent</code> to copy a sourced, prompt-injection-safe Markdown brief for coding agents, or pin up to 4 repositories (or click <code>Compare all 3</code>) for side-by-side comparison.</li>
           <li><strong>5-call API budget:</strong> Each uncached repository uses at most 5 unauthenticated <code>api.github.com</code> calls (repo metadata, community profile, 30 closed PRs, and two label counts). File text is fetched from <code>raw.githubusercontent.com</code> without consuming API quota.</li>
           <li><strong>Caching and offline snapshots:</strong> Results cache in browser <code>localStorage</code> for 15 minutes. If GitHub's 60 req/hr unauthenticated limit reaches 0, bundled snapshots (<code>apache/commons-lang</code>, <code>TheAlgorithms/Java</code>, <code>cognizant-ai-labs/agentic-web</code>) remain available offline.</li>
-          <li><strong>Zero-key core, optional assistant:</strong> The ledger and First-PR checklist run deterministically with no AI key. If you open the floating assistant and add a BYOK provider key (Otari, OpenRouter, Gemini, Groq, OpenAI, or Anthropic), your key stays in your browser's <code>localStorage</code> and is sent only to your chosen provider.</li>
+          <li><strong>Zero-key core, optional BYOK modal:</strong> Everything on the page works with no AI key. Opening the floating assistant and clicking <code>AI model settings</code> opens a separate modal for your own BYOK key (Otari, OpenRouter, Gemini, Groq, OpenAI, or Anthropic); keys stay in browser <code>localStorage</code> and go only to your chosen provider.</li>
+          <li><strong>Client-side security:</strong> Static pages enforce a strict <code>Content-Security-Policy</code> (<code>script-src 'self'</code>, <code>frame-ancestors 'none'</code>), HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>textContent</code>-only rendering, <code>https://github.com/</code> link validation, and isolated cross-origin bridge calls (<code>storage: null</code>).</li>
         </ul>
       </section>
 

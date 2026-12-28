@@ -184,7 +184,7 @@ Requires **Node.js 22+** only (no `npm install`).
 git clone https://github.com/Rosander0/oss-onboarding-desk.git
 cd oss-onboarding-desk
 
-# 2. Run all 16 unit + action-parity tests (pure engine, mocked GitHub fetcher, snapshots, bridge parity)
+# 2. Run all 17 unit + action-parity tests (pure engine, mocked GitHub fetcher, snapshots, bridge parity)
 node --test "site/engine/*.test.mjs"
 
 # 3. Serve locally with required CORS & sandbox-worker CSP headers
@@ -208,11 +208,12 @@ CONFORMANCE_GEMINI_API_KEY="AIza..." \
   node ../agentic-web/conformance/check_site.mjs https://oss-onboarding-desk.vercel.app/
 ```
 
-### Privacy & BYOK
+### Security, Privacy & BYOK
 
-* The desk requires **no sign-in** and ships **no embedded or hosted API keys**.
-* When you optionally open the floating assistant popup and enter a BYOK key (Otari, OpenRouter, Gemini, Groq, OpenAI, or Anthropic), your key stays in your browser's `localStorage` and messages/tool outputs go directly to the provider you chose.
-* When testing locally on `127.0.0.1` / `localhost`, delete any saved setup under **Advanced settings (optional)** and close the tab when finished.
+* **Zero sign-in & zero hosted keys:** No backend, no database, and no embedded secrets. The deterministic desk works offline with bundled snapshots.
+* **Separate BYOK settings modal:** Click the floating chat button → **AI model settings** to configure your own provider key (Otari, OpenRouter, Gemini, Groq, OpenAI, or Anthropic) in a centered modal; keys stay in browser `localStorage` and go only to your chosen provider.
+* **Client-side hardening (`site/vercel.json`):** Strict `Content-Security-Policy` (`script-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`), HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `textContent`-only DOM rendering, `safeGitHubUrl` (`https://github.com/`-only) link guard, and `storage: null` isolation on cross-origin bridge calls.
+* **Local testing tip:** When testing on `127.0.0.1` / `localhost`, delete any saved setup under **Advanced settings (optional)** and close the tab when finished.
 
 ---
 
@@ -222,11 +223,11 @@ CONFORMANCE_GEMINI_API_KEY="AIza..." \
 | :--- | :--- |
 | `site/index.html`, `docs.html`, `styles.css`, `app.js`, `favicon.svg` | Zero-key Swiss minimal UI, Pre-PR agent brief export, side-by-side comparison, and documentation page |
 | `site/engine/analyze.js`, `github.js`, `snapshots.js` | Pure 8-signal analyzer, 5-call GitHub fetcher with cache/rate-limit handling, and bundled snapshot service |
-| `site/engine/fixtures/*.json`, `*.test.mjs` | 3 real snapshots + 4 synthetic edge-case fixtures + 16 `node:test` tests |
+| `site/engine/fixtures/*.json`, `*.test.mjs` | 3 real snapshots + 4 synthetic edge-case fixtures + 17 `node:test` tests |
 | `site/oss_onboarding_desk.hocon`, `.network.json`, `agent-manifest.json`, `links.json`, `.well-known/` | Compiled 2-agent Open Agentic Web network bundle and discovery files |
-| `site/site.js`, `site-actions.js`, `bridge/*` | Floating circular assistant mount, same-page read actions, and cross-origin read-only action bridge |
+| `site/site.js`, `site-actions.js`, `bridge/*` | Floating circular assistant mount with separate centered AI model settings modal, same-page read actions, and isolated cross-origin read-only bridge |
 | `site/runtime/` | Unchanged Apache-2.0 browser runtime from `cognizant-ai-labs/agentic-web` |
-| `site/vercel.json` | Static CORS headers for public agent files and strict CSP for `runtime/sandbox-worker.js` |
+| `site/vercel.json` | Static CORS headers for public agent files, strict page CSP & browser security headers, and `runtime/sandbox-worker.js` CSP |
 | `NOTICES.md`, `SUBMISSION.md` | Apache-2.0 attribution, third-party API terms, and hackathon submission kit |
 
 ---
