@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Documentation — OSS Onboarding Desk</title>
-    <meta name="description" content="How OSS Onboarding Desk collects eight factual pre-PR signals, handles GitHub rate limits, and exposes read-only Open Agentic Web endpoints.">
+    <title>Documentation — MergeBrief</title>
+    <meta name="description" content="How MergeBrief collects eight factual pre-PR signals, handles GitHub rate limits, and exposes read-only Open Agentic Web endpoints.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
               <rect x="21" y="20" width="5" height="5" fill="#38bdf8"/>
             </svg>
           </span>
-          <span>OSS Onboarding Desk</span>
+          <span>MergeBrief</span>
         </a>
         <nav class="topbar-nav" aria-label="Primary">
           <a href="index.html#inspector">Inspect</a>
@@ -115,7 +115,7 @@
           <li><strong>5-call API budget:</strong> Each uncached repository uses at most 5 unauthenticated <code>api.github.com</code> calls (repo metadata, community profile, 30 closed PRs, and two label counts). File text is fetched from <code>raw.githubusercontent.com</code> without consuming API quota.</li>
           <li><strong>Caching and offline snapshots:</strong> Results cache in browser <code>localStorage</code> for 15 minutes. If GitHub's 60 req/hr unauthenticated limit reaches 0, bundled snapshots (<code>apache/commons-lang</code>, <code>TheAlgorithms/Java</code>, <code>cognizant-ai-labs/agentic-web</code>) remain available offline.</li>
           <li><strong>Zero-key core, optional BYOK modal:</strong> Everything on the page works with no AI key. Opening the floating assistant and clicking <code>AI model settings</code> opens a separate modal for your own BYOK key (Otari, OpenRouter, Gemini, Groq, OpenAI, or Anthropic); keys stay in browser <code>localStorage</code> and go only to your chosen provider.</li>
-          <li><strong>Client-side security:</strong> Static pages enforce a strict <code>Content-Security-Policy</code> (<code>script-src 'self'</code>, <code>frame-ancestors 'none'</code>), HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>textContent</code>-only rendering, <code>https://github.com/</code> link validation, and isolated cross-origin bridge calls (<code>storage: null</code>).</li>
+          <li><strong>Client-side security:</strong> Static pages enforce a strict <code>Content-Security-Policy</code> (<code>script-src 'self'</code>, <code>frame-ancestors 'none'</code>, single-partner <code>frame-src</code>), HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>textContent</code>-only rendering, <code>https://github.com/</code> link validation, and isolated cross-origin bridge calls (<code>storage: null</code>).</li>
         </ul>
       </section>
 
@@ -125,15 +125,15 @@
           <p class="panel-meta">MVP Profile 0.3 · read-only actions</p>
         </div>
         <p class="docs-note">
-          Other agentic websites can load this site's two-agent network (<code>onboarding_desk_assistant</code> + <code>evidence_inspector</code>) and call its two shared read-only actions (<code>analyze_repo</code>, <code>get_snapshot_list</code>) via the action bridge.
+          Other agentic websites can load MergeBrief's two-agent network (<code>mergebrief_assistant</code> + <code>evidence_inspector</code>) and call its two shared read-only actions (<code>analyze_repo</code>, <code>get_snapshot_list</code>) via the action bridge. MergeBrief can also call partner site <a href="https://muratbhh222-hub.github.io/already-decided/" target="_blank" rel="noopener noreferrer">Already Decided</a> (after visitor consent) to check repository ADRs and closed-not-planned issues. Deep-link any repo directly via <code>?repo=owner/repo</code>.
         </p>
         <div class="docs-links-grid">
           <a class="docs-file-card" href="agent-manifest.json">
             <span class="docs-file-name">agent-manifest.json</span>
             <span class="docs-file-desc">Published network metadata, BYOK router, peer policy, and action catalog</span>
           </a>
-          <a class="docs-file-card" href="oss_onboarding_desk.network.json">
-            <span class="docs-file-name">oss_onboarding_desk.network.json</span>
+          <a class="docs-file-card" href="mergebrief.network.json">
+            <span class="docs-file-name">mergebrief.network.json</span>
             <span class="docs-file-desc">Compiled two-agent network definition (built from HOCON source)</span>
           </a>
           <a class="docs-file-card" href=".well-known/nsdeploy.json">
@@ -150,7 +150,7 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>OSS Onboarding Desk · Open Agentic Web MVP 0.3 · Runtime Apache-2.0</span>
+        <span>MergeBrief · Open Agentic Web MVP 0.3 · Runtime Apache-2.0</span>
         <a href="index.html">Back to inspector</a>
       </div>
     </footer>

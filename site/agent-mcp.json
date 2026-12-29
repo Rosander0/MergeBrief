@@ -1,7 +1,7 @@
 {
   "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "oss_onboarding_desk",
-  "front_man": "onboarding_desk_assistant",
+  "network": "mergebrief",
+  "front_man": "mergebrief_assistant",
   "available": false,
   "reason": "This is a static bundle; a public MCP facade requires an application host."
 }

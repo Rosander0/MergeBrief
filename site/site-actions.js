@@ -1,4 +1,4 @@
-// Registers OSS Onboarding Desk's read-only operations with the browser agent runtime.
+// Registers MergeBrief's read-only operations with the browser agent runtime.
 // Shares the same underlying service and visible page controller as the manual UI.
 
 import { DeskApp } from "./app.js";
@@ -47,7 +47,7 @@ class SiteActions {
     return {
       name: "get_snapshot_list",
       description:
-        "List the bundled saved repository snapshots available offline on OSS Onboarding Desk, the currently displayed repository on the page, and the desk's factual scope and limitations. Changes nothing.",
+        "List the bundled saved repository snapshots available offline on MergeBrief, the currently displayed repository on the page, and the desk's factual scope and limitations. Changes nothing.",
       effect: "read",
       inputSchema: {
         type: "object",

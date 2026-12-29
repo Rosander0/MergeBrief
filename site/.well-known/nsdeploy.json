@@ -2,13 +2,13 @@
   "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "oss_onboarding_desk",
-      "front_man": "onboarding_desk_assistant",
+      "network": "mergebrief",
+      "front_man": "mergebrief_assistant",
       "aliases": [
-        "oss_onboarding_desk",
-        "onboarding_desk_assistant"
+        "mergebrief",
+        "mergebrief_assistant"
       ],
-      "url": "oss_onboarding_desk"
+      "url": "mergebrief"
     }
   ],
   "imports": [],

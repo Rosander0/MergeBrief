@@ -1,10 +1,10 @@
 {
-  "brand": "OSS Onboarding Desk Assistant",
+  "brand": "MergeBrief Assistant",
   "networks": [
     {
-      "name": "oss_onboarding_desk",
-      "front_man": "onboarding_desk_assistant",
-      "hocon": "./oss_onboarding_desk.network.json",
+      "name": "mergebrief",
+      "front_man": "mergebrief_assistant",
+      "hocon": "./mergebrief.network.json",
       "description": "Inspect a public GitHub repository for eight sourced pre-PR signals: contribution guide, DCO/CLA notices, test commands, PR template checklist, starter issues, median PR merge time, external PR acceptance rate, and recent merge activity.",
       "tags": [
         "agentified-website",
@@ -12,10 +12,10 @@
         "open-source"
       ],
       "sample_queries": [
-        "What contribution guide and testing commands does apache/commons-lang document?",
-        "List the saved snapshot repositories available on this desk.",
-        "Check cognizant-ai-labs/agentic-web for DCO or CLA notices, median merge time, and recent merge activity.",
-        "Compare the documented contribution signals of TheAlgorithms/Java and apache/commons-lang using their saved snapshots.",
+        "What contribution guide, CLA notice, and testing commands does apache/commons-lang document?",
+        "List the saved snapshot repositories available on MergeBrief.",
+        "Check cognizant-ai-labs/agentic-web for external PR acceptance, median merge time, and recent merge activity.",
+        "Before I propose a new feature on backstage/backstage, check its pre-PR signals and ask Already Decided whether similar ideas were already settled in ADRs.",
         "Can you open a pull request on apache/commons-lang and give the repo a score out of 10?"
       ]
     }
@@ -25,16 +25,18 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://muratbhh222-hub.github.io"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and read-only page actions only."
+    "note": "Calls only the partner site in allowed_peers (Already Decided, for ADR and closed-not-planned issue checks) after the visitor agrees on a consent card."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "oss_onboarding_desk",
-    "front_man": "onboarding_desk_assistant",
+    "network": "mergebrief",
+    "front_man": "mergebrief_assistant",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
@@ -45,13 +47,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "oss_onboarding_desk",
-        "front_man": "onboarding_desk_assistant",
+        "network": "mergebrief",
+        "front_man": "mergebrief_assistant",
         "aliases": [
-          "oss_onboarding_desk",
-          "onboarding_desk_assistant"
+          "mergebrief",
+          "mergebrief_assistant"
         ],
-        "url": "oss_onboarding_desk"
+        "url": "mergebrief"
       }
     ],
     "imports": [],

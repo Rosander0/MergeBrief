@@ -58,10 +58,21 @@ export async function loadBundledSnapshot(owner, repo, { fetchImpl = globalThis.
   return resp.json();
 }
 
+export const PARTNER_SITES = [
+  {
+    name: "Already Decided",
+    url: "https://muratbhh222-hub.github.io/already-decided/",
+    network_url: "https://muratbhh222-hub.github.io/already-decided/already_decided",
+    purpose: "Checks a public GitHub repository's ADRs and closed-not-planned issues for prior maintainer decisions.",
+  },
+];
+
 export function listSnapshots() {
   return {
     ok: true,
+    site: "MergeBrief",
     snapshots: BUNDLED_SNAPSHOTS.map(({ slug, repo_url, summary }) => ({ slug, repo_url, summary })),
+    partners: PARTNER_SITES,
     limitations: SITE_LIMITATIONS,
   };
 }

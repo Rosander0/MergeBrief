@@ -1,4 +1,4 @@
-// Deterministic, zero-key OSS Onboarding Desk page controller.
+// Deterministic, zero-key MergeBrief page controller.
 // Renders 8 sourced pre-PR signals, repo-specific contract export for AI agents, and side-by-side comparison.
 
 import { formatAgentBrief } from "./engine/analyze.js";
@@ -30,6 +30,8 @@ class DeskPage {
     this.contractPanel = doc.querySelector("#contract-panel");
     this.contractGates = doc.querySelector("#contract-gates");
     this.copyBriefBtn = doc.querySelector("#copy-brief-btn");
+    this.copyJsonBtn = doc.querySelector("#copy-json-btn");
+    this.copyLinkBtn = doc.querySelector("#copy-link-btn");
     this.pinCompareBtn = doc.querySelector("#pin-compare-btn");
     this.compareAllBtn = doc.querySelector("#compare-snapshots-btn");
     this.compareSection = doc.querySelector("#compare-section");
@@ -43,6 +45,8 @@ class DeskPage {
       this.analyze(this.input.value);
     });
     this.copyBriefBtn?.addEventListener("click", () => this.copyAgentBrief());
+    this.copyJsonBtn?.addEventListener("click", () => this.copyJsonBrief());
+    this.copyLinkBtn?.addEventListener("click", () => this.copyShareLink());
     this.pinCompareBtn?.addEventListener("click", () => this.togglePinCurrent());
     this.compareAllBtn?.addEventListener("click", () => this.compareAllSnapshots());
     this.clearCompareBtn?.addEventListener("click", () => {
@@ -107,6 +111,7 @@ class DeskPage {
       this.pinned.set(result.slug.toLowerCase(), result);
       this.renderComparison();
     }
+    this.syncUrl(result.slug, result.source_mode);
     this.renderResult(result);
     return result;
   }
@@ -299,21 +304,61 @@ class DeskPage {
     }
   }
 
-  async copyAgentBrief() {
-    if (!this.lastResult || !this.copyBriefBtn) return;
-    const brief = formatAgentBrief(this.lastResult);
+  syncUrl(slug, sourceMode) {
+    if (typeof window === "undefined" || !slug) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("repo", slug);
+      if (sourceMode === "snapshot") url.searchParams.set("mode", "snapshot");
+      else url.searchParams.delete("mode");
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore history API errors in restricted contexts.
+    }
+  }
+
+  async copyTextWithFeedback(button, text, copiedLabel) {
+    if (!button) return;
     try {
       if (navigator?.clipboard?.writeText) {
-        await navigator.clipboard.writeText(brief);
+        await navigator.clipboard.writeText(text);
       }
-      const prev = this.copyBriefBtn.textContent;
-      this.copyBriefBtn.textContent = "Brief copied";
+      const prev = button.textContent;
+      button.textContent = copiedLabel;
       setTimeout(() => {
-        if (this.copyBriefBtn) this.copyBriefBtn.textContent = prev;
+        if (button) button.textContent = prev;
       }, 1800);
     } catch {
-      this.copyBriefBtn.textContent = "Copy unavailable";
+      button.textContent = "Copy unavailable";
     }
+  }
+
+  async copyAgentBrief() {
+    if (!this.lastResult) return;
+    await this.copyTextWithFeedback(this.copyBriefBtn, formatAgentBrief(this.lastResult), "Brief copied");
+  }
+
+  async copyJsonBrief() {
+    if (!this.lastResult) return;
+    const payload = {
+      tool: "MergeBrief",
+      slug: this.lastResult.slug,
+      repo_url: this.lastResult.repo_url,
+      fetched_at: this.lastResult.fetched_at,
+      source_mode: this.lastResult.source_mode,
+      pr_checklist_items: this.lastResult.pr_checklist_items || [],
+      rows: this.lastResult.rows,
+    };
+    await this.copyTextWithFeedback(this.copyJsonBtn, JSON.stringify(payload, null, 2) + "\n", "JSON copied");
+  }
+
+  async copyShareLink() {
+    if (!this.lastResult || typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("repo", this.lastResult.slug);
+    if (this.lastResult.source_mode === "snapshot") url.searchParams.set("mode", "snapshot");
+    else url.searchParams.delete("mode");
+    await this.copyTextWithFeedback(this.copyLinkBtn, url.href, "Link copied");
   }
 
   togglePinCurrent() {
@@ -499,7 +544,14 @@ export class DeskApp {
     if (typeof document === "undefined") return null;
     if (!DeskApp.page) {
       DeskApp.page = new DeskPage(document);
-      DeskApp.page.analyze("cognizant-ai-labs/agentic-web", { preferSnapshot: true });
+      const params = new URLSearchParams(window.location.search);
+      const requestedRepo = params.get("repo");
+      const requestedMode = params.get("mode");
+      if (requestedRepo && requestedRepo.trim()) {
+        DeskApp.page.analyze(requestedRepo.trim(), { preferSnapshot: requestedMode === "snapshot" });
+      } else {
+        DeskApp.page.analyze("cognizant-ai-labs/agentic-web", { preferSnapshot: true });
+      }
     }
     return DeskApp.page;
   }

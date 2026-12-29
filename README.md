@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="site/favicon.svg" alt="OSS Onboarding Desk mark" width="48" height="48" />
-  <h1>OSS Onboarding Desk</h1>
+  <img src="site/favicon.svg" alt="MergeBrief mark" width="48" height="48" />
+  <h1>MergeBrief</h1>
   <p><strong>Pre-PR repository intelligence for public GitHub repositories.</strong><br/>Eight deterministic, sourced signals — external PR acceptance, merge speed, CLA/DCO gates, test commands, and extracted PR checklists — ready for developers and peer AI agents.</p>
 
   <p>
@@ -34,7 +34,7 @@ Before spending hours writing a pull request for an unfamiliar open-source repos
 | :--- | :--- |
 | **Manual GitHub tab-hopping** | Clicking across `CONTRIBUTING.md`, `README.md`, `.github/pull_request_template.md`, labels, and closed PRs on every unfamiliar repo. |
 | **General LLM chat** | Burns 10–15 tool calls, hallucinates outdated commands from training data, or risks prompt injection from untrusted markdown. |
-| **OSS Onboarding Desk** | **5 unauthenticated GitHub API calls** (or **0** from cache/snapshots), pure deterministic extraction, verbatim source-cited quotes, 1-click **Copy brief for AI agent**, side-by-side comparison, and a read-only **Open Agentic Web peer bridge**. |
+| **MergeBrief** | **5 unauthenticated GitHub API calls** (or **0** from cache/snapshots), pure deterministic extraction, verbatim source-cited quotes, 1-click **Copy brief for AI agent**, side-by-side comparison, and a read-only **Open Agentic Web peer bridge**. |
 
 > [!NOTE]
 > **No scores, grades, rankings, or verdicts.** Every row cites a direct GitHub URL, quotes a verbatim excerpt (≤ 200 chars, skipping HTML license comments), and marks missing or under-sampled data strictly as `Unknown` — never `Not found`. No sign-in or AI key is required.
@@ -60,7 +60,7 @@ Before spending hours writing a pull request for an unfamiliar open-source repos
 
 ## Example Output (Real Snapshot: `apache/commons-lang`)
 
-Click **Copy brief for AI agent** on any inspected repo to copy a compact, prompt-injection-safe Markdown brief ready for Claude Code, Cursor, or Antigravity:
+Click **Copy brief for AI agent** (or **Copy JSON** / **Copy link** for shareable `?repo=owner/repo` URLs) on any inspected repo to copy a compact, prompt-injection-safe Markdown brief ready for Claude Code, Cursor, or Antigravity:
 
 <details>
 <summary>View real exported Pre-PR brief for <code>apache/commons-lang</code></summary>
@@ -116,7 +116,7 @@ flowchart LR
 
   subgraph Surfaces["Three Interfaces"]
     UI["Zero-Key UI (app.js)\n8-Row Ledger · Agent Export\nSide-by-Side Compare"]
-    BOT["Optional 2-Agent BYOK Popup\nonboarding_desk_assistant\n-> evidence_inspector"]
+    BOT["Optional 2-Agent BYOK Popup\nmergebrief_assistant\n-> evidence_inspector"]
     BRIDGE["Read-Only Peer Bridge\nbridge/action-bridge.html\ncallerOrigins: ['*']"]
   end
 
@@ -132,11 +132,16 @@ flowchart LR
 
 ---
 
-## Connect as a Peer Agent Site
+## Cross-Origin Peer Composition
 
-OSS Onboarding Desk publishes a CORS-enabled Open Agentic Web (MVP 0.3) bundle and exposes two read-only actions (`analyze_repo`, `get_snapshot_list`) to any calling origin (`callerOrigins: ["*"]`):
+MergeBrief works on both sides of the Open Agentic Web:
 
-* **Published network URL:** `https://oss-onboarding-desk.vercel.app/oss_onboarding_desk`
+* **Calls partner site (after visitor consent):** When a visitor asks whether an idea or architecture change was already settled in ADRs or closed-not-planned issues, `mergebrief_assistant` calls [**Already Decided**](https://muratbhh222-hub.github.io/already-decided/) (`https://muratbhh222-hub.github.io/already-decided/already_decided`) on its own origin after the visitor approves the consent card.
+* **Callable by any peer site:**
+
+MergeBrief publishes a CORS-enabled Open Agentic Web (MVP 0.3) bundle and exposes two read-only actions (`analyze_repo`, `get_snapshot_list`) to any calling origin (`callerOrigins: ["*"]`):
+
+* **Published network URL:** `https://oss-onboarding-desk.vercel.app/mergebrief`
 * **Manifest:** `https://oss-onboarding-desk.vercel.app/agent-manifest.json`
 * **Discovery:** `https://oss-onboarding-desk.vercel.app/.well-known/nsdeploy.json`
 
@@ -150,16 +155,16 @@ To call it from another agentic website:
 ```hocon
 // In your .hocon network
 "link_labels": {
-  "https://oss-onboarding-desk.vercel.app/oss_onboarding_desk": "OSS Onboarding Desk Assistant"
+  "https://oss-onboarding-desk.vercel.app/mergebrief": "MergeBrief Assistant"
 }
-// Add "https://oss-onboarding-desk.vercel.app/oss_onboarding_desk" to a calling agent's "tools" list
+// Add "https://oss-onboarding-desk.vercel.app/mergebrief" to a calling agent's "tools" list
 ```
 
 Verify peer reachability from your origin:
 
 ```bash
 node skills/agentify-website/scripts/check_partner.mjs \
-  https://oss-onboarding-desk.vercel.app/oss_onboarding_desk \
+  https://oss-onboarding-desk.vercel.app/mergebrief \
   --origin https://your-site.example
 ```
 
@@ -197,7 +202,7 @@ node ../agentic-web/skills/agentify-website/scripts/serve_site.mjs ./site --port
 ```bash
 # Verify compiled .network.json, .well-known/*, and bridge/ are up to date (0 warnings)
 node ../agentic-web/skills/agentify-website/scripts/build_network.mjs \
-  ./site/oss_onboarding_desk.hocon \
+  ./site/mergebrief.hocon \
   --manifest ./site/agent-manifest.json --check
 
 # Run Stage 1 conformance against the live Vercel deployment
@@ -224,7 +229,7 @@ CONFORMANCE_GEMINI_API_KEY="AIza..." \
 | `site/index.html`, `docs.html`, `styles.css`, `app.js`, `favicon.svg` | Zero-key Swiss minimal UI, Pre-PR agent brief export, side-by-side comparison, and documentation page |
 | `site/engine/analyze.js`, `github.js`, `snapshots.js` | Pure 8-signal analyzer, 5-call GitHub fetcher with cache/rate-limit handling, and bundled snapshot service |
 | `site/engine/fixtures/*.json`, `*.test.mjs` | 3 real snapshots + 4 synthetic edge-case fixtures + 17 `node:test` tests |
-| `site/oss_onboarding_desk.hocon`, `.network.json`, `agent-manifest.json`, `links.json`, `.well-known/` | Compiled 2-agent Open Agentic Web network bundle and discovery files |
+| `site/mergebrief.hocon`, `.network.json`, `agent-manifest.json`, `links.json`, `.well-known/` | Compiled 2-agent Open Agentic Web network bundle and discovery files |
 | `site/site.js`, `site-actions.js`, `bridge/*` | Floating circular assistant mount with separate centered AI model settings modal, same-page read actions, and isolated cross-origin read-only bridge |
 | `site/runtime/` | Unchanged Apache-2.0 browser runtime from `cognizant-ai-labs/agentic-web` |
 | `site/vercel.json` | Static CORS headers for public agent files, strict page CSP & browser security headers, and `runtime/sandbox-worker.js` CSP |

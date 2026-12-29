@@ -1,4 +1,4 @@
-// Shares OSS Onboarding Desk's two read-only actions with any calling agent website.
+// Shares MergeBrief's two read-only actions with any calling agent website.
 // Both reads return only public GitHub repository facts and bundled public snapshots.
 
 import { analyzeRepository, listSnapshots } from "../engine/snapshots.js";
@@ -46,7 +46,7 @@ class BridgeActions {
     return {
       name: "get_snapshot_list",
       description:
-        "List the bundled saved repository snapshots available offline on OSS Onboarding Desk, along with the desk's factual scope and limitations. Changes nothing.",
+        "List the bundled saved repository snapshots available offline on MergeBrief, along with the desk's factual scope and limitations. Changes nothing.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
