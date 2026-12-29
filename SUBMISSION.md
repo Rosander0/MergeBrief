@@ -1,7 +1,7 @@
 # Open Agentic Web Challenge — Submission Kit
 
 - **Live URL:** https://mergebrief.vercel.app/
-- **Source Repository:** https://github.com/Rosander0/oss-onboarding-desk
+- **Source Repository:** https://github.com/Rosander0/mergebrief
 - **Published Network URL (peer-callable):** https://mergebrief.vercel.app/mergebrief
 - **Documentation & Machine-Readable Endpoints:** https://mergebrief.vercel.app/docs.html
 - **Shared Community Tool (Upstream PR):** https://github.com/cognizant-ai-labs/agentic-web/pull/368

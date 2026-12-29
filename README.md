@@ -186,8 +186,8 @@ Requires **Node.js 22+** only (no `npm install`).
 
 ```bash
 # 1. Clone
-git clone https://github.com/Rosander0/oss-onboarding-desk.git
-cd oss-onboarding-desk
+git clone https://github.com/Rosander0/mergebrief.git
+cd mergebrief
 
 # 2. Run all 17 unit + action-parity tests (pure engine, mocked GitHub fetcher, snapshots, bridge parity)
 node --test "site/engine/*.test.mjs"
