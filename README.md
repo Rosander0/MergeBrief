@@ -4,7 +4,7 @@
   <p><strong>Pre-PR repository intelligence for public GitHub repositories.</strong><br/>Eight deterministic, sourced signals — external PR acceptance, merge speed, CLA/DCO gates, test commands, and extracted PR checklists — ready for developers and peer AI agents.</p>
 
   <p>
-    <a href="https://oss-onboarding-desk.vercel.app/"><img src="https://img.shields.io/badge/live-oss--onboarding--desk.vercel.app-0f5c6e?style=flat-square" alt="Live Demo" /></a>
+    <a href="https://mergebrief.vercel.app/"><img src="https://img.shields.io/badge/live-mergebrief.vercel.app-0f5c6e?style=flat-square" alt="Live Demo" /></a>
     <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md"><img src="https://img.shields.io/badge/Open_Agentic_Web-MVP_0.3-171717?style=flat-square" alt="Open Agentic Web MVP 0.3" /></a>
     <a href="#verification--conformance"><img src="https://img.shields.io/badge/Stage_1_Conformance-PASS-15803d?style=flat-square" alt="Stage 1 Conformance PASS" /></a>
     <img src="https://img.shields.io/badge/npm_dependencies-0-525252?style=flat-square" alt="Zero npm dependencies" />
@@ -14,8 +14,8 @@
   </p>
 
   <p>
-    <a href="https://oss-onboarding-desk.vercel.app/">Live Desk</a> ·
-    <a href="https://oss-onboarding-desk.vercel.app/docs.html">Documentation</a> ·
+    <a href="https://mergebrief.vercel.app/">Live Desk</a> ·
+    <a href="https://mergebrief.vercel.app/docs.html">Documentation</a> ·
     <a href="#eight-pre-pr-signals">Signals</a> ·
     <a href="#architecture">Architecture</a> ·
     <a href="#connect-as-a-peer-agent-site">Peer Bridge</a> ·
@@ -141,30 +141,30 @@ MergeBrief works on both sides of the Open Agentic Web:
 
 MergeBrief publishes a CORS-enabled Open Agentic Web (MVP 0.3) bundle and exposes two read-only actions (`analyze_repo`, `get_snapshot_list`) to any calling origin (`callerOrigins: ["*"]`):
 
-* **Published network URL:** `https://oss-onboarding-desk.vercel.app/mergebrief`
-* **Manifest:** `https://oss-onboarding-desk.vercel.app/agent-manifest.json`
-* **Discovery:** `https://oss-onboarding-desk.vercel.app/.well-known/nsdeploy.json`
+* **Published network URL:** `https://mergebrief.vercel.app/mergebrief`
+* **Manifest:** `https://mergebrief.vercel.app/agent-manifest.json`
+* **Discovery:** `https://mergebrief.vercel.app/.well-known/nsdeploy.json`
 
 To call it from another agentic website:
 
 ```json
 // In your agent-manifest.json
-"allowed_peers": ["https://oss-onboarding-desk.vercel.app"]
+"allowed_peers": ["https://mergebrief.vercel.app"]
 ```
 
 ```hocon
 // In your .hocon network
 "link_labels": {
-  "https://oss-onboarding-desk.vercel.app/mergebrief": "MergeBrief Assistant"
+  "https://mergebrief.vercel.app/mergebrief": "MergeBrief Assistant"
 }
-// Add "https://oss-onboarding-desk.vercel.app/mergebrief" to a calling agent's "tools" list
+// Add "https://mergebrief.vercel.app/mergebrief" to a calling agent's "tools" list
 ```
 
 Verify peer reachability from your origin:
 
 ```bash
 node skills/agentify-website/scripts/check_partner.mjs \
-  https://oss-onboarding-desk.vercel.app/mergebrief \
+  https://mergebrief.vercel.app/mergebrief \
   --origin https://your-site.example
 ```
 
@@ -206,11 +206,11 @@ node ../agentic-web/skills/agentify-website/scripts/build_network.mjs \
   --manifest ./site/agent-manifest.json --check
 
 # Run Stage 1 conformance against the live Vercel deployment
-node ../agentic-web/conformance/check_site.mjs https://oss-onboarding-desk.vercel.app/ --scripted-only
+node ../agentic-web/conformance/check_site.mjs https://mergebrief.vercel.app/ --scripted-only
 
 # Optional: include live P2 model verification with your own provider key
 CONFORMANCE_GEMINI_API_KEY="AIza..." \
-  node ../agentic-web/conformance/check_site.mjs https://oss-onboarding-desk.vercel.app/
+  node ../agentic-web/conformance/check_site.mjs https://mergebrief.vercel.app/
 ```
 
 ### Security, Privacy & BYOK

@@ -1,9 +1,9 @@
 # Open Agentic Web Challenge — Submission Kit
 
-- **Live URL:** https://oss-onboarding-desk.vercel.app/
+- **Live URL:** https://mergebrief.vercel.app/
 - **Source Repository:** https://github.com/Rosander0/oss-onboarding-desk
-- **Published Network URL (peer-callable):** https://oss-onboarding-desk.vercel.app/mergebrief
-- **Documentation & Machine-Readable Endpoints:** https://oss-onboarding-desk.vercel.app/docs.html
+- **Published Network URL (peer-callable):** https://mergebrief.vercel.app/mergebrief
+- **Documentation & Machine-Readable Endpoints:** https://mergebrief.vercel.app/docs.html
 - **Shared Community Tool (Upstream PR):** https://github.com/cognizant-ai-labs/agentic-web/pull/368
 - **Deadline:** Mon Jan 11, 2027, 8:00 am PT (9:30 pm IST) — internal freeze Jan 9, 2027
 
@@ -48,25 +48,25 @@ Before opening a pull request on an unfamiliar open-source repository, developer
    - Reusable, pure ESM modules (`analyze.js`, `github.js`, `snapshots.js`) with zero npm dependencies and 17 `node:test` unit, security, and action-parity tests against 4 synthetic and 3 real repository snapshots.
 
 ### How to Test
-- **Live zero-key walkthrough:** Visit https://oss-onboarding-desk.vercel.app/, click **`apache/commons-lang`** (0 API calls), inspect the 8 rows + extracted Apache CLA & AI-disclosure checklist, click **`Copy brief for AI agent`**, then click **`Compare all 3`**. Paste any public GitHub URL (e.g. `https://github.com/vitejs/vite`) to run a live 5-call check.
+- **Live zero-key walkthrough:** Visit https://mergebrief.vercel.app/, click **`apache/commons-lang`** (0 API calls), inspect the 8 rows + extracted Apache CLA & AI-disclosure checklist, click **`Copy brief for AI agent`**, then click **`Compare all 3`**. Paste any public GitHub URL (e.g. `https://github.com/vitejs/vite`) to run a live 5-call check.
 - **Optional BYOK assistant:** Click the circular chat button at bottom-right, click **AI model settings** in the assistant header to open the centered settings modal, connect Otari/OpenRouter or enter your own Gemini/Groq/OpenAI key, and ask *"Compare the documented contribution signals of TheAlgorithms/Java and apache/commons-lang using their saved snapshots."*
 - **Automated Stage 1 conformance check:**
   ```bash
-  node conformance/check_site.mjs https://oss-onboarding-desk.vercel.app/ --scripted-only
+  node conformance/check_site.mjs https://mergebrief.vercel.app/ --scripted-only
   # Or with a real provider key (e.g. CONFORMANCE_GEMINI_API_KEY / CONFORMANCE_GROQ_API_KEY / CONFORMANCE_OTARI_API_KEY):
-  node conformance/check_site.mjs https://oss-onboarding-desk.vercel.app/
+  node conformance/check_site.mjs https://mergebrief.vercel.app/
   ```
 - **Peer bridge check:**
   ```bash
   node skills/agentify-website/scripts/check_partner.mjs \
-    https://oss-onboarding-desk.vercel.app/mergebrief --origin https://example.com
+    https://mergebrief.vercel.app/mergebrief --origin https://example.com
   ```
 
 ---
 
 ## 2. 100-Second Demo Video Script (Narrate in Your Own Voice — Strictly Under 2 Minutes)
 
-- **[0:00–0:15] Hook (on `https://oss-onboarding-desk.vercel.app/`):**
+- **[0:00–0:15] Hook (on `https://mergebrief.vercel.app/`):**
   *"Before you or your AI coding agent spend three hours writing a pull request for an unfamiliar GitHub repo, you want hard facts: do external PRs actually get merged here, how fast, is there a CLA or AI-disclosure gate, and what test command do maintainers expect? I built MergeBrief — a static, zero-key Open Agentic Web site."*
 - **[0:15–0:35] Zero-Key Ledger & Pre-PR Contract (click `apache/commons-lang`):**
   *"With no sign-in and no AI key, clicking `apache/commons-lang` — or pasting any public GitHub URL, using at most five unauthenticated API calls — returns eight factual rows with direct GitHub links and zero scores or verdicts. Row 2 quotes Apache's CLA requirement, row 3 quotes the exact `mvn` command, row 4 extracts all seven checkboxes from the PR template including Apache's AI-usage disclosure, and row 7 shows 58% of merged PRs came from external contributors."*
@@ -85,4 +85,4 @@ Before opening a pull request on an unfamiliar open-source repository, developer
 2. **Pre-PR Contract + Side-by-Side Comparison:** Scrolled view showing the extracted Apache PR template checklist, `Copy brief for AI agent` button, and the 3-repo comparison matrix.
 3. **Floating Assistant Drawer & Centered `AI model settings` Modal:** Show either the clean chat drawer (with `⚙ Developer` toggled to show `mergebrief_assistant` + `evidence_inspector`) or the centered **AI model settings** modal (with NO real API key visible!).
 4. **Documentation Page (`docs.html`):** Showing the 8-signal table, security/BYOK notes, and the 4 machine-readable Open Agentic Web file cards.
-5. **Verification Proof (Optional 5th image):** Terminal screenshot showing `check_site.mjs https://oss-onboarding-desk.vercel.app/` returning `Result: PASS` + GitHub PR #368 page.
+5. **Verification Proof (Optional 5th image):** Terminal screenshot showing `check_site.mjs https://mergebrief.vercel.app/` returning `Result: PASS` + GitHub PR #368 page.
