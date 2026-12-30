@@ -33,6 +33,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
+  position: relative;
   margin: 0;
   font-family: var(--font-sans);
   font-size: 16px;
@@ -41,6 +42,22 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle architectural graph grid fading cleanly below the hero */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 360px;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
 }
 
 a {
@@ -160,6 +177,14 @@ input:focus-visible {
 
 .intro {
   margin-bottom: 28px;
+}
+.intro::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--accent);
 }
 
 .intro h1 {
@@ -452,6 +477,35 @@ input:focus-visible {
   color: var(--ink);
   line-height: 1.5;
 }
+.split-meter {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 340px;
+}
+.split-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--raised);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.split-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 9999px;
+  transition: width 260ms var(--ease);
+}
+.split-caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .row-evidence {
   margin: 8px 0 0;
   padding: 8px 12px;
@@ -1114,7 +1168,7 @@ h1, h2, h3 { text-wrap: balance; }
 .toast-region {
   position: fixed;
   left: 24px;
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   z-index: 110;
   pointer-events: none;
 }

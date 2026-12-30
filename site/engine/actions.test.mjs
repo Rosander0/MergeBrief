@@ -37,11 +37,32 @@ test("site-actions.js and bridge/bridge-actions.js register identical read-only 
   assert.equal(analyzed.rows.length, 8);
 });
 
-import { safeGitHubUrl } from "../app.js";
+import { safeGitHubUrl, parseExternalSplit } from "../app.js";
 
 test("safeGitHubUrl rejects javascript: and non-GitHub URLs", () => {
   assert.equal(safeGitHubUrl("https://github.com/apache/commons-lang"), "https://github.com/apache/commons-lang");
   assert.equal(safeGitHubUrl("javascript:alert(1)"), "https://github.com/");
   assert.equal(safeGitHubUrl("http://github.com/apache/commons-lang"), "https://github.com/");
   assert.equal(safeGitHubUrl("https://evil.example/phish"), "https://github.com/");
+});
+
+test("parseExternalSplit extracts factual external vs maintainer split", () => {
+  assert.deepEqual(
+    parseExternalSplit({
+      id: "external_prs",
+      status: "found",
+      detail: "18 of 31 merged PRs (58%) came from external contributors; 31 of 34 recent closed PRs merged (91%).",
+    }),
+    { external: 18, internal: 13, total: 31, pct: 58 }
+  );
+  assert.deepEqual(
+    parseExternalSplit({
+      id: "external_prs",
+      status: "not_found",
+      detail: "0 of 20 merged PRs (0%) came from external contributors; 20 of 22 recent closed PRs merged (91%).",
+    }),
+    { external: 0, internal: 20, total: 20, pct: 0 }
+  );
+  assert.equal(parseExternalSplit({ id: "external_prs", status: "unknown", detail: "Closed pull requests could not be fetched." }), null);
+  assert.equal(parseExternalSplit({ id: "merge_time", status: "found", detail: "Median 3.5h" }), null);
 });

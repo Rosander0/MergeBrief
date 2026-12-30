@@ -111,6 +111,10 @@ class DeskPage {
 
   wireShortcuts() {
     this.doc.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && this.doc.activeElement === this.input) {
+        this.input.blur();
+        return;
+      }
       if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = event.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable) return;
@@ -293,6 +297,27 @@ class DeskPage {
       detailP.className = "row-detail";
       detailP.textContent = row.detail;
       detailTd.append(detailP);
+      const split = parseExternalSplit(row);
+      if (split) {
+        const meter = this.doc.createElement("div");
+        meter.className = "split-meter";
+        meter.setAttribute("role", "img");
+        meter.setAttribute(
+          "aria-label",
+          `${split.pct}% external contributors (${split.external} of ${split.total} merged PRs)`
+        );
+        const track = this.doc.createElement("div");
+        track.className = "split-track";
+        const fill = this.doc.createElement("div");
+        fill.className = "split-fill";
+        fill.style.width = `${split.pct}%`;
+        track.append(fill);
+        const caption = this.doc.createElement("span");
+        caption.className = "split-caption";
+        caption.textContent = `External ${split.pct}% (${split.external}/${split.total}) · Maintainers ${100 - split.pct}% (${split.internal}/${split.total})`;
+        meter.append(track, caption);
+        detailTd.append(meter);
+      }
       if (row.evidence) {
         const quote = this.doc.createElement("blockquote");
         quote.className = "row-evidence";
@@ -614,6 +639,17 @@ function compactMetric(row) {
     return row.evidence.length > 56 ? row.evidence.slice(0, 56) + "…" : row.evidence;
   }
   return "";
+}
+
+export function parseExternalSplit(row) {
+  if (!row || row.id !== "external_prs" || row.status === "unknown") return null;
+  const match = String(row.detail || "").match(/^(\d+)\s+of\s+(\d+)\s+merged PRs\s+\((\d+)%\)/i);
+  if (!match) return null;
+  const external = Number(match[1]);
+  const total = Number(match[2]);
+  const pct = Math.min(100, Math.max(0, Number(match[3])));
+  if (!Number.isFinite(total) || total <= 0 || external > total) return null;
+  return { external, internal: total - external, total, pct };
 }
 
 export function safeGitHubUrl(rawUrl) {
