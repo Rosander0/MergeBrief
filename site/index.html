@@ -52,16 +52,19 @@
 
         <form id="repo-form" class="repo-form" novalidate>
           <label for="repo-input" class="sr-only">Public GitHub repository URL or owner/repo</label>
-          <input
-            id="repo-input"
-            name="repo"
-            type="text"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="owner/repo or https://github.com/owner/repo"
-            value="cognizant-ai-labs/agentic-web"
-            required
-          >
+          <div class="input-wrap">
+            <input
+              id="repo-input"
+              name="repo"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="owner/repo or https://github.com/owner/repo"
+              value="cognizant-ai-labs/agentic-web"
+              required
+            >
+            <kbd class="shortcut-kbd" aria-hidden="true" title="Press / to focus">/</kbd>
+          </div>
           <button id="inspect-btn" type="submit">Inspect repository</button>
         </form>
 
@@ -86,6 +89,7 @@
           <div class="meta-left">
             <a id="repo-link" class="repo-link" href="https://github.com/" target="_blank" rel="noopener noreferrer"></a>
             <span id="source-badge" class="source-tag"></span>
+            <button id="refresh-live-btn" class="refresh-live-btn" type="button" hidden>Refresh live</button>
           </div>
           <div class="meta-right">
             <span id="fetched-at"></span>
@@ -193,7 +197,7 @@
             </svg>
             <span>AI model settings</span>
           </button>
-          <button id="assistant-close" class="assistant-close" type="button" aria-label="Close assistant">
+          <button id="assistant-close" class="assistant-close" type="button" aria-label="Close assistant" title="Close (Esc)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"/>
             </svg>
@@ -225,7 +229,8 @@
                   <h3 id="settings-modal-title">AI model settings</h3>
                   <p class="assistant-popup-meta">Your API key stays in this browser and is sent only to your chosen provider</p>
                 </div>
-                <button id="settings-modal-close" class="assistant-close" type="button" aria-label="Close AI model settings">
+                <kbd class="modal-esc-kbd" aria-hidden="true">Esc</kbd>
+                <button id="settings-modal-close" class="assistant-close" type="button" aria-label="Close AI model settings" title="Close (Esc)">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 6 6 18M6 6l12 12"/>
                   </svg>
@@ -239,6 +244,8 @@
         </div>
       </div>
     </section>
+
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <footer class="site-footer">
       <div class="container footer-inner">

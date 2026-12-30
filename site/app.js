@@ -22,6 +22,9 @@ class DeskPage {
     this.metaBar = doc.querySelector("#repo-meta");
     this.repoLink = doc.querySelector("#repo-link");
     this.sourceBadge = doc.querySelector("#source-badge");
+    this.refreshLiveBtn = doc.querySelector("#refresh-live-btn");
+    this.toastRegion = doc.querySelector("#toast-region");
+    this.toastTimer = null;
     this.rateLimitEl = doc.querySelector("#rate-limit");
     this.fetchedAtEl = doc.querySelector("#fetched-at");
     this.tableBody = doc.querySelector("#evidence-body");
@@ -49,11 +52,24 @@ class DeskPage {
     this.copyLinkBtn?.addEventListener("click", () => this.copyShareLink());
     this.pinCompareBtn?.addEventListener("click", () => this.togglePinCurrent());
     this.compareAllBtn?.addEventListener("click", () => this.compareAllSnapshots());
+    this.refreshLiveBtn?.addEventListener("click", () => {
+      if (this.lastResult) this.analyze(this.lastResult.slug, { preferSnapshot: false, bypassCache: true });
+    });
     this.clearCompareBtn?.addEventListener("click", () => {
+      const previous = new Map(this.pinned);
+      if (previous.size === 0) return;
       this.pinned.clear();
       this.renderComparison();
       this.syncPinButton();
+      this.showToast(`Cleared ${previous.size} pinned ${previous.size === 1 ? "repo" : "repos"}`, {
+        undo: () => {
+          for (const [k, v] of previous.entries()) this.pinned.set(k, v);
+          this.renderComparison();
+          this.syncPinButton();
+        },
+      });
     });
+    this.wireShortcuts();
   }
 
   renderSnapshotButtons() {
@@ -93,15 +109,91 @@ class DeskPage {
     }
   }
 
+  wireShortcuts() {
+    this.doc.addEventListener("keydown", (event) => {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      const tag = event.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable) return;
+      const assistantOpen = !this.doc.querySelector("#assistant")?.hidden;
+      if (assistantOpen) return;
+      event.preventDefault();
+      this.input?.focus();
+      this.input?.select();
+    });
+  }
+
+  runTransition(updateFn) {
+    const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && typeof this.doc.startViewTransition === "function") {
+      this.doc.startViewTransition(updateFn);
+    } else {
+      updateFn();
+    }
+  }
+
+  renderSkeletonRows() {
+    if (!this.tableBody) return;
+    this.tableBody.textContent = "";
+    for (let i = 1; i <= 8; i++) {
+      const tr = this.doc.createElement("tr");
+      tr.className = "skeleton-row";
+      tr.setAttribute("aria-hidden", "true");
+      const widths = ["24px", "124px", "64px", "82%", "96px"];
+      const classes = ["col-index", "col-signal", "col-status", "col-detail", "col-source"];
+      classes.forEach((cls, idx) => {
+        const td = this.doc.createElement("td");
+        td.className = cls;
+        const bar = this.doc.createElement("span");
+        bar.className = "skeleton-bar";
+        bar.style.width = widths[idx];
+        td.append(bar);
+        tr.append(td);
+      });
+      this.tableBody.append(tr);
+    }
+  }
+
+  showToast(message, { undo = null } = {}) {
+    if (!this.toastRegion) return;
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastRegion.textContent = "";
+
+    const toast = this.doc.createElement("div");
+    toast.className = "toast-card";
+    const msg = this.doc.createElement("span");
+    msg.textContent = message;
+    toast.append(msg);
+
+    if (typeof undo === "function") {
+      const undoBtn = this.doc.createElement("button");
+      undoBtn.type = "button";
+      undoBtn.className = "toast-undo";
+      undoBtn.textContent = "Undo";
+      undoBtn.addEventListener("click", () => {
+        undo();
+        this.toastRegion.textContent = "";
+        if (this.toastTimer) clearTimeout(this.toastTimer);
+      });
+      toast.append(undoBtn);
+    }
+
+    this.toastRegion.append(toast);
+    this.toastTimer = setTimeout(() => {
+      if (this.toastRegion) this.toastRegion.textContent = "";
+    }, undo ? 5000 : 2400);
+  }
+
   async analyze(repoInput, { preferSnapshot = false, bypassCache = false } = {}) {
     const trimmed = String(repoInput || "").trim();
     if (this.input && trimmed) this.input.value = trimmed;
     this.setBusy(true, preferSnapshot ? `Loading saved snapshot for ${trimmed}…` : `Inspecting ${trimmed}…`);
+    if (!preferSnapshot) this.renderSkeletonRows();
 
     const result = await analyzeRepository(trimmed, { preferSnapshot, bypassCache });
     this.setBusy(false);
 
     if (!result.ok) {
+      if (this.lastResult) this.renderResult(this.lastResult);
       this.renderError(result);
       return result;
     }
@@ -112,7 +204,7 @@ class DeskPage {
       this.renderComparison();
     }
     this.syncUrl(result.slug, result.source_mode);
-    this.renderResult(result);
+    this.runTransition(() => this.renderResult(result));
     return result;
   }
 
@@ -137,6 +229,9 @@ class DeskPage {
     if (this.sourceBadge) {
       this.sourceBadge.textContent = SOURCE_MODE_LABELS[result.source_mode] || result.source_mode;
       this.sourceBadge.dataset.mode = result.source_mode;
+    }
+    if (this.refreshLiveBtn) {
+      this.refreshLiveBtn.hidden = result.source_mode === "live";
     }
     if (this.fetchedAtEl) {
       const dateText = result.fetched_at ? result.fetched_at.slice(0, 16).replace("T", " ") + " UTC" : "";
@@ -325,6 +420,7 @@ class DeskPage {
       }
       const prev = button.textContent;
       button.textContent = copiedLabel;
+      this.showToast(copiedLabel);
       setTimeout(() => {
         if (button) button.textContent = prev;
       }, 1800);
@@ -433,9 +529,18 @@ class DeskPage {
       removeBtn.className = "compare-remove";
       removeBtn.textContent = "Remove";
       removeBtn.addEventListener("click", () => {
-        this.pinned.delete(entry.slug.toLowerCase());
+        const key = entry.slug.toLowerCase();
+        const saved = this.pinned.get(key);
+        this.pinned.delete(key);
         this.syncPinButton();
         this.renderComparison();
+        this.showToast(`Removed ${entry.slug} from comparison`, {
+          undo: () => {
+            if (saved) this.pinned.set(key, saved);
+            this.syncPinButton();
+            this.renderComparison();
+          },
+        });
       });
       wrap.append(link, removeBtn);
       th.append(wrap);

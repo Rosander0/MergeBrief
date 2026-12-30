@@ -997,3 +997,157 @@ body > dialog button { margin-right: 8px; }
   .topbar-inner { border-radius: 20px; padding: 10px 16px; }
   .topbar-nav { gap: 16px; }
 }
+
+/* Cross-document View Transitions (#9) */
+@view-transition {
+  navigation: auto;
+}
+
+/* Balanced headlines & body orphan prevention (#17) */
+h1, h2, h3 { text-wrap: balance; }
+.intro-subhead { text-wrap: pretty; }
+
+/* Subtle top inner highlight on primary dark buttons */
+.repo-form button,
+.primary-sm-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Repo input wrapper with '/' keyboard shortcut keycap (#4) */
+.input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+.input-wrap input {
+  width: 100%;
+  padding-right: 40px;
+}
+.shortcut-kbd {
+  position: absolute;
+  right: 10px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 5px;
+  background: var(--raised);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.input-wrap:focus-within .shortcut-kbd { opacity: 0; }
+
+.modal-esc-kbd {
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 5px;
+  background: var(--raised);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 22px;
+  margin-left: auto;
+}
+.settings-modal-head { gap: 10px; }
+
+/* Stale-while-revalidate live refresh action (#6) */
+.refresh-live-btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.refresh-live-btn:hover { background: rgba(15, 92, 110, 0.08); color: var(--accent-hover); }
+.refresh-live-btn[hidden] { display: none; }
+
+/* Skeleton loader rows (#1) */
+@keyframes mb-skeleton-fade {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+.skeleton-bar {
+  display: inline-block;
+  height: 12px;
+  border-radius: 4px;
+  background: #e4e4e7;
+  animation: mb-skeleton-fade 1.3s ease-in-out infinite;
+}
+
+/* Hit slop for compact controls (#13) */
+.compare-remove,
+.refresh-live-btn {
+  position: relative;
+}
+.compare-remove::after,
+.refresh-live-btn::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+}
+
+/* Safe-area insets on floating launcher & popup (#14) */
+.assistant-launcher {
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: calc(24px + env(safe-area-inset-right, 0px));
+}
+.assistant-popup {
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  right: calc(24px + env(safe-area-inset-right, 0px));
+}
+
+/* Quiet bottom-left Undo toast (#5) */
+.toast-region {
+  position: fixed;
+  left: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 110;
+  pointer-events: none;
+}
+.toast-card {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+.toast-undo {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 3px 9px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.toast-undo:hover { background: rgba(255, 255, 255, 0.2); }
+
+@media (max-width: 760px) {
+  .shortcut-kbd, .modal-esc-kbd { display: none; }
+  .toast-region { left: 16px; right: 88px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .assistant-launcher { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); }
+  .assistant-popup { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); }
+}
