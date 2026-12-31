@@ -196,8 +196,8 @@ h1, h2, h3 { text-wrap: balance; }
 .boot-splash[hidden] { display: none; }
 .boot-curtain {
   flex: 1;
-  background: #0a0a09;
-  color: #f0ede6;
+  background: var(--bg);
+  color: var(--ink);
   padding: 28px 36px;
   display: flex;
   justify-content: space-between;
@@ -217,19 +217,19 @@ h1, h2, h3 { text-wrap: balance; }
 .boot-sub {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #8c887e;
+  color: var(--ink-muted);
   letter-spacing: 0.06em;
 }
 .boot-seam {
   height: 2px;
   width: 100%;
-  background: rgba(240, 237, 230, 0.1);
+  background: var(--hairline);
   transition: opacity 220ms var(--ease);
 }
 .boot-seam-fill {
   height: 100%;
   width: 0%;
-  background: #f5a623;
+  background: var(--accent);
   transition: width 100ms linear;
 }
 .boot-counter {
@@ -238,7 +238,7 @@ h1, h2, h3 { text-wrap: balance; }
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #f5a623;
+  color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
 .boot-splash.is-parting .boot-curtain-top { transform: translateY(-102%); }
