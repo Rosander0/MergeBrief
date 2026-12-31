@@ -1,5 +1,5 @@
-// Mounts the browser agent runtime inside the floating assistant popup,
-// with AI model & API key settings in a separate modal dialog.
+// Mounts the reference Open Agentic Web runtime inside the A3 Raycast tabbed chat modal,
+// with B4 Hardware Patch-Bay AI model settings, C1 starter prompt chips, and C2 live key LED sync.
 // Adapted from skills/agentify-website/templates/site.js (Apache-2.0).
 
 export class AssistantMount {
@@ -13,9 +13,32 @@ export class AssistantMount {
     const popup = document.querySelector("#assistant");
     const closeBtn = document.querySelector("#assistant-close");
     const settingsBtn = document.querySelector("#open-settings-btn");
+    const keyPill = document.querySelector("#assistant-key-pill");
+    const bannerConnectBtn = document.querySelector("#banner-connect-btn");
     const settingsModal = document.querySelector("#settings-modal");
     const settingsCloseBtn = document.querySelector("#settings-modal-close");
     if (!launcher || !popup) return;
+
+    const setTab = (tab) => {
+      popup.dataset.assistantTab = tab;
+      document.querySelectorAll("[data-assistant-tab-btn]").forEach((btn) => {
+        const active = btn.dataset.assistantTabBtn === tab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      // Synchronize the runtime's Dev toggle so Agents (2) shows .ns-agents and Dev Trace shows .ns-dev
+      const devToggle = document.querySelector("#agent-app .ns-devtoggle");
+      if (devToggle) {
+        const isDevOn = devToggle.classList.contains("on");
+        if (tab === "trace" && !isDevOn) devToggle.click();
+        if (tab === "agents" && isDevOn) devToggle.click();
+      }
+    };
+    AssistantMount.setTab = setTab;
+
+    document.querySelectorAll("[data-assistant-tab-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.assistantTabBtn));
+    });
 
     const setSettingsOpen = (open) => {
       if (!settingsModal) return;
@@ -40,6 +63,7 @@ export class AssistantMount {
       launcher.setAttribute("aria-label", open ? "Close assistant chat" : "Open assistant chat");
       launcher.classList.toggle("is-open", open);
       if (open) {
+        setTab("chat");
         const focusTarget = document.querySelector("#ns-input") || closeBtn;
         focusTarget?.focus();
       } else {
@@ -50,10 +74,32 @@ export class AssistantMount {
     launcher.addEventListener("click", () => setOpen(popup.hidden));
     document.querySelector("#open-assistant-from-ledger")?.addEventListener("click", () => setOpen(true));
     closeBtn?.addEventListener("click", () => setOpen(false));
+    popup.querySelector("[data-assistant-close]")?.addEventListener("click", () => setOpen(false));
 
     settingsBtn?.addEventListener("click", () => setSettingsOpen(true));
+    keyPill?.addEventListener("click", () => setSettingsOpen(true));
+    bannerConnectBtn?.addEventListener("click", () => setSettingsOpen(true));
     settingsCloseBtn?.addEventListener("click", () => setSettingsOpen(false));
     settingsModal?.querySelector("[data-settings-close]")?.addEventListener("click", () => setSettingsOpen(false));
+
+    // C1 Clickable Starter Prompt Chips
+    document.querySelectorAll("[data-starter-prompt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setTab("chat");
+        const prompt = btn.dataset.starterPrompt || "";
+        const input = document.querySelector("#ns-input");
+        const send = document.querySelector("#agent-app .ns-inputbar button");
+        if (!input) return;
+        input.value = prompt;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.focus();
+        if (send && !send.disabled) {
+          send.click();
+        } else {
+          setSettingsOpen(true);
+        }
+      });
+    });
 
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
@@ -63,6 +109,38 @@ export class AssistantMount {
         setOpen(false);
       }
     });
+  }
+
+  // C2 Live Connection LED Pill synced from runtime .ns-llmbadge + engine state
+  static syncConnectionState(engine) {
+    const pill = document.querySelector("#assistant-key-pill");
+    const pillText = document.querySelector("#assistant-key-pill-text");
+    const patchPill = document.querySelector("#patchbay-status-pill");
+    const patchText = document.querySelector("#patchbay-status-text");
+    const banner = document.querySelector("#assistant-banner");
+    const badge = document.querySelector("#agent-app .ns-llmbadge");
+    const needsKey = badge
+      ? badge.classList.contains("error") || badge.classList.contains("pending")
+      : (engine ? AssistantMount.needsKey(engine) : true);
+
+    const setLed = (el, textEl, connectedLabel, neededLabel) => {
+      if (!el || !textEl) return;
+      el.classList.toggle("is-connected", !needsKey);
+      el.classList.toggle("is-needed", needsKey);
+      textEl.textContent = needsKey ? neededLabel : connectedLabel;
+    };
+
+    setLed(pill, pillText, "Connected", "Key required");
+    setLed(patchPill, patchText, "STATUS: CONNECTED", "STATUS: NO KEY");
+    if (banner) banner.hidden = !needsKey;
+  }
+
+  static observeRuntimeStatus(engine) {
+    AssistantMount.syncConnectionState(engine);
+    const badge = document.querySelector("#agent-app .ns-llmbadge");
+    if (!badge || typeof MutationObserver === "undefined") return;
+    const obs = new MutationObserver(() => AssistantMount.syncConnectionState(engine));
+    obs.observe(badge, { attributes: true, childList: true, subtree: true });
   }
 
   static async start() {
@@ -82,11 +160,12 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Optional BYOK key needed to chat — click AI model settings above to connect a provider."
+        ? "Optional BYOK key not connected yet — the main ledger & snapshots work offline."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
       }
+      AssistantMount.observeRuntimeStatus(booted.engine);
       return booted.engine;
     } catch (error) {
       status.textContent = "The assistant could not load. You can still use the ledger directly.";

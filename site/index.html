@@ -361,74 +361,143 @@
       </svg>
     </button>
 
+    <!-- A3 Raycast Centered Tabbed Chat Modal + B4 Hardware Patch-Bay Settings Modal -->
     <section
       id="assistant"
-      class="assistant-popup"
+      class="assistant-modal"
+      data-assistant-tab="chat"
       role="dialog"
-      aria-modal="false"
+      aria-modal="true"
       aria-labelledby="assistant-heading"
       hidden
     >
-      <div class="assistant-popup-head">
-        <div>
-          <h2 id="assistant-heading">Ask MergeBrief</h2>
-          <p class="assistant-popup-meta">Optional BYOK assistant · read-only actions</p>
-        </div>
-        <div class="assistant-head-actions">
-          <button
-            id="open-settings-btn"
-            class="settings-trigger-btn"
-            type="button"
-            aria-controls="settings-modal"
-            aria-expanded="false"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-            </svg>
-            <span>AI model settings</span>
-          </button>
-          <button id="assistant-close" class="assistant-close" type="button" aria-label="Close assistant" title="Close (Esc)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <div class="assistant-popup-body">
-        <p id="assistant-status" role="status">
-          Connecting the assistant… If this message stays, the assistant could not load. You can still use the ledger directly.
-        </p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-panels">
-            <div data-ns-slot="chat"></div>
-            <div data-ns-slot="agents"></div>
+      <div class="assistant-backdrop" data-assistant-close="true"></div>
+      <div class="assistant-card">
+        <div class="assistant-popup-head">
+          <div class="assistant-brand">
+            <svg class="brand-mark" width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect class="brand-mark-bg" x="1" y="1" width="34" height="34" rx="7" stroke-width="1.5"/>
+            <path class="brand-mark-m" d="M9.5 23V11.5L18 19.2L26.5 11.5V23" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+            <rect x="9.5" y="26.2" width="17" height="2.7" rx="0.6" fill="#F5A623"/>
+          </svg>
+            <div>
+              <h2 id="assistant-heading">Ask MergeBrief</h2>
+              <p class="assistant-popup-meta">2 read-only actions · 1 consent-gated partner</p>
+            </div>
           </div>
-          <div
-            id="settings-modal"
-            class="settings-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="settings-modal-title"
-            hidden
-          >
-            <div class="settings-modal-backdrop" data-settings-close="true"></div>
-            <div class="settings-modal-card">
-              <div class="settings-modal-head">
-                <div>
-                  <h3 id="settings-modal-title">AI model settings</h3>
-                  <p class="assistant-popup-meta">Your API key stays in this browser and is sent only to your chosen provider</p>
+
+          <div class="assistant-tabs" role="tablist" aria-label="Assistant views">
+            <button class="assistant-tab is-active" type="button" role="tab" aria-selected="true" data-assistant-tab-btn="chat">Chat</button>
+            <button class="assistant-tab" type="button" role="tab" aria-selected="false" data-assistant-tab-btn="agents">Agents (2)</button>
+            <button class="assistant-tab" type="button" role="tab" aria-selected="false" data-assistant-tab-btn="trace">Dev Trace</button>
+          </div>
+
+          <div class="assistant-head-actions">
+            <button
+              id="assistant-key-pill"
+              class="key-led-pill is-needed"
+              type="button"
+              title="Open AI model settings"
+            >
+              <span class="led-dot" aria-hidden="true"></span>
+              <span id="assistant-key-pill-text">Key required</span>
+            </button>
+            <button
+              id="open-settings-btn"
+              class="settings-trigger-btn"
+              type="button"
+              aria-controls="settings-modal"
+              aria-expanded="false"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>API Key</span>
+            </button>
+            <button id="assistant-close" class="assistant-close" type="button" aria-label="Close assistant" title="Close (Esc)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="assistant-popup-body">
+          <div id="assistant-banner" class="assistant-banner">
+            <p id="assistant-status" role="status">
+              Connecting the assistant… If this message stays, you can still use the ledger directly.
+            </p>
+            <button id="banner-connect-btn" class="banner-connect-link" type="button">Connect key →</button>
+          </div>
+
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div class="assistant-chat-col">
+                <div data-ns-slot="chat"></div>
+                <!-- C1 Clickable Starter Prompt Chips -->
+                <div class="starter-prompts" aria-label="Starter prompts">
+                  <button class="starter-chip" type="button" data-starter-prompt="What contribution guide, CLA notice, and testing commands does apache/commons-lang document?">
+                    <span class="starter-tag">GATES</span>
+                    <span>Check CLA &amp; tests for apache/commons-lang</span>
+                  </button>
+                  <button class="starter-chip" type="button" data-starter-prompt="List the saved snapshot repositories available on MergeBrief.">
+                    <span class="starter-tag">OFFLINE</span>
+                    <span>List 3 saved snapshots</span>
+                  </button>
+                  <button class="starter-chip" type="button" data-starter-prompt="Before I propose a feature on backstage/backstage, check its pre-PR signals and ask Already Decided whether similar ideas were already settled in ADRs.">
+                    <span class="starter-tag">PARTNER</span>
+                    <span>Ask Already Decided about ADRs</span>
+                  </button>
                 </div>
-                <kbd class="modal-esc-kbd" aria-hidden="true">Esc</kbd>
-                <button id="settings-modal-close" class="assistant-close" type="button" aria-label="Close AI model settings" title="Close (Esc)">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 6 6 18M6 6l12 12"/>
-                  </svg>
-                </button>
               </div>
-              <div class="settings-modal-body">
-                <div data-ns-slot="settings"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+
+            <!-- B4 Hardware Patch-Bay Spec Panel -->
+            <div
+              id="settings-modal"
+              class="settings-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="settings-modal-title"
+              hidden
+            >
+              <div class="settings-modal-backdrop" data-settings-close="true"></div>
+              <div class="settings-modal-card patchbay-card">
+                <div class="settings-modal-head patchbay-head">
+                  <div class="assistant-brand">
+                    <svg class="brand-mark" width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect class="brand-mark-bg" x="1" y="1" width="34" height="34" rx="7" stroke-width="1.5"/>
+            <path class="brand-mark-m" d="M9.5 23V11.5L18 19.2L26.5 11.5V23" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+            <rect x="9.5" y="26.2" width="17" height="2.7" rx="0.6" fill="#F5A623"/>
+          </svg>
+                    <div>
+                      <h3 id="settings-modal-title">AI MODEL PATCH-BAY</h3>
+                      <p class="assistant-popup-meta">Direct BYOK key injection · optional OAuth routers</p>
+                    </div>
+                  </div>
+                  <div class="assistant-head-actions">
+                    <span id="patchbay-status-pill" class="key-led-pill is-needed">
+                      <span class="led-dot" aria-hidden="true"></span>
+                      <span id="patchbay-status-text">STATUS: NO KEY</span>
+                    </span>
+                    <kbd class="modal-esc-kbd" aria-hidden="true">Esc</kbd>
+                    <button id="settings-modal-close" class="assistant-close" type="button" aria-label="Close AI model settings" title="Close (Esc)">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="settings-modal-body patchbay-body">
+                  <div data-ns-slot="settings"></div>
+                </div>
+                <div class="patchbay-foot">
+                  <span>LOCAL BROWSER STORAGE ONLY · ZERO SERVER PROXY</span>
+                  <span>KEYS SENT DIRECTLY TO YOUR PROVIDER</span>
+                </div>
               </div>
             </div>
           </div>
