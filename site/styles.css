@@ -451,7 +451,13 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
 .btn-ghost:hover { border-color: var(--accent); background: var(--raised); }
 .btn-ghost:active { transform: scale(0.97); }
 
-/* 6E Live Telemetry Summary Pill Strip */
+/* 6E Live Telemetry Summary Pill Strip (dedicated stable row — zero CLS across repo switches) */
+.telemetry-row {
+  margin-top: 12px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
 .telemetry-strip {
   display: inline-flex;
   align-items: center;
