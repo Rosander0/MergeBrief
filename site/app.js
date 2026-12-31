@@ -148,7 +148,7 @@ class DeskPage {
     } catch {}
 
     splash.hidden = false;
-    const duration = 520;
+    const duration = 950;
     const start = performance.now();
 
     const step = (now) => {
@@ -161,7 +161,7 @@ class DeskPage {
         requestAnimationFrame(step);
       } else {
         splash.classList.add("is-parting");
-        setTimeout(() => splash.remove(), 440);
+        setTimeout(() => splash.remove(), 650);
       }
     };
     requestAnimationFrame(step);
@@ -511,7 +511,7 @@ class DeskPage {
       el.textContent = `${decimals ? target.toFixed(decimals) : Math.round(target)}${suffix}`;
       return;
     }
-    const dur = 420;
+    const dur = 680;
     const start = performance.now();
     const tick = (now) => {
       const p = Math.min(1, (now - start) / dur);

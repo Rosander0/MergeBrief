@@ -201,7 +201,7 @@ h1, h2, h3 { text-wrap: balance; }
   padding: 28px 36px;
   display: flex;
   justify-content: space-between;
-  transition: transform 420ms var(--ease), opacity 320ms var(--ease);
+  transition: transform 620ms var(--ease), opacity 460ms var(--ease);
 }
 .boot-curtain-top { align-items: flex-start; }
 .boot-curtain-bottom { align-items: flex-end; }
@@ -742,7 +742,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   width: 0%;
   background: var(--accent);
   border-radius: 999px;
-  transition: width 520ms var(--ease);
+  transition: width 750ms var(--ease);
 }
 
 /* 3A Two-Column Asymmetric Workspace */
@@ -825,8 +825,8 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
 }
 .evidence-table tbody tr {
   border-bottom: 1px solid var(--hairline);
-  animation: rowReveal 260ms var(--ease) both;
-  animation-delay: calc(var(--row-i, 0) * 32ms);
+  animation: rowReveal 360ms var(--ease) both;
+  animation-delay: calc(var(--row-i, 0) * 45ms);
 }
 .evidence-table tbody tr:last-child { border-bottom: none; }
 @keyframes rowReveal {
@@ -898,7 +898,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   height: 100%;
   background: var(--accent);
   border-radius: 999px;
-  transition: width 460ms var(--ease);
+  transition: width 750ms var(--ease);
 }
 .split-caption {
   font-family: var(--font-mono);
@@ -1251,7 +1251,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   border-radius: 14px;
   box-shadow: var(--shadow-pop);
   overflow: hidden;
-  animation: modalIn 180ms var(--ease);
+  animation: modalIn 300ms var(--ease);
 }
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(-8px) scale(0.97); }
@@ -1386,7 +1386,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   border-radius: 16px;
   box-shadow: var(--shadow-pop);
   overflow: hidden;
-  animation: modalIn 220ms var(--spring);
+  animation: modalIn 300ms var(--spring);
 }
 .assistant-popup-head {
   display: flex;
@@ -1861,7 +1861,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   border-radius: 12px;
   box-shadow: var(--shadow-pop);
   overflow: hidden;
-  animation: modalIn 200ms var(--spring);
+  animation: modalIn 300ms var(--spring);
 }
 .patchbay-head {
   display: flex;
@@ -2113,7 +2113,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   font-size: 12.5px;
   font-weight: 500;
   box-shadow: var(--shadow-pop);
-  animation: toastIn 220ms var(--spring);
+  animation: toastIn 300ms var(--spring);
 }
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(10px) scale(0.96); }
