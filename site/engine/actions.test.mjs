@@ -37,7 +37,7 @@ test("site-actions.js and bridge/bridge-actions.js register identical read-only 
   assert.equal(analyzed.rows.length, 8);
 });
 
-import { safeGitHubUrl, parseExternalSplit } from "../app.js";
+import { safeGitHubUrl, parseExternalSplit, computeSignalSummary, isCompareRowDifferent } from "../app.js";
 
 test("safeGitHubUrl rejects javascript: and non-GitHub URLs", () => {
   assert.equal(safeGitHubUrl("https://github.com/apache/commons-lang"), "https://github.com/apache/commons-lang");
@@ -65,4 +65,30 @@ test("parseExternalSplit extracts factual external vs maintainer split", () => {
   );
   assert.equal(parseExternalSplit({ id: "external_prs", status: "unknown", detail: "Closed pull requests could not be fetched." }), null);
   assert.equal(parseExternalSplit({ id: "merge_time", status: "found", detail: "Median 3.5h" }), null);
+});
+
+test("computeSignalSummary and isCompareRowDifferent summarize and diff signals cleanly", () => {
+  assert.deepEqual(
+    computeSignalSummary([
+      { status: "found" },
+      { status: "found" },
+      { status: "not_found" },
+      { status: "unknown" },
+    ]),
+    { found: 2, not_found: 1, unknown: 1 }
+  );
+  assert.equal(
+    isCompareRowDifferent([
+      { id: "sign_off", status: "found", evidence: "Apache CLA" },
+      { id: "sign_off", status: "not_found", evidence: null },
+    ]),
+    true
+  );
+  assert.equal(
+    isCompareRowDifferent([
+      { id: "contrib_guide", status: "not_found", evidence: null },
+      { id: "contrib_guide", status: "not_found", evidence: null },
+    ]),
+    false
+  );
 });

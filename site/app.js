@@ -1,5 +1,7 @@
-// Deterministic, zero-key MergeBrief page controller.
-// Renders 8 sourced pre-PR signals, repo-specific contract export for AI agents, and side-by-side comparison.
+// Deterministic, zero-key MergeBrief page controller (Option 02 Dual Instrument).
+// Renders 8 sourced pre-PR signals, Bento KPI telemetry, tabbed Contract/Markdown/JSON brief dock,
+// pointer-reactive isometric pipeline graphic, 4E split-curtain boot counter, Cmd+K command palette,
+// and side-by-side comparison with difference highlighting.
 
 import { formatAgentBrief } from "./engine/analyze.js";
 import { BUNDLED_SNAPSHOTS, analyzeRepository, listSnapshots } from "./engine/snapshots.js";
@@ -14,6 +16,10 @@ class DeskPage {
     this.lastResult = null;
     this.pinned = new Map();
     this.chipButtons = new Map();
+    this.diffOnly = false;
+    this.checkedItems = new Set();
+    this.cmdkIndex = 0;
+    this.cmdkItems = [];
 
     this.form = doc.querySelector("#repo-form");
     this.input = doc.querySelector("#repo-input");
@@ -30,30 +36,71 @@ class DeskPage {
     this.tableBody = doc.querySelector("#evidence-body");
     this.snapshotBar = doc.querySelector("#snapshot-buttons");
 
+    // 3A Bento KPIs & 6E Telemetry Strip
+    this.kpiSection = doc.querySelector("#bento-kpis");
+    this.kpiExtVal = doc.querySelector("#kpi-ext-val");
+    this.kpiExtBar = doc.querySelector("#kpi-ext-bar");
+    this.kpiExtSub = doc.querySelector("#kpi-ext-sub");
+    this.kpiMergeVal = doc.querySelector("#kpi-merge-val");
+    this.kpiMergeSub = doc.querySelector("#kpi-merge-sub");
+    this.kpiGateVal = doc.querySelector("#kpi-gate-val");
+    this.kpiGateSub = doc.querySelector("#kpi-gate-sub");
+    this.kpiCheckVal = doc.querySelector("#kpi-check-val");
+    this.kpiCheckSub = doc.querySelector("#kpi-check-sub");
+    this.signalSummary = doc.querySelector("#signal-summary");
+
+    // 6D Hero SVG Pipeline
+    this.pipelineSlug = doc.querySelector("#pipeline-slug");
+    this.pipelineState = doc.querySelector("#pipeline-state");
+    this.pipelineExtPct = doc.querySelector("#pipeline-ext-pct");
+    this.pipelineStage = doc.querySelector("#hero-pipeline-stage");
+
+    // 6C Tabbed Contract Dock
     this.contractPanel = doc.querySelector("#contract-panel");
     this.contractGates = doc.querySelector("#contract-gates");
+    this.markdownPreview = doc.querySelector("#markdown-preview");
+    this.jsonPreview = doc.querySelector("#json-preview");
     this.copyBriefBtn = doc.querySelector("#copy-brief-btn");
+    this.heroCopyBtn = doc.querySelector("#hero-copy-btn");
     this.copyJsonBtn = doc.querySelector("#copy-json-btn");
     this.copyLinkBtn = doc.querySelector("#copy-link-btn");
     this.pinCompareBtn = doc.querySelector("#pin-compare-btn");
     this.compareAllBtn = doc.querySelector("#compare-snapshots-btn");
+    this.heroCompareBtn = doc.querySelector("#hero-compare-btn");
+
+    // 6E Compare + Diff Toggle
     this.compareSection = doc.querySelector("#compare-section");
+    this.compareTable = doc.querySelector(".compare-table");
     this.compareHead = doc.querySelector("#compare-head");
     this.compareBody = doc.querySelector("#compare-body");
+    this.compareDiffToggle = doc.querySelector("#compare-diff-toggle");
     this.clearCompareBtn = doc.querySelector("#clear-compare-btn");
+
+    // 6A Command Palette
+    this.cmdkModal = doc.querySelector("#cmdk-modal");
+    this.cmdkInput = doc.querySelector("#cmdk-input");
+    this.cmdkList = doc.querySelector("#cmdk-list");
+    this.cmdkTrigger = doc.querySelector("#cmdk-trigger");
 
     this.renderSnapshotButtons();
     this.form?.addEventListener("submit", (event) => {
       event.preventDefault();
       this.analyze(this.input.value);
     });
-    this.copyBriefBtn?.addEventListener("click", () => this.copyAgentBrief());
+    this.copyBriefBtn?.addEventListener("click", () => this.copyAgentBrief(this.copyBriefBtn));
+    this.heroCopyBtn?.addEventListener("click", () => this.copyAgentBrief(this.heroCopyBtn));
     this.copyJsonBtn?.addEventListener("click", () => this.copyJsonBrief());
     this.copyLinkBtn?.addEventListener("click", () => this.copyShareLink());
     this.pinCompareBtn?.addEventListener("click", () => this.togglePinCurrent());
     this.compareAllBtn?.addEventListener("click", () => this.compareAllSnapshots());
+    this.heroCompareBtn?.addEventListener("click", () => this.compareAllSnapshots());
     this.refreshLiveBtn?.addEventListener("click", () => {
       if (this.lastResult) this.analyze(this.lastResult.slug, { preferSnapshot: false, bypassCache: true });
+    });
+    this.compareDiffToggle?.addEventListener("click", () => {
+      this.diffOnly = !this.diffOnly;
+      this.compareDiffToggle.setAttribute("aria-pressed", this.diffOnly ? "true" : "false");
+      this.compareTable?.classList.toggle("is-diff-only", this.diffOnly);
     });
     this.clearCompareBtn?.addEventListener("click", () => {
       const previous = new Map(this.pinned);
@@ -69,7 +116,228 @@ class DeskPage {
         },
       });
     });
+
+    this.wireDockTabs();
+    this.wireHeroParallax();
+    this.wireCommandPalette();
     this.wireShortcuts();
+    this.initBootSplash();
+  }
+
+  // 4E Split-Curtain 00->100% Hardware Counter (once per session, <=550ms, never blocks clicks)
+  initBootSplash() {
+    const splash = this.doc.querySelector("#boot-splash");
+    const counter = this.doc.querySelector("#boot-counter");
+    const bar = this.doc.querySelector("#boot-progress");
+    if (!splash || !counter || typeof window === "undefined") return;
+
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const params = new URLSearchParams(window.location.search);
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem("mergebrief.booted") === "1";
+    } catch {}
+
+    if (reduceMotion || alreadySeen || params.get("no-splash") === "1") {
+      splash.remove();
+      return;
+    }
+
+    try {
+      window.sessionStorage.setItem("mergebrief.booted", "1");
+    } catch {}
+
+    splash.hidden = false;
+    const duration = 520;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const pct = Math.round(eased * 100);
+      counter.textContent = String(pct).padStart(2, "0") + "%";
+      if (bar) bar.style.width = pct + "%";
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        splash.classList.add("is-parting");
+        setTimeout(() => splash.remove(), 440);
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  wireDockTabs() {
+    const tabs = this.doc.querySelectorAll("[data-dock-tab]");
+    const panes = this.doc.querySelectorAll("[data-dock-pane]");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.dockTab;
+        tabs.forEach((t) => {
+          const active = t.dataset.dockTab === target;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panes.forEach((p) => {
+          p.hidden = p.dataset.dockPane !== target;
+        });
+      });
+    });
+  }
+
+  wireHeroParallax() {
+    if (!this.pipelineStage || typeof window === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const card = this.pipelineStage.closest(".hero-graphic-card");
+    if (!card) return;
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+      this.pipelineStage.style.transform = `rotateX(${dy.toFixed(2)}deg) rotateY(${dx.toFixed(2)}deg)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      this.pipelineStage.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  // 6A Universal Command Palette (Cmd+K / Ctrl+K)
+  wireCommandPalette() {
+    if (!this.cmdkModal || !this.cmdkInput || !this.cmdkList) return;
+    const setOpen = (open) => {
+      this.cmdkModal.hidden = !open;
+      if (open) {
+        this.cmdkInput.value = "";
+        this.cmdkIndex = 0;
+        this.renderCmdkList("");
+        this.cmdkInput.focus();
+      }
+    };
+    this.setCmdkOpen = setOpen;
+
+    this.cmdkTrigger?.addEventListener("click", () => setOpen(true));
+    this.cmdkModal.querySelector("[data-cmdk-close]")?.addEventListener("click", () => setOpen(false));
+    this.cmdkInput.addEventListener("input", () => {
+      this.cmdkIndex = 0;
+      this.renderCmdkList(this.cmdkInput.value);
+    });
+    this.cmdkInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        if (this.cmdkItems.length) {
+          this.cmdkIndex = (this.cmdkIndex + 1) % this.cmdkItems.length;
+          this.syncCmdkSelection();
+        }
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        if (this.cmdkItems.length) {
+          this.cmdkIndex = (this.cmdkIndex - 1 + this.cmdkItems.length) % this.cmdkItems.length;
+          this.syncCmdkSelection();
+        }
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        const chosen = this.cmdkItems[this.cmdkIndex];
+        if (chosen) {
+          setOpen(false);
+          chosen.run();
+        }
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+      }
+    });
+  }
+
+  renderCmdkList(query) {
+    if (!this.cmdkList) return;
+    const q = String(query || "").trim();
+    const qLower = q.toLowerCase();
+
+    const baseActions = [
+      ...BUNDLED_SNAPSHOTS.map((s) => ({
+        label: `Inspect snapshot: ${s.slug}`,
+        group: "Snapshot",
+        run: () => this.analyze(s.slug, { preferSnapshot: true }),
+      })),
+      { label: "Compare all 3 bundled snapshots", group: "Compare", run: () => this.compareAllSnapshots() },
+      { label: "Copy brief for AI agent (Markdown)", group: "Export", run: () => this.copyAgentBrief(this.copyBriefBtn) },
+      { label: "Copy structured JSON report", group: "Export", run: () => this.copyJsonBrief() },
+      {
+        label: "Refresh active repo live from GitHub",
+        group: "Action",
+        run: () => {
+          if (this.lastResult) this.analyze(this.lastResult.slug, { preferSnapshot: false, bypassCache: true });
+        },
+      },
+      {
+        label: "Toggle Phosphor Dark / Daylight Light theme",
+        group: "Theme",
+        run: () => window.MergeBriefTheme?.toggle(),
+      },
+      {
+        label: "Open Ask MergeBrief AI assistant",
+        group: "Assistant",
+        run: () => this.doc.querySelector("#open-assistant-from-ledger")?.click(),
+      },
+      {
+        label: "Open AI model settings (BYOK)",
+        group: "Assistant",
+        run: () => {
+          const popup = this.doc.querySelector("#assistant");
+          if (popup?.hidden) this.doc.querySelector("#assistant-launcher")?.click();
+          this.doc.querySelector("#open-settings-btn")?.click();
+        },
+      },
+      {
+        label: "Open Documentation & manifest",
+        group: "Docs",
+        run: () => { window.location.href = "docs.html"; },
+      },
+    ];
+
+    const filtered = baseActions.filter(
+      (a) => !qLower || a.label.toLowerCase().includes(qLower) || a.group.toLowerCase().includes(qLower)
+    );
+
+    if (q.includes("/") && !q.includes(" ")) {
+      filtered.unshift({
+        label: `Inspect live GitHub repo: ${q}`,
+        group: "Live GitHub",
+        run: () => this.analyze(q, { preferSnapshot: false }),
+      });
+    }
+
+    this.cmdkItems = filtered;
+    this.cmdkList.textContent = "";
+    filtered.forEach((item, idx) => {
+      const btn = this.doc.createElement("button");
+      btn.type = "button";
+      btn.className = "cmdk-item" + (idx === this.cmdkIndex ? " is-selected" : "");
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", idx === this.cmdkIndex ? "true" : "false");
+      const title = this.doc.createElement("span");
+      title.textContent = item.label;
+      const grp = this.doc.createElement("span");
+      grp.className = "cmdk-item-group";
+      grp.textContent = item.group;
+      btn.append(title, grp);
+      btn.addEventListener("click", () => {
+        this.setCmdkOpen?.(false);
+        item.run();
+      });
+      this.cmdkList.append(btn);
+    });
+  }
+
+  syncCmdkSelection() {
+    if (!this.cmdkList) return;
+    const buttons = this.cmdkList.querySelectorAll(".cmdk-item");
+    buttons.forEach((btn, i) => {
+      const active = i === this.cmdkIndex;
+      btn.classList.toggle("is-selected", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      if (active) btn.scrollIntoView({ block: "nearest" });
+    });
   }
 
   renderSnapshotButtons() {
@@ -93,16 +361,15 @@ class DeskPage {
   }
 
   syncActiveChip(slug, sourceMode) {
-    const activeKey = sourceMode === "snapshot" && slug ? slug.toLowerCase() : "";
+    const activeKey = sourceMode === "snapshot" ? String(slug || "").toLowerCase() : "";
     for (const [key, btn] of this.chipButtons.entries()) {
-      const active = key === activeKey;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.setAttribute("aria-pressed", key === activeKey ? "true" : "false");
     }
   }
 
   setBusy(busy, message = "") {
     if (this.submitBtn) this.submitBtn.disabled = busy;
+    if (this.pipelineState) this.pipelineState.textContent = busy ? "SCANNING…" : "SYNCED";
     if (this.statusBanner) {
       this.statusBanner.textContent = message;
       this.statusBanner.dataset.state = busy ? "loading" : "idle";
@@ -111,15 +378,27 @@ class DeskPage {
 
   wireShortcuts() {
     this.doc.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && this.doc.activeElement === this.input) {
-        this.input.blur();
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (this.cmdkModal) this.setCmdkOpen?.(this.cmdkModal.hidden);
         return;
+      }
+      if (event.key === "Escape") {
+        if (this.cmdkModal && !this.cmdkModal.hidden) {
+          this.setCmdkOpen?.(false);
+          return;
+        }
+        if (this.doc.activeElement === this.input) {
+          this.input.blur();
+          return;
+        }
       }
       if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
       const tag = event.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable) return;
       const assistantOpen = !this.doc.querySelector("#assistant")?.hidden;
-      if (assistantOpen) return;
+      const cmdkOpen = this.cmdkModal && !this.cmdkModal.hidden;
+      if (assistantOpen || cmdkOpen) return;
       event.preventDefault();
       this.input?.focus();
       this.input?.select();
@@ -203,6 +482,7 @@ class DeskPage {
     }
 
     this.lastResult = result;
+    this.checkedItems.clear();
     if (this.pinned.has(result.slug.toLowerCase())) {
       this.pinned.set(result.slug.toLowerCase(), result);
       this.renderComparison();
@@ -223,8 +503,126 @@ class DeskPage {
     }
   }
 
+  // 5A smooth number count-up
+  animateNumber(el, target, suffix = "", decimals = 0) {
+    if (!el) return;
+    const reduceMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || typeof requestAnimationFrame !== "function") {
+      el.textContent = `${decimals ? target.toFixed(decimals) : Math.round(target)}${suffix}`;
+      return;
+    }
+    const dur = 420;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const val = target * (1 - Math.pow(1 - p, 3));
+      el.textContent = `${decimals ? val.toFixed(decimals) : Math.round(val)}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  renderBentoAndPipeline(result) {
+    const byId = Object.fromEntries(result.rows.map((r) => [r.id, r]));
+
+    // 6E Telemetry Summary Strip
+    if (this.signalSummary) {
+      const summary = computeSignalSummary(result.rows);
+      this.signalSummary.hidden = false;
+      this.signalSummary.textContent = "";
+      const makePill = (dotCls, text) => {
+        const span = this.doc.createElement("span");
+        span.className = "tele-pill";
+        const dot = this.doc.createElement("span");
+        dot.className = `tele-dot ${dotCls}`;
+        span.append(dot, this.doc.createTextNode(text));
+        return span;
+      };
+      this.signalSummary.append(
+        makePill("tele-dot-found", `${summary.found} Found`),
+        makePill("tele-dot-notfound", `${summary.not_found} Not found`),
+        makePill("tele-dot-unknown", `${summary.unknown} Unknown`)
+      );
+      if (byId.sign_off?.status === "found") {
+        this.signalSummary.append(makePill("tele-dot-gate", "CLA/DCO Gate"));
+      }
+    }
+
+    // 3A 4-Card Bento KPIs
+    if (this.kpiSection) {
+      this.kpiSection.hidden = false;
+      const split = parseExternalSplit(byId.external_prs);
+      if (split) {
+        this.animateNumber(this.kpiExtVal, split.pct, "%", 0);
+        if (this.kpiExtBar) this.kpiExtBar.style.width = `${split.pct}%`;
+        if (this.kpiExtSub) this.kpiExtSub.textContent = `${split.external}/${split.total} external · ${split.internal}/${split.total} core`;
+        if (this.pipelineExtPct) this.pipelineExtPct.textContent = `${split.pct}%`;
+      } else {
+        if (this.kpiExtVal) this.kpiExtVal.textContent = "Unknown";
+        if (this.kpiExtBar) this.kpiExtBar.style.width = "0%";
+        if (this.kpiExtSub) this.kpiExtSub.textContent = "Insufficient PR sample";
+        if (this.pipelineExtPct) this.pipelineExtPct.textContent = "--%";
+      }
+
+      const mergeRow = byId.merge_time;
+      const mergeMatch = mergeRow?.status === "found"
+        ? mergeRow.detail.match(/Median\s+([\d.]+)\s+(\w+).*?across\s+(\d+)/i)
+        : null;
+      if (mergeMatch) {
+        const num = Number(mergeMatch[1]);
+        const unit = mergeMatch[2];
+        this.animateNumber(this.kpiMergeVal, num, ` ${unit}`, mergeMatch[1].includes(".") ? 1 : 0);
+        if (this.kpiMergeSub) this.kpiMergeSub.textContent = `Across ${mergeMatch[3]} recent merged PRs`;
+      } else {
+        if (this.kpiMergeVal) this.kpiMergeVal.textContent = mergeRow?.status === "unknown" ? "Unknown" : "N/A";
+        if (this.kpiMergeSub) this.kpiMergeSub.textContent = "Not enough merged PRs";
+      }
+
+      const gateRow = byId.sign_off;
+      if (this.kpiGateVal) {
+        const hasGate = gateRow?.status === "found";
+        const isDco = /dco|signed-off-by|commit\s+-s/i.test(gateRow?.evidence || "");
+        const isCla = /\bcla\b|contributor license/i.test(gateRow?.evidence || "");
+        this.kpiGateVal.textContent = hasGate
+          ? (isCla && isDco ? "CLA + DCO" : isCla ? "CLA required" : isDco ? "DCO sign-off" : "Gate found")
+          : (gateRow?.status === "unknown" ? "Unknown" : "None found");
+        this.kpiGateVal.classList.toggle("kpi-val-rust", hasGate);
+      }
+      if (this.kpiGateSub) {
+        this.kpiGateSub.textContent = gateRow?.source ? shortGitHubPath(gateRow.source) : "Checked docs";
+      }
+
+      const checkCount = (result.pr_checklist_items || []).length;
+      if (this.kpiCheckVal) {
+        if (byId.pr_checklist?.status === "found") {
+          this.animateNumber(this.kpiCheckVal, checkCount, checkCount === 1 ? " item" : " items", 0);
+        } else {
+          this.kpiCheckVal.textContent = byId.pr_checklist?.status === "unknown" ? "Unknown" : "0 items";
+        }
+      }
+      if (this.kpiCheckSub) {
+        this.kpiCheckSub.textContent = byId.pr_checklist?.status === "found"
+          ? shortGitHubPath(byId.pr_checklist.source)
+          : "No PR template found";
+      }
+    }
+
+    // 6D Hero SVG Pipeline live node statuses
+    if (this.pipelineSlug) this.pipelineSlug.textContent = result.slug;
+    const nodeIds = ["contrib_guide", "sign_off", "how_to_test", "pr_checklist", "external_prs"];
+    for (const id of nodeIds) {
+      const node = this.doc.querySelector(`[data-pipe-node="${id}"]`);
+      if (!node) continue;
+      const row = byId[id];
+      const status = id === "sign_off" && row?.status === "found" ? "gate" : (row?.status || "unknown");
+      node.dataset.status = status;
+    }
+  }
+
   renderResult(result) {
     this.syncActiveChip(result.slug, result.source_mode);
+    this.renderBentoAndPipeline(result);
+
     if (this.metaBar) this.metaBar.hidden = false;
     if (this.repoLink) {
       this.repoLink.href = safeGitHubUrl(result.repo_url);
@@ -271,6 +669,7 @@ class DeskPage {
 
     result.rows.forEach((row, index) => {
       const tr = this.doc.createElement("tr");
+      tr.style.setProperty("--row-i", String(index));
 
       const idxTd = this.doc.createElement("td");
       idxTd.className = "col-index";
@@ -289,7 +688,8 @@ class DeskPage {
 
       const statusTd = this.doc.createElement("td");
       statusTd.className = "col-status";
-      statusTd.append(this.makeStatusMarker(row.status));
+      const isGate = row.id === "sign_off" && row.status === "found";
+      statusTd.append(this.makeStatusMarker(isGate ? "gate" : row.status, isGate ? "Gate found" : undefined));
 
       const detailTd = this.doc.createElement("td");
       detailTd.className = "col-detail";
@@ -344,14 +744,14 @@ class DeskPage {
     this.syncPinButton();
   }
 
-  makeStatusMarker(status) {
+  makeStatusMarker(status, customLabel) {
     const wrap = this.doc.createElement("span");
     wrap.className = `status-marker status-${status}`;
     const dot = this.doc.createElement("span");
     dot.className = "status-dot";
     dot.setAttribute("aria-hidden", "true");
     const label = this.doc.createElement("span");
-    label.textContent = STATUS_LABELS[status] || status;
+    label.textContent = customLabel || STATUS_LABELS[status] || status;
     wrap.append(dot, label);
     return wrap;
   }
@@ -364,55 +764,79 @@ class DeskPage {
     const byId = Object.fromEntries(result.rows.map((r) => [r.id, r]));
     const gates = [];
     if (byId.sign_off?.status === "found" && byId.sign_off.evidence) {
-      gates.push({ label: "Sign-off / CLA gate", text: byId.sign_off.evidence, href: byId.sign_off.source });
+      gates.push({ label: "Sign-off / CLA gate", text: byId.sign_off.evidence, href: byId.sign_off.source, isGate: true });
     }
     if (byId.how_to_test?.status === "found" && byId.how_to_test.evidence) {
       gates.push({ label: "Documented test command", text: byId.how_to_test.evidence, href: byId.how_to_test.source });
     }
-    if (byId.external_prs?.status === "found" || byId.external_prs?.status === "not_found") {
-      gates.push({ label: "External PR & merge ratio", text: byId.external_prs.detail, href: byId.external_prs.source });
-    }
-    if (byId.merge_time?.status === "found") {
-      gates.push({ label: "Observed merge cadence", text: byId.merge_time.detail, href: byId.merge_time.source });
+    if (byId.contrib_guide?.status === "found" && byId.contrib_guide.evidence) {
+      gates.push({ label: "Contribution guide", text: byId.contrib_guide.evidence, href: byId.contrib_guide.source });
     }
 
-    if (gates.length > 0) {
-      const dl = this.doc.createElement("dl");
-      dl.className = "contract-dl";
-      for (const gate of gates) {
-        const item = this.doc.createElement("div");
-        item.className = "contract-row";
-        const dt = this.doc.createElement("dt");
-        dt.textContent = gate.label;
-        const dd = this.doc.createElement("dd");
-        const span = this.doc.createElement("span");
-        span.textContent = gate.text;
-        const link = this.doc.createElement("a");
-        link.href = safeGitHubUrl(gate.href);
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Source";
-        dd.append(span, link);
-        item.append(dt, dd);
-        dl.append(item);
-      }
-      this.contractGates.append(dl);
+    for (const g of gates) {
+      const item = this.doc.createElement("div");
+      item.className = "contract-row" + (g.isGate ? " is-gate" : "");
+      const top = this.doc.createElement("div");
+      top.className = "contract-row-top";
+      const lbl = this.doc.createElement("span");
+      lbl.className = "contract-label";
+      lbl.textContent = g.label;
+      const src = this.doc.createElement("a");
+      src.className = "contract-src";
+      src.href = safeGitHubUrl(g.href);
+      src.target = "_blank";
+      src.rel = "noopener noreferrer";
+      src.textContent = shortGitHubPath(g.href);
+      top.append(lbl, src);
+
+      const val = this.doc.createElement("code");
+      val.className = "contract-value";
+      val.textContent = g.text;
+      item.append(top, val);
+      this.contractGates.append(item);
     }
 
     if (Array.isArray(result.pr_checklist_items) && result.pr_checklist_items.length > 0) {
+      const items = result.pr_checklist_items.slice(0, 8);
       const box = this.doc.createElement("div");
       box.className = "checklist-box";
+      const headRow = this.doc.createElement("div");
+      headRow.className = "checklist-head-row";
       const heading = this.doc.createElement("p");
       heading.className = "checklist-heading";
-      heading.textContent = `Extracted PR template checklist (${result.pr_checklist_items.length})`;
+      heading.textContent = `PR template checklist (${result.pr_checklist_items.length})`;
+      const progress = this.doc.createElement("span");
+      progress.className = "checklist-progress";
+      const updateProgress = () => {
+        progress.textContent = `${this.checkedItems.size}/${items.length} checked`;
+      };
+      updateProgress();
+      headRow.append(heading, progress);
+
       const ul = this.doc.createElement("ul");
       ul.className = "checklist-items";
-      for (const item of result.pr_checklist_items.slice(0, 6)) {
+      items.forEach((raw, idx) => {
+        const cleanText = raw.replace(/^[-*]\s*(?:\[[ xX]\]\s*)?/, "");
         const li = this.doc.createElement("li");
-        li.textContent = item.replace(/^[-*]\s*/, "");
+        const label = this.doc.createElement("label");
+        label.className = "checklist-item-label";
+        const cb = this.doc.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = this.checkedItems.has(idx);
+        label.classList.toggle("is-checked", cb.checked);
+        cb.addEventListener("change", () => {
+          if (cb.checked) this.checkedItems.add(idx);
+          else this.checkedItems.delete(idx);
+          label.classList.toggle("is-checked", cb.checked);
+          updateProgress();
+        });
+        const span = this.doc.createElement("span");
+        span.textContent = cleanText;
+        label.append(cb, span);
+        li.append(label);
         ul.append(li);
-      }
-      box.append(heading, ul);
+      });
+      box.append(headRow, ul);
       this.contractGates.append(box);
     }
 
@@ -422,6 +846,35 @@ class DeskPage {
       empty.textContent = "No explicit CLA/DCO, test command, or PR template checklist gates found in checked docs.";
       this.contractGates.append(empty);
     }
+
+    // 6C Syntax-tinted Markdown & JSON previews (safe DOM nodes, zero innerHTML)
+    if (this.markdownPreview) {
+      const md = formatAgentBrief(result);
+      this.markdownPreview.textContent = "";
+      md.split("\n").forEach((line, idx, arr) => {
+        const span = this.doc.createElement("span");
+        if (line.startsWith("#")) span.className = "tok-h";
+        else if (line.startsWith(">")) span.className = "tok-m";
+        else if (line.startsWith("- **")) span.className = "tok-k";
+        span.textContent = line + (idx < arr.length - 1 ? "\n" : "");
+        this.markdownPreview.append(span);
+      });
+    }
+    if (this.jsonPreview) {
+      this.jsonPreview.textContent = JSON.stringify(this.buildJsonPayload(result), null, 2);
+    }
+  }
+
+  buildJsonPayload(result) {
+    return {
+      tool: "MergeBrief",
+      slug: result.slug,
+      repo_url: result.repo_url,
+      fetched_at: result.fetched_at,
+      source_mode: result.source_mode,
+      pr_checklist_items: result.pr_checklist_items || [],
+      rows: result.rows,
+    };
   }
 
   syncUrl(slug, sourceMode) {
@@ -432,9 +885,7 @@ class DeskPage {
       if (sourceMode === "snapshot") url.searchParams.set("mode", "snapshot");
       else url.searchParams.delete("mode");
       window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    } catch {
-      // Ignore history API errors in restricted contexts.
-    }
+    } catch {}
   }
 
   async copyTextWithFeedback(button, text, copiedLabel) {
@@ -443,34 +894,35 @@ class DeskPage {
       if (navigator?.clipboard?.writeText) {
         await navigator.clipboard.writeText(text);
       }
-      const prev = button.textContent;
-      button.textContent = copiedLabel;
+      const labelEl = button.querySelector(".copy-btn-label");
+      const prev = labelEl ? labelEl.textContent : button.textContent;
+      if (labelEl) labelEl.textContent = copiedLabel;
+      else button.textContent = copiedLabel;
+      button.classList.add("is-copied");
       this.showToast(copiedLabel);
       setTimeout(() => {
-        if (button) button.textContent = prev;
+        if (!button) return;
+        if (labelEl) labelEl.textContent = prev;
+        else button.textContent = prev;
+        button.classList.remove("is-copied");
       }, 1800);
     } catch {
-      button.textContent = "Copy unavailable";
+      this.showToast("Copy unavailable");
     }
   }
 
-  async copyAgentBrief() {
+  async copyAgentBrief(button = this.copyBriefBtn) {
     if (!this.lastResult) return;
-    await this.copyTextWithFeedback(this.copyBriefBtn, formatAgentBrief(this.lastResult), "Brief copied");
+    await this.copyTextWithFeedback(button, formatAgentBrief(this.lastResult), "Brief copied");
   }
 
   async copyJsonBrief() {
     if (!this.lastResult) return;
-    const payload = {
-      tool: "MergeBrief",
-      slug: this.lastResult.slug,
-      repo_url: this.lastResult.repo_url,
-      fetched_at: this.lastResult.fetched_at,
-      source_mode: this.lastResult.source_mode,
-      pr_checklist_items: this.lastResult.pr_checklist_items || [],
-      rows: this.lastResult.rows,
-    };
-    await this.copyTextWithFeedback(this.copyJsonBtn, JSON.stringify(payload, null, 2) + "\n", "JSON copied");
+    await this.copyTextWithFeedback(
+      this.copyJsonBtn,
+      JSON.stringify(this.buildJsonPayload(this.lastResult), null, 2) + "\n",
+      "JSON copied"
+    );
   }
 
   async copyShareLink() {
@@ -575,18 +1027,22 @@ class DeskPage {
 
     for (const templateRow of entries[0].rows) {
       const tr = this.doc.createElement("tr");
+      const matchedRows = entries.map((e) => e.rows.find((r) => r.id === templateRow.id));
+      const differs = isCompareRowDifferent(matchedRows);
+      tr.className = differs ? "is-diff" : "is-same";
+
       const labelTh = this.doc.createElement("th");
       labelTh.scope = "row";
       labelTh.className = "compare-signal-th";
       labelTh.textContent = templateRow.label;
       tr.append(labelTh);
 
-      for (const entry of entries) {
-        const match = entry.rows.find((r) => r.id === templateRow.id);
+      for (const match of matchedRows) {
         const td = this.doc.createElement("td");
         td.className = "compare-cell";
         if (match) {
-          td.append(this.makeStatusMarker(match.status));
+          const isGate = match.id === "sign_off" && match.status === "found";
+          td.append(this.makeStatusMarker(isGate ? "gate" : match.status, isGate ? "Gate found" : undefined));
           const summary = compactMetric(match);
           if (summary) {
             const meta = this.doc.createElement("span");
@@ -599,6 +1055,7 @@ class DeskPage {
       }
       this.compareBody.append(tr);
     }
+    this.compareTable?.classList.toggle("is-diff-only", this.diffOnly);
   }
 
   getSnapshotList() {
@@ -609,6 +1066,23 @@ class DeskPage {
       pinned_repos: [...this.pinned.values()].map((r) => r.slug),
     };
   }
+}
+
+export function computeSignalSummary(rows = []) {
+  const counts = { found: 0, not_found: 0, unknown: 0 };
+  for (const r of rows) {
+    if (r?.status === "found") counts.found++;
+    else if (r?.status === "not_found") counts.not_found++;
+    else counts.unknown++;
+  }
+  return counts;
+}
+
+export function isCompareRowDifferent(matchedRows = []) {
+  const signatures = new Set(
+    matchedRows.filter(Boolean).map((r) => `${r.status}|${compactMetric(r)}`)
+  );
+  return signatures.size > 1;
 }
 
 function compactMetric(row) {
@@ -658,9 +1132,7 @@ export function safeGitHubUrl(rawUrl) {
     if (parsed.protocol === "https:" && parsed.hostname === "github.com") {
       return parsed.href;
     }
-  } catch {
-    // Fall through to safe default.
-  }
+  } catch {}
   return "https://github.com/";
 }
 
@@ -691,7 +1163,7 @@ export class DeskApp {
       if (requestedRepo && requestedRepo.trim()) {
         DeskApp.page.analyze(requestedRepo.trim(), { preferSnapshot: requestedMode === "snapshot" });
       } else {
-        DeskApp.page.analyze("cognizant-ai-labs/agentic-web", { preferSnapshot: true });
+        DeskApp.page.analyze("apache/commons-lang", { preferSnapshot: true });
       }
     }
     return DeskApp.page;

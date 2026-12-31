@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,23 +8,45 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
     <script type="module" src="app.js"></script>
     <script type="module" src="site.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to repository inspector</a>
 
+    <!-- 4E Split-Curtain 00->100% Hardware Counter Boot Preloader (session-once, non-blocking) -->
+    <div id="boot-splash" class="boot-splash" aria-hidden="true" hidden>
+      <div class="boot-curtain boot-curtain-top">
+        <div class="boot-brand">
+          <svg class="brand-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect class="brand-mark-bg" x="1" y="1" width="34" height="34" rx="7" stroke-width="1.5"/>
+            <path class="brand-mark-m" d="M9.5 23V11.5L18 19.2L26.5 11.5V23" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+            <rect x="9.5" y="26.2" width="17" height="2.7" rx="0.6" fill="#F5A623"/>
+          </svg>
+          <span>MERGEBRIEF // PRE-PR ENGINE</span>
+        </div>
+        <div class="boot-meta">MOUNTING 8 SIGNAL EXTRACTORS</div>
+      </div>
+      <div class="boot-seam">
+        <div id="boot-progress" class="boot-seam-fill"></div>
+      </div>
+      <div class="boot-curtain boot-curtain-bottom">
+        <span class="boot-sub">PHOSPHOR OSCILLOSCOPE · ZERO SCORES</span>
+        <span id="boot-counter" class="boot-counter">00%</span>
+      </div>
+    </div>
+
     <header class="topbar">
       <div class="container topbar-inner">
         <a class="wordmark" href="#inspector">
-          <span class="brand-badge" aria-hidden="true">
-            <svg class="brand-mark" width="18" height="18" viewBox="0 0 32 32">
-              <path d="M6 10h20M6 16h15M6 22h10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="square"/>
-              <rect x="21" y="20" width="5" height="5" fill="#38bdf8"/>
-            </svg>
-          </span>
+          <svg class="brand-mark" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect class="brand-mark-bg" x="1" y="1" width="34" height="34" rx="7" stroke-width="1.5"/>
+            <path class="brand-mark-m" d="M9.5 23V11.5L18 19.2L26.5 11.5V23" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+            <rect x="9.5" y="26.2" width="17" height="2.7" rx="0.6" fill="#F5A623"/>
+          </svg>
           <span>MergeBrief</span>
         </a>
         <nav class="topbar-nav" aria-label="Primary">
@@ -33,21 +55,110 @@
           <a href="#compare-section">Compare</a>
           <a href="docs.html">Docs</a>
         </nav>
+        <div class="topbar-tools">
+          <button id="cmdk-trigger" class="cmdk-trigger" type="button" aria-label="Open command palette (Ctrl+K or Cmd+K)" title="Command palette (⌘K / Ctrl+K)">
+            <span>Command</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="theme-toggle-btn" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
+            <svg class="theme-icon theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="main-content" class="container page-main">
-      <section class="intro" aria-labelledby="page-title">
-        <h1 id="page-title">Pre-PR intelligence for public GitHub repositories</h1>
-        <p class="intro-subhead">
-          Eight deterministic, sourced signals — external PR acceptance, merge speed, CLA/DCO gates, test commands, and PR checklists — ready for you or your AI coding agent. No scores, sign-in, or AI key required.
-        </p>
+      <!-- Hero + 6D Interactive Isometric SVG Merge-Gate Graphic + 6E Live Telemetry Strip -->
+      <section class="hero-grid" aria-labelledby="page-title">
+        <div class="intro">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>DETERMINISTIC PRE-PR INSTRUMENT · 8 SIGNALS</span>
+          </div>
+          <h1 id="page-title">Pre-PR intelligence for public GitHub repositories.</h1>
+          <p class="intro-subhead">
+            External PR share, merge speed, CLA/DCO gates, test commands, and PR checklists — sourced directly from GitHub and ready for you or your AI coding agent. No scores, sign-in, or AI key required.
+          </p>
+          <div class="hero-cta-row">
+            <button id="hero-copy-btn" class="btn-amber" type="button">Copy brief for AI agent</button>
+            <button id="hero-compare-btn" class="btn-ghost" type="button">Compare all 3</button>
+            <div id="signal-summary" class="telemetry-strip" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <!-- 6D Pointer-Reactive Isometric Merge-Gate Telemetry Diagram -->
+        <aside class="hero-graphic-card" aria-label="Live repository signal pipeline visualization">
+          <div class="hero-graphic-head">
+            <span id="pipeline-slug" class="pipeline-slug">cognizant-ai-labs/agentic-web</span>
+            <span id="pipeline-state" class="pipeline-state">SYNCED</span>
+          </div>
+          <div id="hero-pipeline-stage" class="hero-pipeline-stage">
+            <svg id="hero-pipeline-svg" class="hero-pipeline-svg" viewBox="0 0 360 206" fill="none" role="img" aria-label="Live five-gate repository telemetry diagram">
+              <defs>
+                <pattern id="iso-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+                  <path d="M 18 0 L 0 0 0 18" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.75"/>
+                </pattern>
+              </defs>
+              <rect width="360" height="206" rx="10" fill="url(#iso-grid)"/>
+
+              <!-- Converging branch rails -->
+              <path class="pipe-rail" d="M 38 38 H 146 L 184 74 H 246" stroke-width="1.5"/>
+              <path class="pipe-rail" d="M 38 78 H 134 L 178 96 H 246" stroke-width="1.5"/>
+              <path class="pipe-rail" d="M 38 118 H 246" stroke-width="1.5"/>
+              <path class="pipe-rail" d="M 38 158 H 134 L 178 136 H 246" stroke-width="1.5"/>
+              <path class="pipe-rail pipe-rail-accent" d="M 184 118 H 312" stroke-width="2"/>
+
+              <!-- Signal Input Nodes -->
+              <g class="pipe-node" data-pipe-node="contrib_guide" transform="translate(24, 24)">
+                <rect width="98" height="28" rx="6" class="pipe-box"/>
+                <circle cx="14" cy="14" r="4" class="pipe-dot"/>
+                <text x="26" y="18" class="pipe-lbl">01 GUIDE</text>
+              </g>
+              <g class="pipe-node" data-pipe-node="sign_off" transform="translate(24, 64)">
+                <rect width="98" height="28" rx="6" class="pipe-box"/>
+                <circle cx="14" cy="14" r="4" class="pipe-dot"/>
+                <text x="26" y="18" class="pipe-lbl">02 CLA/DCO</text>
+              </g>
+              <g class="pipe-node" data-pipe-node="how_to_test" transform="translate(24, 104)">
+                <rect width="98" height="28" rx="6" class="pipe-box"/>
+                <circle cx="14" cy="14" r="4" class="pipe-dot"/>
+                <text x="26" y="18" class="pipe-lbl">03 TESTS</text>
+              </g>
+              <g class="pipe-node" data-pipe-node="pr_checklist" transform="translate(24, 144)">
+                <rect width="98" height="28" rx="6" class="pipe-box"/>
+                <circle cx="14" cy="14" r="4" class="pipe-dot"/>
+                <text x="26" y="18" class="pipe-lbl">04 CHECKS</text>
+              </g>
+
+              <!-- Central Merge Junction -->
+              <g transform="translate(174, 108)">
+                <rect width="20" height="20" rx="4" class="pipe-junction"/>
+                <rect x="6" y="6" width="8" height="8" rx="1.5" fill="#F5A623"/>
+              </g>
+
+              <!-- Output Brief Module -->
+              <g class="pipe-node pipe-node-out" data-pipe-node="external_prs" transform="translate(246, 70)">
+                <rect width="94" height="74" rx="8" class="pipe-box-out"/>
+                <text x="12" y="23" class="pipe-out-tag">BRIEF OUT</text>
+                <text id="pipeline-ext-pct" x="12" y="45" class="pipe-out-val">--%</text>
+                <text x="12" y="61" class="pipe-out-sub">EXTERNAL PRs</text>
+              </g>
+            </svg>
+          </div>
+        </aside>
       </section>
 
+      <!-- Command Repo Inspector -->
       <section id="inspector" class="surface-panel inspector-section" aria-labelledby="inspector-heading">
         <div class="panel-header">
           <h2 id="inspector-heading">Inspect a repository</h2>
-          <p class="panel-meta">Public GitHub repos · at most 5 API calls</p>
+          <p class="panel-meta">Public GitHub repos · at most 5 API calls · press <code>/</code> or <code>⌘K</code></p>
         </div>
 
         <form id="repo-form" class="repo-form" novalidate>
@@ -65,7 +176,7 @@
             >
             <kbd class="shortcut-kbd" aria-hidden="true" title="Press / to focus">/</kbd>
           </div>
-          <button id="inspect-btn" type="submit">Inspect repository</button>
+          <button id="inspect-btn" class="btn-amber" type="submit">Inspect repository</button>
         </form>
 
         <div class="snapshots-row">
@@ -79,73 +190,131 @@
         <p id="desk-status" class="desk-status" role="status" aria-live="polite"></p>
       </section>
 
-      <section id="evidence-ledger" class="surface-panel ledger-section" aria-labelledby="ledger-heading">
-        <div class="panel-header">
-          <h2 id="ledger-heading">Evidence ledger</h2>
-          <p class="panel-meta">Missing data is marked Unknown, never Not found</p>
-        </div>
-
-        <div id="repo-meta" class="repo-meta" hidden>
-          <div class="meta-left">
-            <a id="repo-link" class="repo-link" href="https://github.com/" target="_blank" rel="noopener noreferrer"></a>
-            <span id="source-badge" class="source-tag"></span>
-            <button id="refresh-live-btn" class="refresh-live-btn" type="button" hidden>Refresh live</button>
-          </div>
-          <div class="meta-right">
-            <span id="fetched-at"></span>
-            <span id="rate-limit"></span>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="evidence-table">
-            <caption class="sr-only">Sourced pre-PR contribution evidence rows</caption>
-            <thead>
-              <tr>
-                <th scope="col" class="col-index">#</th>
-                <th scope="col" class="col-signal">Signal</th>
-                <th scope="col" class="col-status">Status</th>
-                <th scope="col" class="col-detail">Evidence and detail</th>
-                <th scope="col" class="col-source">Source</th>
-              </tr>
-            </thead>
-            <tbody id="evidence-body">
-              <tr>
-                <td colspan="5" class="table-empty">Loading saved snapshot…</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div id="contract-panel" class="contract-panel" hidden>
-          <div class="contract-head">
-            <div>
-              <h3>Pre-PR contract and agent export</h3>
-              <p class="panel-meta">Concrete gates extracted from this repository — copy as a prompt-injection-safe brief for any coding agent</p>
-            </div>
-            <div class="contract-actions">
-              <button id="copy-brief-btn" class="primary-sm-btn" type="button">Copy brief for AI agent</button>
-              <button id="copy-json-btn" class="secondary-btn" type="button">Copy JSON</button>
-              <button id="copy-link-btn" class="secondary-btn" type="button">Copy link</button>
-              <button id="pin-compare-btn" class="secondary-btn" type="button">Pin to compare</button>
-              <button id="open-assistant-from-ledger" class="secondary-btn" type="button">Ask assistant</button>
-            </div>
-          </div>
-          <div id="contract-gates" class="contract-gates"></div>
-        </div>
+      <!-- 3A Asymmetric Bento KPI Telemetry Row (Strictly Factual — Zero Scores) -->
+      <section id="bento-kpis" class="kpi-grid" aria-label="Repository signal telemetry highlights" hidden>
+        <article class="kpi-card">
+          <span class="kpi-label">07 · EXTERNAL PR SHARE</span>
+          <strong id="kpi-ext-val" class="kpi-val kpi-val-accent">--</strong>
+          <div class="kpi-bar-track" aria-hidden="true"><div id="kpi-ext-bar" class="kpi-bar-fill"></div></div>
+          <span id="kpi-ext-sub" class="kpi-sub">Waiting for data</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">06 · MEDIAN MERGE TIME</span>
+          <strong id="kpi-merge-val" class="kpi-val">--</strong>
+          <span id="kpi-merge-sub" class="kpi-sub">Recent closed PR sample</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">02 · SIGN-OFF / CLA GATE</span>
+          <strong id="kpi-gate-val" class="kpi-val">--</strong>
+          <span id="kpi-gate-sub" class="kpi-sub">Checked docs</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">04 · PR TEMPLATE CHECKLIST</span>
+          <strong id="kpi-check-val" class="kpi-val">--</strong>
+          <span id="kpi-check-sub" class="kpi-sub">PR template items</span>
+        </article>
       </section>
 
+      <!-- 3A Two-Column Workspace: Left Evidence Ledger + Right Sticky Tabbed Contract Dock -->
+      <div class="workspace-grid">
+        <section id="evidence-ledger" class="surface-panel ledger-section" aria-labelledby="ledger-heading">
+          <div class="panel-header">
+            <h2 id="ledger-heading">Evidence ledger</h2>
+            <p class="panel-meta">Missing data is marked Unknown, never Not found</p>
+          </div>
+
+          <div id="repo-meta" class="repo-meta" hidden>
+            <div class="meta-left">
+              <a id="repo-link" class="repo-link" href="https://github.com/" target="_blank" rel="noopener noreferrer"></a>
+              <span id="source-badge" class="source-tag"></span>
+              <button id="refresh-live-btn" class="refresh-live-btn" type="button" hidden>Refresh live</button>
+            </div>
+            <div class="meta-right">
+              <span id="fetched-at"></span>
+              <span id="rate-limit"></span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="evidence-table">
+              <caption class="sr-only">Sourced pre-PR repository signals</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="col-index">#</th>
+                  <th scope="col" class="col-signal">Signal</th>
+                  <th scope="col" class="col-status">Status</th>
+                  <th scope="col" class="col-detail">Evidence &amp; detail</th>
+                  <th scope="col" class="col-source">Source</th>
+                </tr>
+              </thead>
+              <tbody id="evidence-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6C Sticky Tabbed Pre-PR Contract & Brief Dock -->
+        <aside id="contract-panel" class="surface-panel contract-dock" aria-labelledby="contract-heading" hidden>
+          <div class="dock-head">
+            <div>
+              <h2 id="contract-heading">Pre-PR Contract &amp; Brief</h2>
+              <p class="panel-meta">Sourced gates &amp; agent-ready export</p>
+            </div>
+          </div>
+
+          <div class="dock-tabs" role="tablist" aria-label="Brief output views">
+            <button class="dock-tab is-active" type="button" role="tab" aria-selected="true" data-dock-tab="checklist">Checklist</button>
+            <button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-tab="markdown">Markdown</button>
+            <button class="dock-tab" type="button" role="tab" aria-selected="false" data-dock-tab="json">JSON</button>
+          </div>
+
+          <div class="dock-panels">
+            <div id="dock-panel-checklist" class="dock-pane" data-dock-pane="checklist">
+              <div id="contract-gates" class="contract-gates"></div>
+            </div>
+            <div id="dock-panel-markdown" class="dock-pane" data-dock-pane="markdown" hidden>
+              <pre id="markdown-preview" class="code-preview"></pre>
+            </div>
+            <div id="dock-panel-json" class="dock-pane" data-dock-pane="json" hidden>
+              <pre id="json-preview" class="code-preview"></pre>
+            </div>
+          </div>
+
+          <div class="dock-actions">
+            <button id="copy-brief-btn" class="btn-amber dock-primary-btn" type="button">
+              <span class="copy-icon-slot" aria-hidden="true">
+                <svg class="copy-svg copy-svg-clip" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="copy-svg copy-svg-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="check-path" d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span class="copy-btn-label">Copy brief for AI agent</span>
+            </button>
+            <div class="dock-secondary-grid">
+              <button id="copy-json-btn" class="ghost-sm-btn" type="button">Copy JSON</button>
+              <button id="copy-link-btn" class="ghost-sm-btn" type="button">Copy link</button>
+              <button id="pin-compare-btn" class="ghost-sm-btn" type="button" aria-pressed="false">Pin to compare</button>
+              <button id="open-assistant-from-ledger" class="ghost-sm-btn" type="button">Ask assistant</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 6E Side-by-Side Comparison with Highlight Differences Switch -->
       <section id="compare-section" class="surface-panel compare-section" aria-labelledby="compare-heading" hidden>
         <div class="panel-header">
           <div>
             <h2 id="compare-heading">Side-by-side comparison</h2>
-            <p class="panel-meta">Factual comparison across pinned repositories — no scores or rankings</p>
+            <p class="panel-meta">Factual comparison across pinned repositories — no ranking or scores</p>
           </div>
-          <button id="clear-compare-btn" class="secondary-btn" type="button">Clear comparison</button>
+          <div class="compare-controls">
+            <button id="compare-diff-toggle" class="diff-toggle-btn" type="button" aria-pressed="false">
+              <span class="diff-toggle-dot" aria-hidden="true"></span>
+              <span>Highlight differences</span>
+            </button>
+            <button id="clear-compare-btn" class="ghost-sm-btn" type="button">Clear comparison</button>
+          </div>
         </div>
         <div class="table-wrap">
-          <table class="compare-table" id="compare-table">
-            <caption class="sr-only">Side-by-side repository evidence comparison</caption>
+          <table class="evidence-table compare-table">
+            <caption class="sr-only">Side-by-side comparison of pinned GitHub repositories</caption>
             <thead id="compare-head"></thead>
             <tbody id="compare-body"></tbody>
           </table>
@@ -153,6 +322,26 @@
       </section>
     </main>
 
+    <!-- 6A Universal Command Palette (⌘K / Ctrl+K) -->
+    <div id="cmdk-modal" class="cmdk-modal" role="dialog" aria-modal="true" aria-labelledby="cmdk-title" hidden>
+      <div class="cmdk-backdrop" data-cmdk-close="true"></div>
+      <div class="cmdk-card">
+        <div class="cmdk-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label id="cmdk-title" for="cmdk-input" class="sr-only">Command palette</label>
+          <input id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type owner/repo to inspect, or search actions…">
+          <kbd class="modal-esc-kbd" aria-hidden="true">Esc</kbd>
+        </div>
+        <div id="cmdk-list" class="cmdk-list" role="listbox" aria-label="Commands"></div>
+        <div class="cmdk-foot">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span><kbd>↵</kbd> Run</span>
+          <span><kbd>Esc</kbd> Close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating circular AI assistant launcher (preserved for Open Agentic Web Stage 1) -->
     <button
       id="assistant-launcher"
       class="assistant-launcher"
