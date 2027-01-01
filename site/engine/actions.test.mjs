@@ -37,7 +37,7 @@ test("site-actions.js and bridge/bridge-actions.js register identical read-only 
   assert.equal(analyzed.rows.length, 8);
 });
 
-import { safeGitHubUrl, parseExternalSplit, computeSignalSummary, isCompareRowDifferent } from "../app.js";
+import { safeGitHubUrl, parseExternalSplit, computeSignalSummary, isCompareRowDifferent, parseInlineMarkdown } from "../app.js";
 
 test("safeGitHubUrl rejects javascript: and non-GitHub URLs", () => {
   assert.equal(safeGitHubUrl("https://github.com/apache/commons-lang"), "https://github.com/apache/commons-lang");
@@ -90,5 +90,21 @@ test("computeSignalSummary and isCompareRowDifferent summarize and diff signals 
       { id: "contrib_guide", status: "not_found", evidence: null },
     ]),
     false
+  );
+});
+
+test("parseInlineMarkdown strips list markers and raw links while preserving bold and inline code", () => {
+  assert.deepEqual(
+    parseInlineMarkdown("- **Local verification**: Run `ruff` and see [AGENTS.md](AGENTS.md)."),
+    [
+      { type: "bold", value: "Local verification" },
+      { type: "text", value: ": Run " },
+      { type: "code", value: "ruff" },
+      { type: "text", value: " and see AGENTS.md." },
+    ]
+  );
+  assert.deepEqual(
+    parseInlineMarkdown("+ Sign the [Apache CLA][cla]"),
+    [{ type: "text", value: "Sign the Apache CLA" }]
   );
 });

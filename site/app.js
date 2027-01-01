@@ -729,9 +729,7 @@ class DeskPage {
       if (row.evidence) {
         const quote = this.doc.createElement("blockquote");
         quote.className = "row-evidence";
-        const code = this.doc.createElement("code");
-        code.textContent = row.evidence;
-        quote.append(code);
+        quote.append(renderInlineMarkdown(this.doc, row.evidence));
         detailTd.append(quote);
       }
 
@@ -797,9 +795,9 @@ class DeskPage {
       src.textContent = shortGitHubPath(g.href);
       top.append(lbl, src);
 
-      const val = this.doc.createElement("code");
+      const val = this.doc.createElement("p");
       val.className = "contract-value";
-      val.textContent = g.text;
+      val.append(renderInlineMarkdown(this.doc, g.text));
       item.append(top, val);
       this.contractGates.append(item);
     }
@@ -839,7 +837,7 @@ class DeskPage {
           updateProgress();
         });
         const span = this.doc.createElement("span");
-        span.textContent = cleanText;
+        span.append(renderInlineMarkdown(this.doc, cleanText));
         label.append(cb, span);
         li.append(label);
         ul.append(li);
@@ -1132,6 +1130,54 @@ export function parseExternalSplit(row) {
   const pct = Math.min(100, Math.max(0, Number(match[3])));
   if (!Number.isFinite(total) || total <= 0 || external > total) return null;
   return { external, internal: total - external, total, pct };
+}
+
+export function parseInlineMarkdown(raw) {
+  const cleaned = String(raw || "")
+    .replace(/^\s*(?:[-*+]\s+(?:\[[ xX]\]\s*)?|#+\s+)/, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\[[^\]]*\]/g, "$1")
+    .trim();
+
+  const tokens = [];
+  const pattern = /(\*{2}[^*]+\*{2}|`[^`]+`)/g;
+  let lastIndex = 0;
+  for (const match of cleaned.matchAll(pattern)) {
+    const idx = match.index ?? 0;
+    if (idx > lastIndex) {
+      tokens.push({ type: "text", value: cleaned.slice(lastIndex, idx) });
+    }
+    const token = match[0];
+    if (token.startsWith("**") && token.endsWith("**")) {
+      tokens.push({ type: "bold", value: token.slice(2, -2) });
+    } else if (token.startsWith("`") && token.endsWith("`")) {
+      tokens.push({ type: "code", value: token.slice(1, -1) });
+    }
+    lastIndex = idx + token.length;
+  }
+  if (lastIndex < cleaned.length) {
+    tokens.push({ type: "text", value: cleaned.slice(lastIndex) });
+  }
+  return tokens;
+}
+
+function renderInlineMarkdown(doc, raw) {
+  const frag = doc.createDocumentFragment();
+  for (const tok of parseInlineMarkdown(raw)) {
+    if (tok.type === "bold") {
+      const strong = doc.createElement("strong");
+      strong.textContent = tok.value;
+      frag.append(strong);
+    } else if (tok.type === "code") {
+      const code = doc.createElement("code");
+      code.className = "inline-code";
+      code.textContent = tok.value;
+      frag.append(code);
+    } else {
+      frag.append(doc.createTextNode(tok.value));
+    }
+  }
+  return frag;
 }
 
 export function safeGitHubUrl(rawUrl) {
