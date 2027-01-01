@@ -89,6 +89,18 @@
 
   applyTheme(readStoredTheme());
 
+  // Decide synchronously before first paint whether the 4E boot splash should show (zero FOUC)
+  (function () {
+    if (window.location.pathname.endsWith("docs.html")) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var params = new URLSearchParams(window.location.search);
+    var seen = false;
+    try { seen = window.sessionStorage.getItem("mergebrief.booted") === "1"; } catch (_) {}
+    if (!reduce && !seen && params.get("no-splash") !== "1") {
+      root.classList.add("has-boot-splash");
+    }
+  })();
+
   window.MergeBriefTheme = {
     get: function () { return root.dataset.theme === "light" ? "light" : "dark"; },
     set: applyTheme,

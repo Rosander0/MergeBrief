@@ -139,15 +139,15 @@ class DeskPage {
     } catch {}
 
     if (reduceMotion || alreadySeen || params.get("no-splash") === "1") {
+      this.doc.documentElement.classList.remove("has-boot-splash");
       splash.remove();
       return;
     }
 
+    this.doc.documentElement.classList.add("has-boot-splash");
     try {
       window.sessionStorage.setItem("mergebrief.booted", "1");
     } catch {}
-
-    splash.hidden = false;
     const duration = 950;
     const start = performance.now();
 
@@ -161,7 +161,10 @@ class DeskPage {
         requestAnimationFrame(step);
       } else {
         splash.classList.add("is-parting");
-        setTimeout(() => splash.remove(), 650);
+        setTimeout(() => {
+          this.doc.documentElement.classList.remove("has-boot-splash");
+          splash.remove();
+        }, 650);
       }
     };
     requestAnimationFrame(step);

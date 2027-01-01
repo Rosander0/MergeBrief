@@ -189,11 +189,11 @@ h1, h2, h3 { text-wrap: balance; }
   inset: 0;
   z-index: 300;
   pointer-events: none;
-  display: flex;
+  display: none;
   flex-direction: column;
   overflow: hidden;
 }
-.boot-splash[hidden] { display: none; }
+html.has-boot-splash .boot-splash { display: flex; }
 .boot-curtain {
   flex: 1;
   background: var(--bg);
