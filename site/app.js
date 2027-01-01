@@ -487,7 +487,7 @@ class DeskPage {
     }
 
     this.lastResult = result;
-    this.checkedItems.clear();
+    this.checkedItems = this.loadCheckedItems(result.slug);
     if (this.pinned.has(result.slug.toLowerCase())) {
       this.pinned.set(result.slug.toLowerCase(), result);
       this.renderComparison();
@@ -814,13 +814,32 @@ class DeskPage {
       const heading = this.doc.createElement("p");
       heading.className = "checklist-heading";
       heading.textContent = `PR template checklist (${result.pr_checklist_items.length})`;
+      const headMeta = this.doc.createElement("div");
+      headMeta.className = "checklist-head-meta";
       const progress = this.doc.createElement("span");
       progress.className = "checklist-progress";
+      const resetBtn = this.doc.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "checklist-reset";
+      resetBtn.textContent = "Reset";
+      const checkboxes = [];
       const updateProgress = () => {
-        progress.textContent = `${this.checkedItems.size}/${items.length} checked`;
+        const validCount = items.reduce((acc, _, i) => acc + (this.checkedItems.has(i) ? 1 : 0), 0);
+        progress.textContent = `${validCount}/${items.length} checked`;
+        resetBtn.hidden = validCount === 0;
       };
-      updateProgress();
-      headRow.append(heading, progress);
+      resetBtn.addEventListener("click", () => {
+        this.checkedItems.clear();
+        this.saveCheckedItems(result.slug);
+        checkboxes.forEach(({ cb, label }) => {
+          cb.checked = false;
+          label.classList.remove("is-checked");
+        });
+        updateProgress();
+        this.updateBriefPreviews(result);
+      });
+      headMeta.append(progress, resetBtn);
+      headRow.append(heading, headMeta);
 
       const ul = this.doc.createElement("ul");
       ul.className = "checklist-items";
@@ -833,9 +852,11 @@ class DeskPage {
         cb.type = "checkbox";
         cb.checked = this.checkedItems.has(idx);
         label.classList.toggle("is-checked", cb.checked);
+        checkboxes.push({ cb, label });
         cb.addEventListener("change", () => {
           if (cb.checked) this.checkedItems.add(idx);
           else this.checkedItems.delete(idx);
+          this.saveCheckedItems(result.slug);
           label.classList.toggle("is-checked", cb.checked);
           updateProgress();
           this.updateBriefPreviews(result);
@@ -846,6 +867,7 @@ class DeskPage {
         li.append(label);
         ul.append(li);
       });
+      updateProgress();
       box.append(headRow, ul);
       this.contractGates.append(box);
     }
@@ -858,6 +880,34 @@ class DeskPage {
     }
 
     this.updateBriefPreviews(result);
+  }
+
+  checklistStorageKey(slug) {
+    return `mergebrief.checklist.${String(slug || "").toLowerCase()}`;
+  }
+
+  loadCheckedItems(slug) {
+    if (typeof window === "undefined" || !slug) return new Set();
+    try {
+      const raw = window.localStorage.getItem(this.checklistStorageKey(slug));
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.filter((n) => Number.isInteger(n) && n >= 0));
+      }
+    } catch {}
+    return new Set();
+  }
+
+  saveCheckedItems(slug) {
+    if (typeof window === "undefined" || !slug) return;
+    try {
+      const key = this.checklistStorageKey(slug);
+      if (this.checkedItems.size === 0) {
+        window.localStorage.removeItem(key);
+      } else {
+        window.localStorage.setItem(key, JSON.stringify([...this.checkedItems].sort((a, b) => a - b)));
+      }
+    } catch {}
   }
 
   buildBriefWithChecklist(result) {

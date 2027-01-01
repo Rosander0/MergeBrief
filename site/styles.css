@@ -1078,12 +1078,29 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   font-weight: 500;
   color: var(--ink);
 }
+.checklist-head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 .checklist-progress {
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--accent-text);
   font-variant-numeric: tabular-nums;
 }
+.checklist-reset {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.checklist-reset:hover { color: var(--rust); }
+.checklist-reset[hidden] { display: none; }
 .checklist-items {
   list-style: none;
   margin: 0;
