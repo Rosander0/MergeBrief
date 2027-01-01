@@ -1131,6 +1131,7 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
 .tok-h { color: var(--accent-text); font-weight: 600; }
 .tok-k { color: var(--ink); font-weight: 500; }
 .tok-m { color: var(--rust); }
+.tok-done { color: var(--sem-found); font-weight: 500; }
 
 /* Dock Action Buttons + 5A Morphing SVG Checkmark */
 .dock-actions {

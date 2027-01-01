@@ -838,6 +838,7 @@ class DeskPage {
           else this.checkedItems.delete(idx);
           label.classList.toggle("is-checked", cb.checked);
           updateProgress();
+          this.updateBriefPreviews(result);
         });
         const span = this.doc.createElement("span");
         span.append(renderInlineMarkdown(this.doc, cleanText));
@@ -856,14 +857,28 @@ class DeskPage {
       this.contractGates.append(empty);
     }
 
+    this.updateBriefPreviews(result);
+  }
+
+  buildBriefWithChecklist(result) {
+    const items = Array.isArray(result.pr_checklist_items)
+      ? result.pr_checklist_items.map((item, idx) =>
+          this.checkedItems.has(idx) ? item.replace(/^([-*]s*)[s]/, "$1[x]") : item
+        )
+      : [];
+    return formatAgentBrief({ ...result, pr_checklist_items: items });
+  }
+
+  updateBriefPreviews(result) {
     // 6C Syntax-tinted Markdown & JSON previews (safe DOM nodes, zero innerHTML)
     if (this.markdownPreview) {
-      const md = formatAgentBrief(result);
+      const md = this.buildBriefWithChecklist(result);
       this.markdownPreview.textContent = "";
       md.split("\n").forEach((line, idx, arr) => {
         const span = this.doc.createElement("span");
         if (line.startsWith("#")) span.className = "tok-h";
         else if (line.startsWith(">")) span.className = "tok-m";
+        else if (line.startsWith("- [x]")) span.className = "tok-done";
         else if (line.startsWith("- **")) span.className = "tok-k";
         span.textContent = line + (idx < arr.length - 1 ? "\n" : "");
         this.markdownPreview.append(span);
@@ -922,7 +937,7 @@ class DeskPage {
 
   async copyAgentBrief(button = this.copyBriefBtn) {
     if (!this.lastResult) return;
-    await this.copyTextWithFeedback(button, formatAgentBrief(this.lastResult), "Brief copied");
+    await this.copyTextWithFeedback(button, this.buildBriefWithChecklist(this.lastResult), "Brief copied");
   }
 
   async copyJsonBrief() {
