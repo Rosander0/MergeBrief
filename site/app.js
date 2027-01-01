@@ -1116,7 +1116,8 @@ function compactMetric(row) {
     return m ? `${m[1]} GFI · ${m[2]} help wanted` : row.detail;
   }
   if (row.status === "found" && row.evidence) {
-    return row.evidence.length > 56 ? row.evidence.slice(0, 56) + "…" : row.evidence;
+    const plain = parseInlineMarkdown(row.evidence).map((t) => t.value).join("");
+    return plain.length > 64 ? plain.slice(0, 64).trimEnd() + "…" : plain;
   }
   return "";
 }
