@@ -220,11 +220,19 @@ function analyzeMergeTime(snapshot, repoUrl, fetchedAt, mergedPulls) {
   }
 
   const hours = mergedPulls.map((p) => p.hours).sort((a, b) => a - b);
-  const med = Number(median(hours).toFixed(1));
+  const medHours = median(hours);
+  let durationText;
+  if (medHours < 1) {
+    const mins = Math.round(medHours * 60);
+    durationText = mins < 1 ? "< 1 minute" : `${mins} ${plural(mins, "minute")}`;
+  } else {
+    const med = Number(medHours.toFixed(1));
+    durationText = `${med} ${plural(med, "hour")}`;
+  }
   return {
     ...base,
     status: "found",
-    detail: `Median ${med} ${plural(med, "hour")} from open to merge across ${mergedPulls.length} merged pull requests (from ${totalClosed} recent closed PRs).`,
+    detail: `Median ${durationText} from open to merge across ${mergedPulls.length} merged pull requests (from ${totalClosed} recent closed PRs).`,
     evidence: null,
     source: pullsUrl,
   };

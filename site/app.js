@@ -568,12 +568,17 @@ class DeskPage {
 
       const mergeRow = byId.merge_time;
       const mergeMatch = mergeRow?.status === "found"
-        ? mergeRow.detail.match(/Median\s+([\d.]+)\s+(\w+).*?across\s+(\d+)/i)
+        ? mergeRow.detail.match(/Median\s+(<\s*1|[\d.]+)\s+(\w+).*?across\s+(\d+)/i)
         : null;
       if (mergeMatch) {
-        const num = Number(mergeMatch[1]);
+        const rawVal = mergeMatch[1];
         const unit = mergeMatch[2];
-        this.animateNumber(this.kpiMergeVal, num, ` ${unit}`, mergeMatch[1].includes(".") ? 1 : 0);
+        if (rawVal.startsWith("<")) {
+          if (this.kpiMergeVal) this.kpiMergeVal.textContent = `< 1 ${unit.startsWith("min") ? "min" : unit}`;
+        } else {
+          const num = Number(rawVal);
+          this.animateNumber(this.kpiMergeVal, num, ` ${unit}`, rawVal.includes(".") ? 1 : 0);
+        }
         if (this.kpiMergeSub) this.kpiMergeSub.textContent = `Across ${mergeMatch[3]} recent merged PRs`;
       } else {
         if (this.kpiMergeVal) this.kpiMergeVal.textContent = mergeRow?.status === "unknown" ? "Unknown" : "N/A";
@@ -1091,7 +1096,7 @@ export function isCompareRowDifferent(matchedRows = []) {
 function compactMetric(row) {
   if (row.status === "unknown") return "Data unavailable";
   if (row.id === "merge_time" && row.status === "found") {
-    const m = row.detail.match(/Median\s+([\d.]+\s+\w+).*?across\s+(\d+)/i);
+    const m = row.detail.match(/Median\s+((?:<\s*1|[\d.]+)\s+\w+).*?across\s+(\d+)/i);
     return m ? `${m[1]} (${m[2]} PRs)` : row.detail;
   }
   if (row.id === "external_prs") {

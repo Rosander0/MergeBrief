@@ -175,3 +175,30 @@ test("analyzeRepo is pure: makes no network calls and does not mutate snapshot",
   }
   assert.equal(JSON.stringify(snapshot), before);
 });
+
+test("analyzeMergeTime formats sub-hour medians in minutes instead of 0 hours", () => {
+  const base = loadFixture("full_repo.json");
+  const fastSnap = {
+    ...base,
+    closed_pulls: Array.from({ length: 6 }, (_, i) => ({
+      number: 100 + i,
+      created_at: "2026-12-20T10:00:00Z",
+      merged_at: "2026-12-20T10:02:00Z",
+      author_association: "OWNER",
+    })),
+  };
+  const fastRow = rowMap(analyzeRepo(fastSnap)).merge_time;
+  assert.match(fastRow.detail, /Median 2 minutes from open to merge/);
+
+  const instantSnap = {
+    ...base,
+    closed_pulls: Array.from({ length: 6 }, (_, i) => ({
+      number: 200 + i,
+      created_at: "2026-12-20T10:00:00Z",
+      merged_at: "2026-12-20T10:00:15Z",
+      author_association: "OWNER",
+    })),
+  };
+  const instantRow = rowMap(analyzeRepo(instantSnap)).merge_time;
+  assert.match(instantRow.detail, /Median < 1 minute from open to merge/);
+});
