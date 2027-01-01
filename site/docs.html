@@ -130,6 +130,19 @@
         </ul>
       </section>
 
+      <section id="privacy" class="surface-panel docs-panel" aria-labelledby="privacy-heading">
+        <div class="panel-header">
+          <h2 id="privacy-heading">Privacy &amp; data handling</h2>
+          <p class="panel-meta">No accounts · no analytics · no tracking cookies</p>
+        </div>
+        <ul class="docs-list">
+          <li><strong>Zero backend collection:</strong> MergeBrief is a static client-side site with no user accounts, no database, no analytics scripts, and no tracking cookies.</li>
+          <li><strong>Browser-local storage only:</strong> <code>localStorage</code> stores only your theme choice, 15-minute public GitHub response cache, per-repo checklist ticks, and (only if you opt in) your BYOK AI provider key. <code>sessionStorage</code> stores only the once-per-session boot splash flag.</li>
+          <li><strong>Direct third-party requests:</strong> Your browser connects directly to GitHub (<code>api.github.com</code> / <code>raw.githubusercontent.com</code>) for public repos, Google Fonts for optional webfonts, your chosen AI provider when chatting with BYOK, and partner site <a href="https://muratbhh222-hub.github.io/already-decided/" target="_blank" rel="noopener noreferrer">Already Decided</a> only after you approve its consent card.</li>
+          <li><strong>One-step deletion:</strong> Clearing site data for <code>mergebrief.vercel.app</code> in your browser immediately wipes all cached repos, checklist ticks, and optional BYOK keys.</li>
+        </ul>
+      </section>
+
       <section class="surface-panel docs-panel" aria-labelledby="agentic-heading">
         <div class="panel-header">
           <h2 id="agentic-heading">Open Agentic Web files and bridge</h2>
@@ -161,8 +174,11 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>MergeBrief · Open Agentic Web MVP 0.3 · Runtime Apache-2.0</span>
-        <a href="index.html">Back to inspector</a>
+        <span>MergeBrief · Open Agentic Web MVP 0.3 · Apache-2.0</span>
+        <div class="footer-links">
+          <a href="#privacy">Privacy</a>
+          <a href="index.html">Back to inspector</a>
+        </div>
       </div>
     </footer>
   </body>
