@@ -109,12 +109,12 @@
               </defs>
               <rect width="360" height="206" rx="10" fill="url(#iso-grid)"/>
 
-              <!-- Converging branch rails -->
-              <path class="pipe-rail" d="M 38 38 H 146 L 184 74 H 246" stroke-width="1.5"/>
-              <path class="pipe-rail" d="M 38 78 H 134 L 178 96 H 246" stroke-width="1.5"/>
-              <path class="pipe-rail" d="M 38 118 H 246" stroke-width="1.5"/>
-              <path class="pipe-rail" d="M 38 158 H 134 L 178 136 H 246" stroke-width="1.5"/>
-              <path class="pipe-rail pipe-rail-accent" d="M 184 118 H 312" stroke-width="2"/>
+              <!-- All 4 signal rails converging directly into the central Merge Hub (184, 103) -->
+              <path class="pipe-rail" data-pipe-rail="contrib_guide" d="M 122 38 H 148 L 184 103" stroke-width="1.6" stroke-linejoin="round"/>
+              <path class="pipe-rail" data-pipe-rail="sign_off" d="M 122 78 H 154 L 184 103" stroke-width="1.6" stroke-linejoin="round"/>
+              <path class="pipe-rail" data-pipe-rail="how_to_test" d="M 122 118 H 154 L 184 103" stroke-width="1.6" stroke-linejoin="round"/>
+              <path class="pipe-rail" data-pipe-rail="pr_checklist" d="M 122 158 H 148 L 184 103" stroke-width="1.6" stroke-linejoin="round"/>
+              <path class="pipe-rail pipe-rail-accent" d="M 197 103 H 246" stroke-width="2.2"/>
 
               <!-- Signal Input Nodes -->
               <g class="pipe-node" data-pipe-node="contrib_guide" transform="translate(24, 24)">
@@ -138,14 +138,16 @@
                 <text x="26" y="18" class="pipe-lbl">04 CHECKS</text>
               </g>
 
-              <!-- Central Merge Junction -->
-              <g transform="translate(174, 108)">
-                <rect width="20" height="20" rx="4" class="pipe-junction"/>
-                <rect x="6" y="6" width="8" height="8" rx="1.5" fill="#F5A623"/>
+              <!-- Central Merge Hub (combines all 8 extracted signals into Brief Out) -->
+              <g class="pipe-hub" transform="translate(171, 90)">
+                <title>MergeBrief deterministic merge hub</title>
+                <rect width="26" height="26" rx="6" class="pipe-junction"/>
+                <path d="M7.5 16.5V8.5L13 13.8L18.5 8.5V16.5" class="pipe-hub-m" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+                <rect x="7.5" y="19" width="11" height="2" rx="0.5" fill="#F5A623"/>
               </g>
 
               <!-- Output Brief Module -->
-              <g class="pipe-node pipe-node-out" data-pipe-node="external_prs" transform="translate(246, 70)">
+              <g class="pipe-node pipe-node-out" data-pipe-node="external_prs" transform="translate(246, 66)">
                 <rect width="94" height="74" rx="8" class="pipe-box-out"/>
                 <text x="12" y="23" class="pipe-out-tag">BRIEF OUT</text>
                 <text id="pipeline-ext-pct" x="12" y="45" class="pipe-out-val">--%</text>

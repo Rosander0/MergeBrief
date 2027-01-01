@@ -370,6 +370,8 @@ class DeskPage {
   setBusy(busy, message = "") {
     if (this.submitBtn) this.submitBtn.disabled = busy;
     if (this.pipelineState) this.pipelineState.textContent = busy ? "SCANNING…" : "SYNCED";
+    const pipeSvg = this.doc.querySelector("#hero-pipeline-svg");
+    if (pipeSvg) pipeSvg.dataset.busy = busy ? "true" : "false";
     if (this.statusBanner) {
       this.statusBanner.textContent = message;
       this.statusBanner.dataset.state = busy ? "loading" : "idle";
@@ -612,10 +614,11 @@ class DeskPage {
     const nodeIds = ["contrib_guide", "sign_off", "how_to_test", "pr_checklist", "external_prs"];
     for (const id of nodeIds) {
       const node = this.doc.querySelector(`[data-pipe-node="${id}"]`);
-      if (!node) continue;
+      const rail = this.doc.querySelector(`[data-pipe-rail="${id}"]`);
       const row = byId[id];
       const status = id === "sign_off" && row?.status === "found" ? "gate" : (row?.status || "unknown");
-      node.dataset.status = status;
+      if (node) node.dataset.status = status;
+      if (rail) rail.dataset.status = status;
     }
   }
 

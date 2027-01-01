@@ -524,11 +524,27 @@ html[data-theme="light"] .theme-icon-sun { display: none; }
   height: auto;
   color: var(--ink);
 }
-.pipe-rail { stroke: var(--hairline-strong); }
-.pipe-rail-accent { stroke: var(--accent); stroke-dasharray: 4 3; }
+.pipe-rail { stroke: var(--hairline-strong); transition: stroke 260ms var(--ease), stroke-opacity 260ms var(--ease); }
+.pipe-rail[data-status="found"] { stroke: var(--sem-found); stroke-opacity: 0.72; }
+.pipe-rail[data-status="gate"] { stroke: var(--rust); stroke-opacity: 0.85; }
+.pipe-rail[data-status="unknown"] { stroke: var(--accent); stroke-opacity: 0.65; }
+.pipe-rail[data-status="not_found"] { stroke: var(--hairline-strong); stroke-opacity: 0.65; }
+.pipe-rail-accent {
+  stroke: var(--accent);
+  stroke-dasharray: 5 4;
+  animation: pipeFlow 1.8s linear infinite;
+}
+#hero-pipeline-svg[data-busy="true"] .pipe-rail-accent {
+  animation-duration: 0.45s;
+}
+@keyframes pipeFlow {
+  from { stroke-dashoffset: 18; }
+  to { stroke-dashoffset: 0; }
+}
 .pipe-box { fill: var(--surface); stroke: var(--hairline-strong); stroke-width: 1.25; transition: stroke 220ms var(--ease); }
 .pipe-box-out { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
-.pipe-junction { fill: var(--raised); stroke: var(--accent); stroke-width: 1.25; }
+.pipe-junction { fill: var(--mark-bg); stroke: var(--accent); stroke-width: 1.4; }
+.pipe-hub-m { stroke: var(--mark-m); }
 .pipe-dot { fill: var(--sem-notfound); transition: fill 220ms var(--ease); }
 .pipe-lbl { fill: var(--ink-secondary); font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; }
 .pipe-out-tag { fill: var(--ink-muted); font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.06em; }
