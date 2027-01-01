@@ -861,12 +861,10 @@ class DeskPage {
   }
 
   buildBriefWithChecklist(result) {
-    const items = Array.isArray(result.pr_checklist_items)
-      ? result.pr_checklist_items.map((item, idx) =>
-          this.checkedItems.has(idx) ? item.replace(/^([-*]s*)[s]/, "$1[x]") : item
-        )
-      : [];
-    return formatAgentBrief({ ...result, pr_checklist_items: items });
+    return formatAgentBrief({
+      ...result,
+      pr_checklist_items: applyChecklistChecks(result.pr_checklist_items, this.checkedItems),
+    });
   }
 
   updateBriefPreviews(result) {
@@ -1090,6 +1088,13 @@ class DeskPage {
       pinned_repos: [...this.pinned.values()].map((r) => r.slug),
     };
   }
+}
+
+export function applyChecklistChecks(items = [], checkedSet = new Set()) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item, idx) =>
+    checkedSet.has(idx) ? String(item).replace(/^([-*]\s*)\[\s\]/, "$1[x]") : item
+  );
 }
 
 export function computeSignalSummary(rows = []) {

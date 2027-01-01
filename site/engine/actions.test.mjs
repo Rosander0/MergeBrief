@@ -37,7 +37,7 @@ test("site-actions.js and bridge/bridge-actions.js register identical read-only 
   assert.equal(analyzed.rows.length, 8);
 });
 
-import { safeGitHubUrl, parseExternalSplit, computeSignalSummary, isCompareRowDifferent, parseInlineMarkdown } from "../app.js";
+import { safeGitHubUrl, parseExternalSplit, computeSignalSummary, isCompareRowDifferent, parseInlineMarkdown, applyChecklistChecks } from "../app.js";
 
 test("safeGitHubUrl rejects javascript: and non-GitHub URLs", () => {
   assert.equal(safeGitHubUrl("https://github.com/apache/commons-lang"), "https://github.com/apache/commons-lang");
@@ -107,4 +107,13 @@ test("parseInlineMarkdown strips list markers and raw links while preserving bol
     parseInlineMarkdown("+ Sign the [Apache CLA][cla]"),
     [{ type: "text", value: "Sign the Apache CLA" }]
   );
+});
+
+test("applyChecklistChecks marks only checked PR template items as [x]", () => {
+  const input = ["- [ ] Read contributing guide", "- [ ] Run tests", "* [ ] Sign CLA"];
+  assert.deepEqual(applyChecklistChecks(input, new Set([0, 2])), [
+    "- [x] Read contributing guide",
+    "- [ ] Run tests",
+    "* [x] Sign CLA",
+  ]);
 });
