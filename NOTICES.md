@@ -18,7 +18,7 @@
 - **API Terms & Rate Limits:** https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
 
 ### Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`)
-- **Usage:** Optional webfont loading for `IBM Plex Sans` (SIL OFL 1.1) and `JetBrains Mono` (SIL OFL 1.1), with system-font fallbacks (`system-ui`, `ui-monospace`).
+- **Usage:** Optional webfont loading for `Space Mono` (SIL OFL 1.1), `Inter` (SIL OFL 1.1), and `JetBrains Mono` (SIL OFL 1.1), with system-font fallbacks (`system-ui`, `ui-monospace`).
 - **Terms & Licenses:** https://developers.google.com/fonts/faq/privacy
 
 ### Visitor-Chosen BYOK LLM Providers (Optional)

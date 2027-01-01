@@ -10,7 +10,7 @@
     <img src="https://img.shields.io/badge/npm_dependencies-0-525252?style=flat-square" alt="Zero npm dependencies" />
     <img src="https://img.shields.io/badge/node-22%2B-525252?style=flat-square" alt="Node 22+" />
     <a href="https://github.com/cognizant-ai-labs/agentic-web/pull/368"><img src="https://img.shields.io/badge/upstream_PR-agentic--web_%23368-0f5c6e?style=flat-square" alt="Upstream PR #368" /></a>
-    <a href="NOTICES.md"><img src="https://img.shields.io/badge/license-Apache--2.0-525252?style=flat-square" alt="License Apache-2.0" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-525252?style=flat-square" alt="License Apache-2.0" /></a>
   </p>
 
   <p>
@@ -239,4 +239,4 @@ CONFORMANCE_GEMINI_API_KEY="AIza..." \
 
 ## Attribution & License
 
-Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). The bundled browser runtime in `site/runtime/` is derived unchanged from [`cognizant-ai-labs/agentic-web`](https://github.com/cognizant-ai-labs/agentic-web) under the **Apache License 2.0**. See [`NOTICES.md`](NOTICES.md) for full attribution and third-party API terms.
+Licensed under the **[Apache License 2.0](LICENSE)** (Copyright 2026–2027 Vraj Prajapati). Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/). The bundled browser runtime in `site/runtime/` is derived unchanged from [`cognizant-ai-labs/agentic-web`](https://github.com/cognizant-ai-labs/agentic-web) under the Apache License 2.0. See [`NOTICES.md`](NOTICES.md) for full attribution and third-party API terms.
